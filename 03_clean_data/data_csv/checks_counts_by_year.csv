@@ -1,0 +1,7 @@
+year,data_source,match_status,n
+2005,pdf_extraction,matched,2734
+2005,pdf_extraction,unmatched,52
+2010,pdf_extraction,matched,2756
+2010,pdf_extraction,unmatched,26
+2015,nysed_excel,matched,2674
+2015,nysed_excel,unmatched,25

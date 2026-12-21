@@ -1,0 +1,19 @@
+pdf,field,haiku,sonnet,pdf_shows,verdict
+Homer CSD 2005,windows year / cost,1948 / 2000,2003 / 60000,2003 / 60000,Haiku wrong (high confidence)
+Williamsville 2010,piped_distribution year,1990,1961,1961,Haiku wrong (high confidence)
+Homer; Phelps-Clifton Springs; Whitehall 2005,class_water_damage,blank,N,N,Haiku blank (high confidence)
+Windsor 2005,windows year,blank,2001,2001,Haiku blank (high confidence)
+Port Washington 2005,heat_generation condition,blank,S,S - Satisfactory,Haiku blank (high confidence)
+Cleveland Hill; Dolgeville 2010,students_noninstructional,blank,0,0,Haiku blank (high confidence)
+BOCES Del-Chen-Madison 2005,heat_generation block (condition/year/life/cost),blank,S/2000/25/0,same,Haiku blank block
+Baldwinsville 2005,heat source,blank,Boiler - Hot Water,tick drawn on Boiler - Hot Water,Haiku blank block
+Baldwinsville 2005,grades housed,K 1 2 4 5 9,K 1 2 4 5,K 1 2 4 5,Haiku added 9
+Sachem 2005,grades housed,K 1 2 4,K 1 2 4 5,K 1 2 4 5,Haiku missed 5
+Horseheads 2005,grades housed,Other,blank,none ticked,Haiku wrong
+Jericho 2005,grades housed,K 1 2 3 4 5,K 1 2 4 5,K 1 2 4 5 6 7 8,both wrong (missed 6 7 8)
+Salmon River 2005,students perm/temp/noninstr,0 0 0,blank,blank on the form,Haiku wrong
+BOCES Nassau 2010,foundation cost,5,0,0,Haiku wrong
+Cleveland Hill 2010,roof cost,60700,0,0,Haiku wrong
+Baldwinsville; Churchville; East Meadow,"other problems text (from another block / comments)",text,blank,blank on that line,Haiku wrong (comment/neighbour text)
+Odessa-Montour 2005,hvac technology,Dual-Duct or Multi-Zone,Dual-Duct or Multi-Zon,printed label is truncated,formatting only; Sonnet copied the printed label
+New Hyde Park 2005; Carmel; Dolgeville; Shenendehowa; BOCES Putnam-Westchester 2010,moisture_envelope blocks / roof concerns,blank,filled,confirmed against the PDF text,Haiku left whole blocks empty after retries; Sonnet right

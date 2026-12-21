@@ -1,0 +1,26 @@
+image,year,file_name,pdf_page,field,reader,haiku,sonnet
+01_2005_grades_housed_Albany_City_SD_Building_0046.png,2005,Albany City SD Building 0046.pdf,1,grades_housed,PreK; K; 1; 2; 4; 5; 6,PreK; K; 1; 2; 4; 5; 6,PreK; K; 1; 2; 4; 5; 6; 9
+02_2005_grades_housed_Buffalo_City_SD_Building_0053.png,2005,Buffalo City SD Building 0053.pdf,1,grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8,PreK; K; 1; 2; 4; 5; 6; 7; 8,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9
+03_2005_grades_housed_Edinburg_Comn_SD_Building_0001.png,2005,Edinburg Comn SD Building 0001.pdf,1,grades_housed,PreK; K; 1; 2; 4; 5; 6,PreK; K; 1; 2; 4; 5; 6,PreK; K; 1; 2; 4; 5; 6; 9
+04_2005_grades_housed_Buffalo_City_SD_Building_8610.png,2005,Buffalo City SD Building 8610.pdf,1,grades_housed,9; 10; 11; Ungraded,9; 10; 11; 12,(not run / blank)
+05_2005_noninstructional_spaces_used_BOCES_Monroe_1_Building_3010.png,2005,BOCES Monroe #1 Building 3010.pdf,1,noninstructional_spaces_used,(none ticked),Other,(not run / blank)
+06_2005_noninstructional_spaces_used_Bayport_Blue_Point_UFSD_Building_0004.png,2005,Bayport-Blue Point UFSD Building 0004.pdf,1,noninstructional_spaces_used,Other,Storage; Other,(not run / blank)
+07_2005_noninstructional_spaces_used_Beacon_City_SD_Building_0001.png,2005,Beacon City SD Building 0001.pdf,1,noninstructional_spaces_used,(none ticked),Other,(not run / blank)
+08_2005_noninstructional_spaces_used_Camden_CSD_Building_0003.png,2005,Camden CSD Building 0003.pdf,1,noninstructional_spaces_used,Administrative Space,Administrative Space; Other,(not run / blank)
+09_2005_noninstructional_spaces_used_Central_Square_CSD_Building_0001.png,2005,Central Square CSD Building 0001.pdf,1,noninstructional_spaces_used,Gymnasium; Library,Gymnasium; Library; Other,Gymnasium; Library
+10_2005_noninstructional_spaces_used_Commack_UFSD_Building_0006.png,2005,Commack UFSD Building 0006.pdf,1,noninstructional_spaces_used,Cafeteria; Library; Other,Cafeteria; Library,(not run / blank)
+11_2005_noninstructional_spaces_used_Lewiston_Porter_CSD_Building_0015.png,2005,Lewiston-Porter CSD Building 0015.pdf,1,noninstructional_spaces_used,Library,Library; Other,(not run / blank)
+12_2005_noninstructional_spaces_used_Mineola_UFSD_Building_0001.png,2005,Mineola UFSD Building 0001.pdf,1,noninstructional_spaces_used,Other,Storage; Other,(not run / blank)
+13_2005_noninstructional_spaces_used_Mineola_UFSD_Building_0015.png,2005,Mineola UFSD Building 0015.pdf,1,noninstructional_spaces_used,Other,Storage; Other,(not run / blank)
+14_2005_noninstructional_spaces_used_Onondaga_CSD_Building_0003.png,2005,Onondaga CSD Building 0003.pdf,1,noninstructional_spaces_used,(none ticked),Other,(not run / blank)
+15_2005_noninstructional_spaces_used_Oswego_City_SD_Building_0005.png,2005,Oswego City SD Building 0005.pdf,1,noninstructional_spaces_used,Cafeteria; Gymnasium; Administrative Space; Library; Lobby; Storage,Cafeteria; Gymnasium; Administrative Space; Library; Storage,(not run / blank)
+16_2005_noninstructional_spaces_used_Westbury_UFSD_Building_0007.png,2005,Westbury UFSD Building 0007.pdf,1,noninstructional_spaces_used,(none ticked),Other,(not run / blank)
+17_2010_noninstructional_spaces_used_Lake_Pleasant_CSD_Building_0007.png,2010,Lake Pleasant CSD Building 0007.pdf,1,noninstructional_spaces_used,Cafeteria; Gymnasium; Administrative Space; Library; Lobby,Cafeteria; Gymnasium; Administrative Space; Library,(not run / blank)
+18_2005_source_Arlington_CSD_Building_0007.png,2005,Arlington CSD Building 0007.pdf,10,source,(none ticked),Boiler - Hot Water,(not run / blank)
+19_2005_technology_Elmont_UFSD_Building_0004.png,2005,Elmont UFSD Building 0004.pdf,10,technology,Constant Volume (CV); Other,Other,(not run / blank)
+20_2005_grades_housed_Little_Flower_UFSD_Building_0001.png,2005,Little Flower UFSD Building 0001.pdf,1,grades_housed,(none ticked),Pre-K; K; 1; 2; 3; 4; 5; 6; 7; 8,(not run / blank)
+21_2005_grades_housed_Port_Washington_UFSD_Building_0003.png,2005,Port Washington UFSD Building 0003.pdf,1,grades_housed,(none ticked),PreK; K; 1; 2; 3; 4; 5; 6; 7; 8,(not run / blank)
+22_2005_grades_housed_Newburgh_City_SD_Building_0019.png,2005,Newburgh City SD Building 0019.pdf,1,grades_housed,(none ticked),PreK; K; 1; 2; 3; 4; 5; 6; 7; 8,(not run / blank)
+23_2005_grades_housed_East_Meadow_UFSD_Building_1019.png,2005,East Meadow UFSD Building 1019.pdf,1,grades_housed,(none ticked),PreK; K,(not run / blank)
+24_2005_use_instructional_Averill_Park_CSD_Building_0001.png,2005,Averill Park CSD Building 0001.pdf,1,use_instructional,N,Y,(not run / blank)
+25_2005_use_instructional_Cornwall_CSD_Building_0002.png,2005,Cornwall CSD Building 0002.pdf,1,use_instructional,N,Y,(not run / blank)

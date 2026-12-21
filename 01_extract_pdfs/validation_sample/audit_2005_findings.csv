@@ -1,0 +1,24 @@
+pdf,field,your_entry,pdf_shows,type,note
+Arlington CSD Building 0008,indoor_air_quality.class_roof_leaks,U,Y,wrong value,Classrooms: active roof leaks = Y (plumbing and condensation are U)
+Arlington CSD Building 0008,moisture_envelope.exterior_walls.cladding_concerns.inadequate_flashing,Nn,N,typo,
+Arlington CSD Building 0008,indoor_air_quality.mold_other_specify,N,(blank),stray entry,the N belongs to 'Other Areas' (mold_other); nothing is written under 'specify'
+Berne-Knox-Westerlo CSD Building 0002,indoor_air_quality.intakes_unblocked,N,Y,wrong value,
+BOCES Orleans-Niagara Building 0005,hvac.cooling.remaining_life_years,20,15,wrong value,
+BOCES Orleans-Niagara Building 0005,architect_engineer.ae_license,[removed],[removed],leading zero dropped,
+BOCES Orleans-Niagara Building 0005,indoor_air_quality.mold_improvement_cost,(blank),0,form prints 0,"a 0 is printed, not an empty line"
+BOCES Orleans-Niagara Building 0005,hvac.cooling.comments,(blank),No reported issues.,missed,
+Bridgewater-West Winfield CSD (Mt. M Building 0001,architect_engineer.ae_license,[removed],[removed],wrong digit,
+Bridgewater-West Winfield CSD (Mt. M Building 0001,moisture_envelope.exterior_walls.cladding_concerns.inadequate_flashing,Y,N,swapped,flashing and moisture penetration look swapped (viewed page image)
+Bridgewater-West Winfield CSD (Mt. M Building 0001,moisture_envelope.exterior_walls.cladding_concerns.moisture_penetration,N,Y,swapped,see above
+Bridgewater-West Winfield CSD (Mt. M Building 0001,hvac.cooling.comments,(blank),Replace rooftop HVAC package unit.,missed,
+East Ramapo CSD (Spring Valley) Building 0022,architect_engineer.email,[removed],[removed],typo,
+East Ramapo CSD (Spring Valley) Building 0022,moisture_envelope.exterior_walls.condition,N,S,wrong value,S - Satisfactory
+East Ramapo CSD (Spring Valley) Building 0022,hvac.ducted_distribution.condition,2,S,wrong value,S - Satisfactory
+East Ramapo CSD (Spring Valley) Building 0022,indoor_air_quality.mold_other_specify,(blank),2000,missed,'2000' is printed under 'Other Areas (Specify Below)' (viewed page image)
+Scio CSD Building 0001,identification.city,SCIO CSD,Scio,wrong value,district name typed in the city row
+Scio CSD Building 0001,architect_engineer.firm_zip,13604,14604,wrong digit,
+Scio CSD Building 0001,moisture_envelope.windows.year_last_replaced,1889,1990,wrong value,
+Scio CSD Building 0001,moisture_envelope.windows.remaining_life_years,19,10,wrong value,
+Syracuse City SD Building 5051,hvac.controls.year_last_replaced,1994,1995,wrong digit,
+Yonkers City SD Building 0202,moisture_envelope.foundation.replacement_cost,(blank),0,form prints 0,"a 0 is printed, not an empty line"
+Yonkers City SD Building 0202,indoor_air_quality.mold_improvement_cost,Allowance of $1.50 per sf,100000,wrong value,the typed text is the Comments line; the cost is 100000

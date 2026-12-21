@@ -1,0 +1,4 @@
+# Python packages (tested with Python 3.9.6 on macOS). Install with:  .venv/bin/pip install -r requirements.txt
+# Python is used only for the paid extraction step; everything else is R (jsonlite, openxlsx, pdftools, ...).
+anthropic==0.125.0     # Claude API client (messages.stream, count_tokens)
+PyMuPDF==1.26.5        # reads the PDF text layer (bcs/page_check.py)

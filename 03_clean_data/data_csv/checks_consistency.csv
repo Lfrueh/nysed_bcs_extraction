@@ -1,0 +1,6 @@
+check,n_violations,n_checked
+classroom_gsf > gsf,55,8098
+students_permanent > students_registered,20,8144
+grade_min > grade_max,0,8203
+survey_date outside survey year .. year + 1,713,8264
+year_last_replaced earlier than year_built (any component),381,8267

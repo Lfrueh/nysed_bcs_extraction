@@ -1,0 +1,6 @@
+trigger,cells_flagged,pct_of_cells,pdfs_flagged_of_80,disagreement_cells_caught_of_75
+Haiku confidence M or L,292,2.21,75,12
+Haiku left a yes/no or rating blank,91,0.69,16,34
+Missing key after retries,60,0.45,5,47
+Blank condition/year/life where the block exists,113,0.85,21,17
+Any of the above,498,3.76,76,67

@@ -1,0 +1,10 @@
+metric,2005,2010,2015
+BCS building records in,4339,4377,4272
+dropped: only PreK / Other / Ungraded grades listed (first filter),256,472,98
+dropped: not instructional and 0 permanent students,373,453,1166
+"dropped: not instructional, permanent students missing, no classroom sq ft",600,385,5
+dropped: 0 or missing permanent students and no grades listed,123,46,59
+dropped: BOCES district (regional shared-service agency),201,239,243
+dropped: exact repeat of another 2015 form row,0,0,2
+"dropped, total",1553,1595,1573
+BCS building records kept (the matching universe),2786,2782,2699

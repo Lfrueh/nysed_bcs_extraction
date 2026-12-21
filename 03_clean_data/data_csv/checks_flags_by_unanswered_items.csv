@@ -1,0 +1,16 @@
+year,composite,items_unanswered,n,pct_yes,pct_no,pct_na
+2005,intake_hazard_any,0,2623,15.4,84.6,0
+2005,intake_hazard_any,1,33,6.1,93.9,0
+2005,intake_hazard_any,2+,130,1.5,5.4,93.1
+2010,intake_hazard_any,0,2782,8.1,91.9,0
+2015,intake_hazard_any,0,2699,7.7,92.3,0
+2005,mold_damage_odor_any,0,2292,32.1,67.9,0
+2005,mold_damage_odor_any,1,319,41.1,58.9,0
+2005,mold_damage_odor_any,2+,175,15.4,66.3,18.3
+2010,mold_damage_odor_any,0,2782,19.8,80.2,0
+2015,mold_damage_odor_any,0,2699,28.2,71.8,0
+2005,water_leak_any,0,2493,30.2,69.8,0
+2005,water_leak_any,1,80,51.2,48.8,0
+2005,water_leak_any,2+,213,29.1,46.5,24.4
+2010,water_leak_any,0,2782,27.8,72.2,0
+2015,water_leak_any,0,2699,23.6,76.4,0

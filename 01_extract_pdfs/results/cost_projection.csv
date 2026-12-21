@@ -1,0 +1,5 @@
+"plan","per_pdf","standard_usd","batch_usd_half_price"
+"Haiku 5.5 on every PDF",0.0079,69,34
+"Opus 5.5 on every PDF",0.2829,2465,1233
+"Sonnet 5.5 on every PDF",0.1452,1266,633
+"Haiku on every PDF + Sonnet re-run of PDFs where Haiku left keys missing",0.0151,132,66

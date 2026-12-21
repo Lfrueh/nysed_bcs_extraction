@@ -1,0 +1,18 @@
+year,file_name,path,hand_raw,model_raw,error_type,confidence,lenient_match
+2010,BOCES Monroe II-Orleans Building 2004.pdf,hvac.heat_generation.source,Other,,missed,,FALSE
+2010,Canaseraga CSD Building 5002.pdf,hvac.heat_generation.source,"Boiler/Steam,FURNACE",,missed,,FALSE
+2010,Glen Cove City SD Building 1002.pdf,hvac.heat_generation.source,Boiler/hot water,,missed,,FALSE
+2010,Hyde Park CSD Building 0003.pdf,hvac.heat_generation.source,Boiler/Steam,,missed,,FALSE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,hvac.heat_generation.source,FURNACE,,missed,,FALSE
+2010,Norwood-Norfolk CSD Building 5004.pdf,hvac.heat_generation.source,Boiler/Steam,,missed,,FALSE
+2010,Rochester City SD Building 0003.pdf,hvac.heat_generation.source,Boiler/hot water,,missed,,FALSE
+2010,Rochester City SD Building 0085.pdf,hvac.heat_generation.source,OTHER,,missed,,FALSE
+2010,Whitesboro CSD Building 0001.pdf,hvac.heat_generation.source,Boiler/hot water,,missed,,FALSE
+2010,Norwood-Norfolk CSD Building 5004.pdf,hvac.technology,CV,,missed,,FALSE
+2010,Rochester City SD Building 0003.pdf,hvac.technology,"CV,Dual-duct or multi-zone",,missed,,FALSE
+2010,Hyde Park CSD Building 0003.pdf,occupancy_and_use.grades_housed,"K, 1, 2, 3, 4, 5",,missed,,FALSE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,occupancy_and_use.grades_housed,UNGRD,,missed,,FALSE
+2010,Norwood-Norfolk CSD Building 5004.pdf,occupancy_and_use.grades_housed,UNGRD,,missed,,FALSE
+2010,Rochester City SD Building 0003.pdf,occupancy_and_use.grades_housed,"K, 1, 2, 3, 4, 5, 6, 7, 8",,missed,,FALSE
+2010,Rochester City SD Building 0085.pdf,occupancy_and_use.grades_housed,PreK,,missed,,FALSE
+2010,Whitesboro CSD Building 0001.pdf,occupancy_and_use.grades_housed,6,,missed,,FALSE

@@ -1,0 +1,11 @@
+confidence,definition,n_2005,pct_2005,n_2010,pct_2010,n_2015,pct_2015,n_all,pct_all,row_type
+high,"best score >= 60 and 10 or more points ahead of the runner-up, or the only candidate with score >= 45",2139,76.8,2190,78.7,2277,84.4,6606,79.9,final tier (rows add to the universe)
+medium,best score 40 to below the high rule,393,14.1,382,13.7,297,11,1072,13,final tier (rows add to the universe)
+low,best score 20 to below 40,72,2.6,48,1.7,55,2,175,2.1,final tier (rows add to the universe)
+propagated,school matched in another survey year (same district and building ID),112,4,121,4.3,38,1.4,271,3.3,final tier (rows add to the universe)
+elimination,the district's only CCD school with the same lowest and highest grade,12,0.4,14,0.5,4,0.1,30,0.4,final tier (rows add to the universe)
+hint,"school from another survey year, accepted when nothing contradicts it",1,0,0,0,0,0,1,0,final tier (rows add to the universe)
+district_name,school named like the district (one-school K-12 districts),5,0.2,1,0,3,0.1,9,0.1,final tier (rows add to the universe)
+unmatched,best score below 20 and no weaker rule applied,52,1.9,26,0.9,25,0.9,103,1.2,final tier (rows add to the universe)
+unmatched after scoring,"best score below 20 (or non-school name), before propagation, elimination, hint and district-named rules",81,2.9,50,1.8,35,1.3,166,2,stage summary (overlaps the tier rows)
+unmatched after all steps,still no school after every rule,52,1.9,26,0.9,25,0.9,103,1.2,stage summary (overlaps the tier rows)

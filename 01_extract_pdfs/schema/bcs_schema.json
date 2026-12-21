@@ -1,0 +1,2721 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form_version": {
+   "type": ["string", "null"],
+   "enum": ["2005", "2010", null],
+   "description": "2005 = 'Building Condition Survey Instrument, Part X of 6'; 2010 = 'BCS 2010-11' with numbered questions 1-115."
+  },
+  "extraction_notes": {
+   "type": ["string", "null"],
+   "description": "Anything odd: illegible fields, contradictory answers, cut-off pages. Else null."
+  },
+  "identification": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "district_name": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Name of school district."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "beds_district_code": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "BEDS district code, as printed (keep leading zeros)."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "building_name": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Building name."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "building_id": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "SED control number / building ID, keep leading zeros, e.g. '0004'."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "survey_date": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Survey inspection date exactly as printed, e.g. 3/1/2005 or 03/01/2005 (digits may or may not be zero-padded); do not reformat."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "street": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "911 street address."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "city": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "City."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "zip": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "ZIP (plus four if given)."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "year_built": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "Year of original building."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "gsf": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "Gross square footage as currently configured (digits only)."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "floors": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "Number of floors."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "ownership": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Ownership option a-d: a=owned & used by district; b=owned, leased to non-district; c=owned, part used/part leased; d=owned by non-district, leased to district. The 2010 form prints one word, e.g. DISTRICT. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    }
+   },
+   "required": ["district_name", "beds_district_code", "building_name", "building_id", "survey_date", "street", "city", "zip", "year_built", "gsf", "floors", "ownership"]
+  },
+  "occupancy_and_use": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "use_instructional": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "enum": ["Y", "N", null],
+       "description": "Used for student instructional purposes. Y = box checked, N = box empty."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "use_district_admin": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "enum": ["Y", "N", null],
+       "description": "Used for district administration. Y = box checked, N = box empty."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "use_other_district": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "enum": ["Y", "N", null],
+       "description": "Used for other district purposes. Y = box checked, N = box empty."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "use_other_district_desc": {
+     "type": ["string", "null"],
+     "description": "Description of other district purposes."
+    },
+    "use_other_org": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "enum": ["Y", "N", null],
+       "description": "Used by other organizations. Y = box checked, N = box empty."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "custodians_full_time": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "2010: full-time custodians (Q14A)."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "custodians_part_time": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "2010: part-time custodians (Q14B)."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "students_registered": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "Students registered as of October 1."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "students_permanent": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "Students mostly in permanent instructional spaces."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "students_temporary": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "Students mostly in temporary/portable spaces."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "students_noninstructional": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "Students mostly in non-instructional spaces."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "noninstructional_spaces_used": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["array", "null"],
+       "items": {
+        "type": "string",
+        "enum": ["Cafeteria", "Gymnasium", "Administrative Space", "Library", "Lobby", "Stairwell", "Storage", "Other"]
+       },
+       "description": "Non-instructional spaces used for instruction (checked boxes)."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "noninstructional_other_desc": {
+     "type": ["string", "null"],
+     "description": "2005: text written beside 'Other (Describe here)' for non-instructional spaces used for instruction."
+    },
+    "noninstructional_spaces_comments": {
+     "type": ["string", "null"],
+     "description": "2010 Q18d: comments beside the non-instructional-spaces checkboxes."
+    },
+    "grades_housed": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["array", "null"],
+       "items": {
+        "type": "string",
+        "enum": ["PreK", "K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "Ungraded", "Other"]
+       },
+       "description": "Grades housed. 2010 lists them as text, e.g. '1,2,3'."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "closure_days": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "Instruction days closed due to facility failures."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "summer_instruction": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Used for instruction in summer. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "renovations_past_12mo": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Renovations/construction in past twelve months. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "classroom_count": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "Number of general purpose (2005) / instructional (2010) classrooms."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "classroom_gsf": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["integer", "null"],
+       "description": "GSF of those classrooms combined."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    }
+   },
+   "required": ["use_instructional", "use_district_admin", "use_other_district", "use_other_district_desc", "use_other_org", "custodians_full_time", "custodians_part_time", "students_registered", "students_permanent", "students_temporary", "students_noninstructional", "noninstructional_spaces_used", "noninstructional_other_desc", "noninstructional_spaces_comments", "grades_housed", "closure_days", "summer_instruction", "renovations_past_12mo", "classroom_count", "classroom_gsf"]
+  },
+  "architect_engineer": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "firm_name": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Firm name."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "firm_address": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2010: firm address, printed as ONE line (street, city, state, ZIP); copy it exactly as printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "firm_street": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: firm street."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "firm_city": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: firm city."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "firm_state": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: firm state."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "firm_zip": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: firm ZIP."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "phone": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Phone."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "email": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Email."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "ae_name": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "A/E name."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "ae_license": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "A/E license number, keep leading zeros."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    }
+   },
+   "required": ["firm_name", "firm_address", "firm_street", "firm_city", "firm_state", "firm_zip", "phone", "email", "ae_name", "ae_license"]
+  },
+  "ratings": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "overall_rating": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Overall building rating (Excellent/Satisfactory/Unsatisfactory/Failing). As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "hs_committee_consulted": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Overall rating set after consulting Health & Safety Committee. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "space_adequacy": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Rating of space adequacy. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "space_adequacy_comments": {
+     "type": ["string", "null"],
+     "description": "Space adequacy comments."
+    },
+    "capital_expenses_est": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["number", "null"],
+       "description": "Estimated capital construction expenses through 2010-11 (2005 form) or 2015-16 (2010 form), dollars, digits only."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    }
+   },
+   "required": ["overall_rating", "hs_committee_consulted", "space_adequacy", "space_adequacy_comments", "capital_expenses_est"]
+  },
+  "indoor_air_quality": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "mold_classrooms": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: mold visible in classrooms. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "mold_common_areas": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: mold visible in common areas. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "mold_grilles": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: mold on supply/return grilles. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "mold_other": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: mold in other areas. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "mold_other_specify": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: text naming the 'Other Areas (Specify Below)' where mold is visible."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "stains_mold_water_damage": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2010 Q97a: visible stains, mold or water damage. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "mold_where": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["array", "null"],
+       "items": {
+        "type": "string"
+       },
+       "description": "2010 Q97b 'If yes, where?': every checked box, as printed (e.g. CLASSROOMS, HALLWAYS, Supply return grille, OTHER); [] if none checked."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "mold_where_comments": {
+     "type": ["string", "null"],
+     "description": "2010 Q97b: comments under 'If yes, where?' (separate from the final Comments, 97h)."
+    },
+    "moldy_odors": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2010: noticeable moldy odors. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "moldy_odors_where": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2010 Q97d: if moldy odors, where (verbatim, e.g. CLASSROOMS)."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "moldy_odors_comments": {
+     "type": ["string", "null"],
+     "description": "2010 Q97d: comments under the moldy-odors question."
+    },
+    "paper_faced_surfaces": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2010: paper-faced interior surfaces. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "cellulose_surfaces": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2010: cellulose interior surfaces (e.g. ceiling tiles). As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "mold_improvement_cost": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["number", "null"],
+       "description": "Estimated cost of mold improvements, dollars."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "mold_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    },
+    "class_water_damage": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: visible water damage in classrooms. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "class_roof_leaks": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Active roof leaks in classrooms. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "class_plumbing_leaks": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Active plumbing leaks in classrooms. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "class_condensation": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Moisture condensation in classrooms. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "other_water_damage": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2005: visible water damage in other areas. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "other_roof_leaks": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Active roof leaks in other areas. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "other_plumbing_leaks": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Active plumbing leaks in other areas. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "other_condensation": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Moisture condensation in other areas. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "moisture_rating": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Overall humidity/moisture rating. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "intake_near_bus": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Fresh air intake near bus loading. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "intake_near_trucks": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Near truck delivery. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "intake_near_garbage": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Near garbage storage/disposal. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "intake_debris": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Dirt/debris accumulated around intakes. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "intakes_unblocked": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Intakes free of blockages. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "duct_debris": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Dirt/debris visible in ductwork. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "dampers_working": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Dampers functioning as designed. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "filter_condition": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Condition of air filters. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "outside_air_adequate": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Outside air adequate for occupant load. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "ventilation_rating": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Ventilation/IAQ rating. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "ventilation_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    },
+    "epa_tools_for_schools": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Uses EPA Tools for Schools. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "other_iaq_plan": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Uses another IAQ plan. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "iaq_designated_person": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "2010: IAQ responsibilities assigned to a person. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "iaq_plan_comments": {
+     "type": ["string", "null"],
+     "description": "2005: comments under the IAQ management plan questions."
+    }
+   },
+   "required": ["mold_classrooms", "mold_common_areas", "mold_grilles", "mold_other", "mold_other_specify", "stains_mold_water_damage", "mold_where", "mold_where_comments", "moldy_odors", "moldy_odors_where", "moldy_odors_comments", "paper_faced_surfaces", "cellulose_surfaces", "mold_improvement_cost", "mold_comments", "class_water_damage", "class_roof_leaks", "class_plumbing_leaks", "class_condensation", "other_water_damage", "other_roof_leaks", "other_plumbing_leaks", "other_condensation", "moisture_rating", "intake_near_bus", "intake_near_trucks", "intake_near_garbage", "intake_debris", "intakes_unblocked", "duct_debris", "dampers_working", "filter_condition", "outside_air_adequate", "ventilation_rating", "ventilation_comments", "epa_tools_for_schools", "other_iaq_plan", "iaq_designated_person", "iaq_plan_comments"]
+  },
+  "hvac": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "central_hvac": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Building has a central HVAC system. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "technology": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["array", "null"],
+       "items": {
+        "type": "string"
+       },
+       "description": "HVAC technology. 2005: the label of every checked box (e.g. Constant Volume (CV), Variable Air Volume (VAV)); 2010: each item printed as text (e.g. CV, Dual-duct or multi-zone). As printed; [] if none."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "heat_generation": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "2010: 'Does the facility have ...?' answer. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "source": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["array", "null"],
+         "items": {
+          "type": "string"
+         },
+         "description": "Heat generation source. 2005: the label of every checked box (e.g. Boiler - Hot Water, Furnace-Forced Air); 2010: each item printed as text (e.g. Boiler/hot water, Boiler/Steam, FURNACE, OTHER). As printed; [] if none."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "source", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Heat generating systems."
+    },
+    "heating_fuel": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "2010: 'Does the facility have ...?' answer. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Heating fuel/energy systems."
+    },
+    "cooling": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "2010: 'Does the facility have ...?' answer. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Cooling/AC generating systems."
+    },
+    "air_handling": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "2010: 'Does the facility have ...?' answer. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Air handling and ventilation equipment."
+    },
+    "piped_distribution": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "2010: 'Does the facility have ...?' answer. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Piped heating/cooling distribution."
+    },
+    "ducted_distribution": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "2010: 'Does the facility have ...?' answer. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Ducted heating/cooling distribution."
+    },
+    "controls": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "2010: 'Does the facility have ...?' answer. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "HVAC control systems."
+    }
+   },
+   "required": ["central_hvac", "technology", "heat_generation", "heating_fuel", "cooling", "air_handling", "piped_distribution", "ducted_distribution", "controls"]
+  },
+  "moisture_envelope": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "roof": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "roofing_concerns": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "failures_splits_cracks": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Failures/splits/cracks. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "rot_decay_corrosion": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Rot/decay/corrosion. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "inadequate_flashing": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Inadequate flashing/curbs/pitch pockets. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "water_penetration_active_leaks": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Evidence of water penetration/active leaks. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "poor_roof_drains": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Inadequate or poorly functioning roof drains. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "other": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Other concerns, verbatim."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        }
+       },
+       "required": ["failures_splits_cracks", "rot_decay_corrosion", "inadequate_flashing", "water_penetration_active_leaks", "poor_roof_drains", "other"],
+       "description": "Evidence of concerns with roofing, flashing and drains. On the 2005 form this question covers roof AND skylights."
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["condition", "roofing_concerns", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Roof."
+    },
+    "exterior_walls": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "cladding_concerns": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "cracks_gaps": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Cracks/gaps. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "inadequate_flashing": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Inadequate flashing. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "efflorescence": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Efflorescence. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "moisture_penetration": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Moisture penetration. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "rot_decay_corrosion": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Rot/decay/corrosion. As printed."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        },
+        "other": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": ["string", "null"],
+           "description": "Other problems, verbatim."
+          },
+          "confidence": {
+           "type": "string",
+           "enum": ["H", "M", "L"]
+          }
+         },
+         "required": ["value", "confidence"]
+        }
+       },
+       "required": ["cracks_gaps", "inadequate_flashing", "efflorescence", "moisture_penetration", "rot_decay_corrosion", "other"],
+       "description": "Evidence of concerns with exterior cladding."
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["condition", "cladding_concerns", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Exterior walls/columns."
+    },
+    "foundation": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "water_penetration": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "Evidence of water penetration (structural concerns). As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["condition", "water_penetration", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Foundation."
+    },
+    "windows": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "2010: 'Does the facility have ...?' answer. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "rescue_windows_operable": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "All rescue windows operable. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "rescue_windows_operable", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Windows."
+    },
+    "skylights": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "'Does the building have skylights?' As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"],
+         "description": "2010: skylight year of last major reconstruction/replacement."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"],
+         "description": "2010: skylight expected remaining useful life."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"],
+         "description": "2010: skylight cost of reconstruction/replacement."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"],
+       "description": "2010: skylight comments."
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Skylights."
+    }
+   },
+   "required": ["roof", "exterior_walls", "foundation", "windows", "skylights"]
+  },
+  "interior_floors": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "carpet": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "2010: 'Does the facility have ...?' answer. As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "condition": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["string", "null"],
+         "description": "As printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "location": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["array", "null"],
+         "items": {
+          "type": "string"
+         },
+         "description": "2010: where located (INSTRUCT, COMMON), as printed."
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "year_last_replaced": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "remaining_life_years": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["integer", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "replacement_cost": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "value": {
+         "type": ["number", "null"]
+        },
+        "confidence": {
+         "type": "string",
+         "enum": ["H", "M", "L"]
+        }
+       },
+       "required": ["value", "confidence"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "location", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "2010: carpet."
+    }
+   },
+   "required": ["carpet"]
+  },
+  "environment": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "appearance": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "General appearance rating. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "appearance_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    },
+    "cleanliness": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Cleanliness rating. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "cleanliness_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    },
+    "rodents": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Active rodent infestation. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "wood_insects": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Wood-boring/eating insects. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "cockroaches": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Cockroaches. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "other_vermin": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": ["string", "null"],
+       "description": "Other vermin. As printed."
+      },
+      "confidence": {
+       "type": "string",
+       "enum": ["H", "M", "L"]
+      }
+     },
+     "required": ["value", "confidence"]
+    },
+    "vermin_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    }
+   },
+   "required": ["appearance", "appearance_comments", "cleanliness", "cleanliness_comments", "rodents", "wood_insects", "cockroaches", "other_vermin", "vermin_comments"]
+  }
+ },
+ "required": ["form_version", "extraction_notes", "identification", "occupancy_and_use", "architect_engineer", "ratings", "indoor_air_quality", "hvac", "moisture_envelope", "interior_floors", "environment"],
+ "description": "NYSED Building Condition Survey, focused on identification, IAQ, HVAC and moisture, harmonized across the 2005 and 2010-11 forms."
+}

@@ -1,0 +1,6 @@
+Model pdf_marks vs hand extraction: 20 PDFs, 160 cells
+agreement, all cells:                89.4%  (143 of 160)
+agreement where hand has a value:    86.1%  (105 of 122)
+agreement where hand is empty:      100.0%  (38 of 38)
+agreement if letters/digits-only matches are counted:  89.4%
+mismatches: 17  (missed 17, extra 0, different 0); 0 would match if only letters/digits were compared

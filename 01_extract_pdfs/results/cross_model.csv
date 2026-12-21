@@ -1,0 +1,2 @@
+"cells","models_all_agree","models_disagree","all_three_match_hand","majority_matches_hand","all_three_wrong_same_way","haiku_errors","haiku_errors_with_other_model_disagreeing","sonnet_errors","sonnet_errors_with_other_model_disagreeing","opus_errors","opus_errors_with_other_model_disagreeing"
+2900,2893,7,2893,2898,0,3,3,3,3,5,5

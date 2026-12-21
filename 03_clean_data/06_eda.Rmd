@@ -1,0 +1,1789 @@
+---
+title: "NYSED Building Condition Survey 2005, 2010, 2015: exploratory analysis"
+subtitle: "Building-year table from 03_clean_data (matched and unmatched buildings)"
+author: "Lisa Frueh"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    toc_float: true
+    number_sections: true
+    code_folding: hide
+    self_contained: true
+    df_print: paged
+# Knit button / render: pandoc is not on the PATH here, so the knit hook points
+# RStudio's bundled pandoc and writes the HTML to 03_clean_data/results/.
+# Self-contained so the one file can be shared; code is folded (hidden) by default.
+knit: >
+  (function(input, ...) {
+    pandoc_dir <- "/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64"
+    if (!nzchar(Sys.getenv("RSTUDIO_PANDOC")) && dir.exists(pandoc_dir)) Sys.setenv(RSTUDIO_PANDOC = pandoc_dir)
+    rmarkdown::render(input, output_dir = file.path(dirname(input), "results"),
+                      envir = globalenv())
+  })
+---
+
+<!--
+HOW TO RENDER (from any working directory, in R):
+  Sys.setenv(RSTUDIO_PANDOC = "/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64")
+  rmarkdown::render(here::here("03_clean_data", "06_eda.Rmd"),
+                    output_dir = here::here("03_clean_data", "results"))
+Needs data_rds/bcs_building_year.rds (run 01 to 03 first). Nothing in this
+report changes the data: every "what if" is a count only.
+-->
+
+```{r setup, include=FALSE}
+# Libraries up top; paths through here::here() so the report knits from
+# anywhere inside the project
+library(tidyverse)
+library(here)
+library(knitr)
+library(patchwork)
+library(rpart)
+library(lme4)
+library(sf)
+library(tigris)
+
+knitr::opts_chunk$set(
+  echo = TRUE, message = FALSE, warning = FALSE,
+  fig.width = 9, fig.height = 4, dpi = 110, fig.align = "center"
+)
+options(knitr.kable.NA = "")
+theme_set(theme_minimal(base_size = 8.5) +
+            theme(strip.text = element_text(face = "bold"),
+                  legend.key.size = unit(0.35, "cm")))
+
+YEARS <- c("2005", "2010", "2015")
+COND <- c("N", "U", "S", "E")        # ordered low to high
+year_cols <- c(`2005` = "#4C72B0", `2010` = "#DD8452", `2015` = "#55A868")
+cond_cols <- c(N = "#B2182B", U = "#EF8A62", S = "#9DB8D2", E = "#2166AC")
+
+# Two decimals for tables, one for percentages
+pct1 <- \(x) round(100 * x, 1)
+
+w <- readRDS(here("03_clean_data", "data_rds", "bcs_building_year.rds")) |>
+  mutate(year = factor(year, levels = YEARS))
+n_by_year <- count(w, year, name = "n_year")
+```
+
+# Reading guide and caveats
+
+This report describes the cleaned building-year table (`r format(nrow(w), big.mark = ",")` rows: `r paste(n_by_year$n_year, collapse = " / ")` buildings in 2005 / 2010 / 2015, matched or unmatched to an NCES school). Condition ratings run **E > S > U > N** (excellent, satisfactory, unsatisfactory, non-functioning; critical failure counts as N). Nothing is imputed or reassigned here; where a rule is explored, only counts are shown.
+
+* **2005 roof condition is unreliable upstream** (about 80% "E", almost no "S", against about 80% "S" in 2010 and 2015; the PDF text suggests a dropdown default). It is excluded from every condition-based summary below and marked wherever the roof appears.
+* 2015 comes from the NYSED spreadsheet, 2005 and 2010 from AI extraction of PDFs; differences between 2015 and the earlier years can be real or a source artifact.
+* Mold, water damage and air-intake composites are **not strictly comparable across years** (different questions asked).
+* Remaining-life, cost and size outliers are excluded **in this report only**, with counts given in each section.
+
+```{r systems}
+# One long table per building-year x system so that every system is treated
+# the same way. Roof 2005 condition is flagged unreliable (see above).
+sys_tbl <- tribble(
+  ~system, ~prefix, ~label, ~group,
+  "heat_generation", "hvac_heat_generation", "Heat generation", "HVAC",
+  "heating_fuel", "hvac_heating_fuel", "Heating fuel", "HVAC",
+  "piped_distribution", "hvac_piped_distribution", "Piped distribution", "HVAC",
+  "ducted_distribution", "hvac_ducted_distribution", "Ducted distribution", "HVAC",
+  "air_handling", "hvac_air_handling", "Air handling", "HVAC",
+  "controls", "hvac_controls", "Controls", "HVAC",
+  "cooling", "hvac_cooling", "Cooling", "HVAC",
+  "roof", "roof", "Roof*", "Envelope",
+  "windows", "windows", "Windows", "Envelope",
+  "exterior_walls", "exterior_walls", "Exterior walls", "Envelope",
+  "foundation", "foundation", "Foundation", "Envelope",
+  "skylights", "skylights", "Skylights", "Envelope",
+  "carpet", "carpet", "Carpet (2010, 2015)", "Interior"
+)
+
+grab <- function(prefix, item) {
+  col <- paste0(prefix, "_", item)
+  if (col %in% names(w)) w[[col]] else rep(NA, nrow(w))
+}
+
+long_sys <- pmap(sys_tbl, \(system, prefix, label, group) {
+  tibble(
+    bcs_id = w$bcs_id, year = w$year, district = w$district_name,
+    gsf = w$gsf, system, label, group,
+    present = as.logical(grab(prefix, "present")),
+    condition = as.character(grab(prefix, "condition")),
+    life = as.numeric(grab(prefix, "remaining_life_years")),
+    cost = as.numeric(grab(prefix, "replacement_cost")),
+    yr_replaced = as.numeric(grab(prefix, "year_last_replaced")),
+    since = as.numeric(grab(prefix, "years_since_replaced"))
+  )
+}) |>
+  list_rbind() |>
+  mutate(
+    # keeps the 2005 roof out of every condition-based analysis
+    cond_ok = !(system == "roof" & year == "2005"),
+    condition = factor(if_else(cond_ok, condition, NA_character_),
+                       levels = COND, ordered = TRUE),
+    label = factor(label, levels = sys_tbl$label)
+  )
+hvac_sys <- filter(long_sys, group == "HVAC")
+```
+
+# Whole building and match confidence
+
+```{r s1-match}
+bind_rows(
+  w |> count(year, match_status) |> pivot_wider(names_from = year, values_from = n),
+  w |> filter(match_status == "matched") |>
+    mutate(match_status = paste0("matched, ", match_confidence)) |>
+    count(year, match_status) |>
+    pivot_wider(names_from = year, values_from = n)
+) |>
+  kable(caption = "Buildings by match status and match confidence (matched only below the line)")
+```
+
+```{r s1-ratings, fig.height = 2.6}
+# Overall and space-adequacy ratings: shares within year
+rating_plot <- function(var, title, levels) {
+  w |>
+    filter(!is.na(.data[[var]])) |>
+    count(year, level = as.character(.data[[var]])) |>
+    mutate(share = n / sum(n), level = factor(level, levels = levels),
+           .by = year) |>
+    ggplot(aes(level, share, fill = year)) +
+    geom_col(position = position_dodge(0.8), width = 0.75) +
+    scale_fill_manual(values = year_cols) +
+    scale_y_continuous(labels = scales::percent) +
+    labs(title = title, x = NULL, y = NULL)
+}
+rating_plot("overall_rating", "Overall rating (F < U < S < E)", c("F", "U", "S", "E")) +
+  rating_plot("space_adequacy", "Space adequacy (P < F < G)", c("P", "F", "G")) +
+  plot_layout(guides = "collect")
+```
+
+```{r s1-size, fig.height = 4.6}
+# Size and age. Student and space ratios are trimmed to a plausible range for
+# plotting only; the number trimmed is reported below.
+trim_gps <- filter(w, classroom_gsf_per_student > 500)
+p_age <- ggplot(w, aes(building_age, fill = year)) +
+  geom_histogram(binwidth = 10, boundary = 0, na.rm = TRUE) +
+  facet_wrap(~year, nrow = 1) + scale_fill_manual(values = year_cols, guide = "none") +
+  coord_cartesian(xlim = c(0, 200)) + labs(title = "Building age (years)", x = NULL, y = NULL)
+p_gsf <- ggplot(filter(w, gsf > 0), aes(gsf, fill = year)) +
+  geom_histogram(bins = 30, na.rm = TRUE) + scale_x_log10(labels = scales::comma) +
+  facet_wrap(~year, nrow = 1) + scale_fill_manual(values = year_cols, guide = "none") +
+  labs(title = "Gross square feet (log scale)", x = NULL, y = NULL)
+p_cgps <- ggplot(filter(w, classroom_gsf_per_student <= 500), aes(classroom_gsf_per_student, fill = year)) +
+  geom_histogram(bins = 30, na.rm = TRUE) +
+  facet_wrap(~year, nrow = 1) + scale_fill_manual(values = year_cols, guide = "none") +
+  labs(title = "Classroom sq ft per registered student", x = NULL, y = NULL)
+p_stu <- ggplot(filter(w, students_registered > 0), aes(students_registered, fill = year)) +
+  geom_histogram(bins = 30, na.rm = TRUE) + scale_x_log10(labels = scales::comma) +
+  facet_wrap(~year, nrow = 1) + scale_fill_manual(values = year_cols, guide = "none") +
+  labs(title = "Registered students (log scale, > 0)", x = NULL, y = NULL)
+(p_age / p_gsf / p_cgps / p_stu)
+```
+
+`r nrow(trim_gps)` building-years with more than 500 classroom sq ft per student are left out of the third panel (outliers).
+
+```{r s1-level}
+w |>
+  mutate(grade_level = fct_na_value_to_level(factor(grade_level,
+           levels = c("elementary", "middle", "high", "K-8", "K-12", "7-12", "other")), "missing")) |>
+  count(year, grade_level) |>
+  pivot_wider(names_from = year, values_from = n, values_fill = 0) |>
+  kable(caption = "Grade level by year (cutoffs in R/helper_functions/grades.R)")
+
+w |>
+  summarise(
+    `students, median` = median(students_registered[students_registered > 0], na.rm = TRUE),
+    `gsf, median` = median(gsf[gsf > 0], na.rm = TRUE),
+    `classroom sq ft / student, median` = median(classroom_gsf_per_student, na.rm = TRUE),
+    `building age, median` = median(building_age, na.rm = TRUE),
+    .by = year
+  ) |>
+  arrange(year) |>
+  kable(digits = 1, caption = "Medians by year")
+```
+
+```{r s1-miss}
+# Missingness of whole-building variables, % of rows by year
+miss_table <- function(vars) {
+  w |>
+    summarise(across(all_of(vars), \(x) mean(is.na(x))), .by = year) |>
+    pivot_longer(-year, names_to = "variable", values_to = "pct_na") |>
+    mutate(pct_na = pct1(pct_na)) |>
+    pivot_wider(names_from = year, values_from = pct_na) |>
+    select(variable, all_of(YEARS))
+}
+miss_table(c("match_confidence", "overall_rating", "space_adequacy", "year_built",
+             "building_age", "gsf", "classroom_gsf", "classroom_gsf_per_student",
+             "students_registered", "students_permanent", "grade_level",
+             "ncessch", "ownership")) |>
+  kable(caption = "Missingness (% NA) by year. match_confidence and ncessch are NA for unmatched buildings by design.")
+```
+
+# Heating and cooling (HVAC)
+
+## Presence and condition
+
+```{r s2-present}
+hvac_sys |>
+  summarise(pres = pct1(mean(present, na.rm = TRUE)),
+            cna = pct1(mean(is.na(condition))),
+            .by = c(label, year)) |>
+  mutate(cell = sprintf("%.0f / %.1f", pres, cna)) |>
+  select(label, year, cell) |>
+  arrange(year) |>
+  pivot_wider(names_from = year, values_from = cell) |>
+  arrange(label) |>
+  kable(caption = "HVAC systems: % present / % of rows with condition missing, by year. 2005 presence is derived from the condition rating (rated and not X means present), so it is not strictly comparable with 2010 and 2015.")
+
+```{r s2-cond, fig.height = 3.4}
+hvac_sys |>
+  filter(!is.na(condition)) |>
+  count(year, label, condition) |>
+  mutate(share = n / sum(n), .by = c(year, label)) |>
+  ggplot(aes(share, fct_rev(label), fill = condition)) +
+  geom_col() +
+  facet_wrap(~year) +
+  scale_fill_manual(values = cond_cols) +
+  scale_x_continuous(labels = scales::percent, breaks = c(0, .5, 1)) +
+  labs(title = "Condition of rated HVAC systems (shares among rated)", x = NULL, y = NULL, fill = NULL)
+```
+
+```{r s2-dummies}
+dummies <- c("heat_boiler_hot_water", "heat_boiler_steam", "heat_furnace",
+             "heat_unit_ventilation", "heat_geothermal", "heat_biomass",
+             "heat_electric", "heat_other", "tech_cv", "tech_vav",
+             "tech_dual_duct", "tech_other", "hvac_central_hvac",
+             "cooling_central", "cooling_window_units_text")
+w |>
+  summarise(across(all_of(dummies), \(x) mean(x, na.rm = TRUE)), .by = year) |>
+  pivot_longer(-year, names_to = "variable", values_to = "share") |>
+  left_join(
+    w |> summarise(across(all_of(dummies), \(x) sum(!is.na(x))), .by = year) |>
+      pivot_longer(-year, names_to = "variable", values_to = "n"),
+    by = join_by(year, variable)
+  ) |>
+  mutate(cell = if_else(n == 0, "not asked", sprintf("%.1f%% (n=%d)", 100 * share, n))) |>
+  select(variable, year, cell) |>
+  pivot_wider(names_from = year, values_from = cell) |>
+  select(variable, all_of(YEARS)) |>
+  kable(caption = "Heat source, ventilation technology and cooling indicators: % TRUE among non-missing (n). Options not on a year's form are NA; cooling_window_units_text is text-derived from comments.")
+```
+
+```{r s2-miss-pattern}
+# Where does a missing condition come from? A system that is not present
+# should have no condition; a present system without condition is a real gap.
+hvac_sys |>
+  filter(is.na(condition)) |>
+  mutate(reason = case_when(
+    present %in% FALSE ~ "not present",
+    is.na(present) ~ "present unknown",
+    .default = "present, condition blank"
+  )) |>
+  count(label, reason) |>
+  pivot_wider(names_from = reason, values_from = n, values_fill = 0) |>
+  kable(caption = "Missing HVAC condition cells by reason, all years pooled")
+```
+
+## Missing condition with other information present
+
+```{r s2-recover-counts}
+# Cells where the condition is missing but a present-system answer exists:
+# these are the only cells a rule could ever fill.
+hvac_sys |>
+  filter(is.na(condition), !(present %in% FALSE)) |>
+  summarise(
+    `condition NA (system not absent)` = n(),
+    `remaining life present` = sum(!is.na(life)),
+    `year replaced present` = sum(!is.na(yr_replaced)),
+    `years since present` = sum(!is.na(since)),
+    .by = c(label, year)
+  ) |>
+  arrange(label, year) |>
+  kable(caption = "HVAC cells with condition missing (system not marked absent) and what else is filled")
+```
+
+```{r s2-life-box, fig.height = 5.2}
+# Remaining life by condition. Negative values and > 100 are entry errors and
+# are left out of the plot (counts below).
+life_ok <- \(d) filter(d, !is.na(life), life >= 0, life <= 100)
+excl_life <- long_sys |> filter(!is.na(life), life < 0 | life > 100) |> count(year)
+hvac_sys |>
+  life_ok() |> filter(!is.na(condition), cond_ok) |>
+  ggplot(aes(condition, life, fill = condition)) +
+  geom_boxplot(outlier.size = 0.3, linewidth = 0.3) +
+  facet_grid(label ~ year, scales = "free_y") +
+  scale_fill_manual(values = cond_cols, guide = "none") +
+  labs(title = "Remaining life (years) by condition, HVAC systems", x = NULL, y = NULL) +
+  theme(strip.text.y = element_text(size = 6, angle = 0))
+```
+
+```{r s2-count, include=FALSE}
+n_recover <- hvac_sys |>
+  filter(is.na(condition), !(present %in% FALSE), !is.na(life)) |>
+  nrow()
+n_cond_na <- hvac_sys |> filter(is.na(condition), !(present %in% FALSE)) |> nrow()
+```
+
+```{r s2-tree}
+# Could remaining life alone recover a missing condition? 5-fold CV of a
+# one-variable classification tree (rpart), against always guessing the most
+# common class. Model B adds years since replacement and survey year. Pure
+# feasibility check: nothing is written back to the data.
+set.seed(2015)
+cv_tree <- function(d, formula, k = 5) {
+  d <- d |> mutate(fold = sample(rep(seq_len(k), length.out = n())))
+  pred <- rep(NA_character_, nrow(d))
+  for (f in seq_len(k)) {
+    fit <- rpart(formula, data = filter(d, fold != f), method = "class",
+                 control = rpart.control(cp = 0.002, minbucket = 25))
+    pred[d$fold == f] <- as.character(predict(fit, filter(d, fold == f), type = "class"))
+  }
+  tibble(
+    n = nrow(d),
+    baseline = max(prop.table(table(d$condition))),
+    accuracy = mean(pred == as.character(d$condition)),
+    # S and E vs U and N: the split that matters for "needs work"
+    acc_good_poor = mean((pred %in% c("S", "E")) == (d$condition %in% c("S", "E"))),
+    recall_UN = mean(pred[d$condition %in% c("U", "N")] %in% c("U", "N")),
+    share_UN = mean(d$condition %in% c("U", "N"))
+  )
+}
+tree_data <- hvac_sys |>
+  filter(!is.na(condition), !is.na(life), life >= 0, life <= 100) |>
+  mutate(condition = factor(as.character(condition), levels = COND), year = as.character(year))
+tree_res <- tree_data |>
+  group_split(label) |>
+  map(\(d) {
+    a <- cv_tree(d, condition ~ life)
+    b <- cv_tree(filter(d, !is.na(since)), condition ~ life + since + year)
+    bind_rows(
+      mutate(a, model = "A: life only"),
+      mutate(b, model = "B: life + years since + year")
+    ) |> mutate(system = as.character(d$label[1]), .before = 1)
+  }) |>
+  list_rbind()
+tree_res |>
+  mutate(across(c(baseline, accuracy, acc_good_poor, recall_UN, share_UN), pct1)) |>
+  select(system, model, n, `baseline %` = baseline, `accuracy %` = accuracy,
+         `S/E vs U/N accuracy %` = acc_good_poor, `share U/N %` = share_UN,
+         `U/N recall %` = recall_UN) |>
+  kable(caption = "Can remaining life recover condition? 5-fold cross-validated tree accuracy against the majority-class baseline (cells with condition and life both present)")
+```
+
+The check asks whether remaining life carries enough signal to fill the blank conditions. An accuracy close to the baseline, and a low recall for U and N, means it does not: the tree simply predicts "S". `r excl_life |> summarise(n = sum(n)) |> pull(n)` remaining-life values (all systems) are negative or above 100 and were left out.
+
+# Indoor air quality, moisture and cleanliness
+
+```{r s3-gfp, fig.height = 2.4}
+gfp_plot <- function(var, title) {
+  w |>
+    filter(!is.na(.data[[var]])) |>
+    count(year, level = as.character(.data[[var]])) |>
+    mutate(share = n / sum(n), level = factor(level, levels = c("P", "F", "G")),
+           .by = year) |>
+    ggplot(aes(level, share, fill = year)) +
+    geom_col(position = position_dodge(0.8), width = 0.75) +
+    scale_fill_manual(values = year_cols) +
+    scale_y_continuous(labels = scales::percent) +
+    labs(title = title, x = NULL, y = NULL)
+}
+(gfp_plot("iaq_ventilation_rating", "Ventilation") +
+   gfp_plot("iaq_moisture_rating", "Moisture") +
+   gfp_plot("iaq_filter_condition", "Filter condition") +
+   gfp_plot("env_cleanliness", "Cleanliness")) +
+  plot_layout(guides = "collect", nrow = 1)
+```
+
+```{r s3-yn}
+# % of non-missing answers that are TRUE, with % missing, per year
+yn_table <- function(vars, caption) {
+  vars |>
+    map(\(v) w |>
+          summarise(yes = pct1(mean(.data[[v]], na.rm = TRUE)),
+                    na = pct1(mean(is.na(.data[[v]]))), .by = year) |>
+          mutate(variable = v)) |>
+    list_rbind() |>
+    pivot_wider(names_from = year, values_from = c(yes, na)) |>
+    select(variable, yes_2005, yes_2010, yes_2015, na_2005, na_2010, na_2015) |>
+    kable(caption = caption,
+          col.names = c("variable", "% Y 2005", "% Y 2010", "% Y 2015",
+                        "% NA 2005", "% NA 2010", "% NA 2015"))
+}
+yn_table(c("iaq_dampers_working", "iaq_duct_debris", "iaq_intake_debris",
+           "iaq_intakes_unblocked", "iaq_outside_air_adequate",
+           "iaq_epa_tools_for_schools", "iaq_other_iaq_plan",
+           "iaq_iaq_designated_person", "iaq_paper_faced_surfaces",
+           "iaq_cellulose_surfaces"),
+         "Ventilation and IAQ-plan items (a blank row means not asked that year)")
+yn_table(c("iaq_class_roof_leaks", "iaq_other_roof_leaks", "iaq_class_plumbing_leaks",
+           "iaq_other_plumbing_leaks", "iaq_class_condensation",
+           "iaq_other_condensation", "iaq_class_water_damage",
+           "iaq_other_water_damage", "iaq_stains_mold_water_damage",
+           "iaq_mold_classrooms", "iaq_mold_common_areas", "iaq_mold_grilles",
+           "iaq_mold_other", "iaq_moldy_odors", "iaq_mold_visible_or_odors_2015",
+           "iaq_intake_near_bus", "iaq_intake_near_garbage",
+           "iaq_intake_near_trucks", "iaq_fresh_air_intake_location_2015"),
+         "Moisture, mold and air-intake items (not asked = 100% NA)")
+yn_table(c("env_cockroaches", "env_rodents", "env_wood_insects", "env_other_vermin"),
+         "Vermin items")
+```
+
+## Composites
+
+The composites follow the revised rule: Y if any asked item is Y, N if at least one item has a valid answer and none is Y, NA when no item is valid. **Not strictly comparable across years**: mold uses 4 items in 2005, 3 in 2010 and 1 in 2015; water damage uses class and other items in 2005 and 2015 but only the stains item in 2010; intake uses three items in 2005 and 2010 and one in 2015. Only `water_leak_any` (six leak and condensation items) is asked identically every year.
+
+```{r s3-comp}
+comps <- c("mold_any", "water_leak_any", "water_damage_any", "intake_hazard")
+w |>
+  summarise(across(all_of(comps), list(
+    yes = \(x) pct1(mean(x, na.rm = TRUE)),
+    na = \(x) pct1(mean(is.na(x)))
+  )), .by = year) |>
+  arrange(year) |>
+  pivot_longer(-year, names_to = c("composite", ".value"), names_pattern = "(.*)_(yes|na)") |>
+  pivot_wider(names_from = year, values_from = c(yes, na)) |>
+  kable(caption = "Composites: % Y among non-missing and % NA, by year",
+        col.names = c("composite", "% Y 2005", "% Y 2010", "% Y 2015",
+                      "% NA 2005", "% NA 2010", "% NA 2015"))
+```
+
+```{r s3-comp-corr}
+# Phi coefficients (correlation of 0/1 indicators) between composites, by year
+phi <- w |>
+  group_split(year) |>
+  map(\(d) {
+    m <- d |> select(all_of(comps)) |> mutate(across(everything(), as.numeric))
+    cm <- cor(m, use = "pairwise.complete.obs")
+    as_tibble(cm, rownames = "a") |>
+      pivot_longer(-a, names_to = "b", values_to = "phi") |>
+      filter(a < b) |>
+      mutate(year = as.character(d$year[1]))
+  }) |>
+  list_rbind() |>
+  mutate(pair = paste(a, "x", b)) |>
+  select(pair, year, phi) |>
+  pivot_wider(names_from = year, values_from = phi)
+kable(phi, digits = 2, caption = "Correlation (phi) between composites, by year")
+```
+
+```{r s3-comp-age, fig.height = 3.3}
+# Composites against building age and against the roof / window / foundation
+# condition (roof 2005 excluded because it is unreliable).
+age_band <- \(x) cut(x, c(-Inf, 1949, 1969, 1989, Inf),
+                     labels = c("<1950", "1950-69", "1970-89", "1990+"))
+comp_long <- w |>
+  mutate(age_band = age_band(building_age),
+         roof_cond = if_else(year == "2005", NA, as.character(roof_condition)),
+         wind_cond = as.character(windows_condition)) |>
+  pivot_longer(all_of(comps), names_to = "composite", values_to = "value")
+comp_long |>
+  filter(!is.na(age_band), !is.na(value)) |>
+  summarise(pct = 100 * mean(value), n = n(), .by = c(composite, year, age_band)) |>
+  ggplot(aes(age_band, pct, colour = year, group = year)) +
+  geom_line() + geom_point(size = 1) +
+  facet_wrap(~composite, nrow = 1, scales = "free_y") +
+  scale_colour_manual(values = year_cols) +
+  labs(title = "% of buildings with composite = Y, by building age band", x = NULL, y = "%", colour = NULL) +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+
+```{r s3-comp-cond}
+comp_long |>
+  filter(!is.na(value)) |>
+  pivot_longer(c(roof_cond, wind_cond), names_to = "item", values_to = "cond") |>
+  filter(!is.na(cond)) |>
+  summarise(pct = pct1(mean(value)), .by = c(composite, item, cond)) |>
+  mutate(cond = factor(cond, levels = COND)) |>
+  arrange(composite, item, cond) |>
+  pivot_wider(names_from = cond, values_from = pct) |>
+  mutate(item = recode(item, roof_cond = "roof condition (2010, 2015)", wind_cond = "windows condition (all years)")) |>
+  kable(caption = "% composite = Y by roof and window condition (pooled years)")
+```
+
+## Carpet (2010 and 2015 only) and cleanliness
+
+```{r s3-carpet}
+w |>
+  filter(year != "2005") |>
+  summarise(
+    `carpet present, %` = pct1(mean(carpet_present, na.rm = TRUE)),
+    `carpet condition, % NA` = pct1(mean(is.na(carpet_condition))),
+    `E, %` = pct1(mean(carpet_condition == "E", na.rm = TRUE)),
+    `S, %` = pct1(mean(carpet_condition == "S", na.rm = TRUE)),
+    `U or N, %` = pct1(mean(carpet_condition %in% c("U", "N"), na.rm = TRUE)),
+    `in instructional space, %` = pct1(mean(carpet_loc_instructional, na.rm = TRUE)),
+    `in common area, %` = pct1(mean(carpet_loc_common, na.rm = TRUE)),
+    .by = year
+  ) |>
+  arrange(year) |>
+  kable(caption = "Carpet: asked in 2010 and 2015 only (2005 is 100% NA)")
+```
+
+```{r s3-miss}
+miss_table(c("iaq_ventilation_rating", "iaq_moisture_rating", "iaq_filter_condition",
+             "iaq_outside_air_adequate", "iaq_class_roof_leaks", "iaq_class_water_damage",
+             "iaq_mold_where", "mold_any", "water_leak_any", "water_damage_any",
+             "intake_hazard", "env_cleanliness", "env_appearance", "env_rodents",
+             "carpet_condition")) |>
+  kable(caption = "Missingness (% NA) by year; 100 means not asked that year")
+```
+
+# Remaining life and replacement cost by condition
+
+```{r s4-prep}
+# EDA-only exclusions: negative or > 100 remaining life; negative cost,
+# cost above $100 million, or cost per gsf above $500 (entry errors such as
+# a cost typed in cents). Counts are shown below, the data are not changed.
+sys4 <- long_sys |>
+  filter(cond_ok, !is.na(condition)) |>
+  mutate(
+    life_bad = !is.na(life) & (life < 0 | life > 100),
+    cost_gsf = if_else(gsf > 0, cost / gsf, NA_real_),
+    cost_bad = !is.na(cost) & (cost < 0 | cost > 1e8 | (!is.na(cost_gsf) & cost_gsf > 500)),
+    life_use = if_else(life_bad, NA_real_, life),
+    cost_use = if_else(cost_bad, NA_real_, cost),
+    cost_gsf_use = if_else(cost_bad, NA_real_, cost_gsf)
+  )
+excl <- sys4 |>
+  summarise(`life values excluded` = sum(life_bad),
+            `of non-missing life` = sum(!is.na(life)),
+            `cost values excluded` = sum(cost_bad),
+            `of non-missing cost` = sum(!is.na(cost)))
+```
+
+Rated cells with life or cost values excluded in this section: `r excl[[1]]` of `r excl[[2]]` life values (negative or above 100) and `r excl[[3]]` of `r excl[[4]]` cost values (negative, above $100M or above $500 per gsf). Cost of exactly 0 is common (not reported) and is treated as "no cost given", so costs are summarised among values above 0.
+
+```{r s4-summary}
+sum_stats <- \(d) d |>
+  summarise(
+    n = n(),
+    `n with life` = sum(!is.na(life_use)),
+    `life median` = median(life_use, na.rm = TRUE),
+    `life Q1` = quantile(life_use, .25, na.rm = TRUE),
+    `life Q3` = quantile(life_use, .75, na.rm = TRUE),
+    `% life <= 1` = pct1(mean(life_use <= 1, na.rm = TRUE)),
+    `% <= 2` = pct1(mean(life_use <= 2, na.rm = TRUE)),
+    `% <= 5` = pct1(mean(life_use <= 5, na.rm = TRUE)),
+    `cost median ($k)` = median(cost_use[cost_use > 0], na.rm = TRUE) / 1000,
+    `$/gsf median` = median(cost_gsf_use[cost_use > 0], na.rm = TRUE),
+    .by = c(label, condition)
+  ) |>
+  arrange(label, condition)
+sys4 |>
+  sum_stats() |>
+  kable(digits = 1, caption = "Remaining life and cost by system and condition, all years pooled. Q1 and Q3 give the IQR. * Roof: 2005 condition excluded (unreliable).")
+```
+
+```{r s4-peryear}
+sys4 |>
+  filter(!is.na(life_use)) |>
+  summarise(pct = pct1(mean(life_use <= 2)), n = n(), .by = c(label, year, condition)) |>
+  mutate(cell = sprintf("%.0f%% (%d)", pct, n)) |>
+  select(label, year, condition, cell) |>
+  pivot_wider(names_from = condition, values_from = cell) |>
+  arrange(label, year) |>
+  kable(caption = "% of cells with remaining life <= 2 years (n) by condition, per system and year")
+```
+
+```{r s4-median-year, fig.height = 3.2}
+sys4 |>
+  filter(!is.na(life_use)) |>
+  summarise(med = median(life_use), .by = c(year, condition, group)) |>
+  ggplot(aes(condition, med, colour = year, group = year)) +
+  geom_line() + geom_point(size = 1.2) +
+  facet_wrap(~group) +
+  scale_colour_manual(values = year_cols) +
+  labs(title = "Median remaining life by condition and year (HVAC, envelope, interior)",
+       x = NULL, y = "years", colour = NULL)
+```
+
+## Ratings that disagree with remaining life
+
+```{r s4-anomaly}
+anom <- sys4 |>
+  filter(!is.na(life_use)) |>
+  summarise(
+    `E or S rated` = sum(condition %in% c("E", "S")),
+    `E/S with life <= 1` = sum(condition %in% c("E", "S") & life_use <= 1),
+    `E/S with life <= 2` = sum(condition %in% c("E", "S") & life_use <= 2),
+    `U or N rated` = sum(condition %in% c("U", "N")),
+    `U/N with life >= 10` = sum(condition %in% c("U", "N") & life_use >= 10),
+    `U/N with life >= 20` = sum(condition %in% c("U", "N") & life_use >= 20),
+    .by = year
+  ) |>
+  arrange(year)
+anom |>
+  mutate(`% E/S life <= 2` = pct1(`E/S with life <= 2` / `E or S rated`),
+         `% U/N life >= 10` = pct1(`U/N with life >= 10` / `U or N rated`)) |>
+  kable(caption = "All systems pooled, per year: ratings that look inconsistent with remaining life")
+```
+
+```{r s4-anomaly-system}
+sys4 |>
+  filter(!is.na(life_use)) |>
+  summarise(
+    `E/S, n` = sum(condition %in% c("E", "S")),
+    `E/S life <= 2, %` = pct1(mean(life_use[condition %in% c("E", "S")] <= 2)),
+    `U/N, n` = sum(condition %in% c("U", "N")),
+    `U/N life >= 10, %` = pct1(mean(life_use[condition %in% c("U", "N")] >= 10)),
+    .by = label
+  ) |>
+  arrange(label) |>
+  kable(caption = "Inconsistent ratings by system (pooled years)")
+```
+
+### Candidate reassignment rule (counts only)
+
+A rule such as "S or E with at most *t* years of remaining life is moved down one category" would change the following cells. Nothing is changed in the data.
+
+```{r s4-rule}
+thr <- c(1, 2, 3)
+rule_counts <- map(thr, \(t) {
+  sys4 |>
+    filter(!is.na(life_use), condition %in% c("E", "S"), life_use <= t) |>
+    count(year, condition, name = "n_changed") |>
+    mutate(threshold = paste0("<= ", t, " yr"))
+}) |>
+  list_rbind()
+base <- sys4 |>
+  filter(!is.na(life_use), condition %in% c("E", "S")) |>
+  count(year, condition, name = "n_rated")
+rule_counts |>
+  left_join(base, by = join_by(year, condition)) |>
+  mutate(cell = sprintf("%d (%.1f%%)", n_changed, 100 * n_changed / n_rated)) |>
+  select(year, condition, threshold, cell) |>
+  pivot_wider(names_from = threshold, values_from = cell) |>
+  arrange(year, desc(condition)) |>
+  kable(caption = "Cells that would move down under each threshold (all systems pooled; % of rated cells with life known)")
+
+
+by_sys_rule <- map(thr, \(t) {
+  sys4 |>
+    filter(!is.na(life_use), condition %in% c("E", "S")) |>
+    summarise(n = sum(life_use <= t), .by = label) |>
+    mutate(threshold = paste0("<= ", t, " yr"))
+}) |>
+  list_rbind() |>
+  pivot_wider(names_from = threshold, values_from = n) |>
+  arrange(label)
+kable(by_sys_rule, caption = "Same rule by system: E/S cells that would move down (all years)")
+```
+
+```{r s4-cost, fig.height = 3.2}
+sys4 |>
+  filter(!is.na(cost_gsf_use), cost_use > 0, group %in% c("HVAC", "Envelope")) |>
+  ggplot(aes(condition, cost_gsf_use, fill = condition)) +
+  geom_boxplot(outlier.size = 0.2, linewidth = 0.3) +
+  scale_y_log10() +
+  facet_wrap(~label, nrow = 2) +
+  scale_fill_manual(values = cond_cols, guide = "none") +
+  labs(title = "Replacement cost per gsf by condition (log scale, cost > 0)", x = NULL, y = "$ per gsf")
+```
+
+## Does the pattern differ by year, source or district?
+
+```{r s4-year}
+# 2015 is the spreadsheet; 2005 and 2010 are PDF extraction
+sys4 |>
+  filter(!is.na(life_use), condition %in% c("E", "S")) |>
+  summarise(`E/S life <= 2, %` = pct1(mean(life_use <= 2)),
+            `E/S life == 0, %` = pct1(mean(life_use == 0)),
+            `median life, E/S` = median(life_use),
+            n = n(), .by = c(year)) |>
+  arrange(year) |>
+  mutate(source = if_else(year == "2015", "NYSED spreadsheet", "PDF extraction")) |>
+  kable(caption = "Short remaining life among E/S cells, by year and source")
+```
+
+```{r s4-district}
+# Rater effects: is the share of "S" cells with <= 2 years of life
+# concentrated in some districts? Random-intercept logistic model on E/S
+# cells, district as the grouping; ICC on the latent scale = var / (var + pi^2/3).
+dist_data <- sys4 |>
+  filter(!is.na(life_use), condition %in% c("E", "S"), !is.na(district)) |>
+  mutate(short = life_use <= 2) |>
+  add_count(district) |>
+  filter(n >= 30)
+fit_d <- glmer(short ~ year + (1 | district), data = dist_data, family = binomial,
+               control = glmerControl(optimizer = "bobyqa"))
+vc <- as.numeric(VarCorr(fit_d)$district)
+icc <- vc / (vc + pi^2 / 3)
+dist_share <- dist_data |>
+  summarise(share = mean(short), n = n(), .by = district)
+```
+
+Among `r n_distinct(dist_data$district)` districts with at least 30 E/S cells (`r format(nrow(dist_data), big.mark = ",")` cells), the district-level intraclass correlation of "E/S with at most 2 years of life" is **`r round(icc, 2)`** (random-intercept logistic model with year fixed). A large value would mean that rating style, or whoever fills in the survey for a district, matters more than the building. The 10 districts with the highest share are below; they show how concentrated the pattern is.
+
+```{r s4-district-top}
+dist_share |>
+  arrange(desc(share), desc(n)) |>
+  head(10) |>
+  mutate(share = pct1(share)) |>
+  kable(col.names = c("district", "% E/S with life <= 2", "E/S cells"),
+        caption = "Districts with the highest share of E/S cells with <= 2 years of remaining life (>= 30 cells)")
+```
+
+```{r s4-submit}
+# Same buildings in more than one year: does life roll down by 5 years from
+# one survey to the next? Years are 5 apart, so remaining life should fall by
+# about 5 per cycle unless it is reset by a replacement.
+panel <- w |>
+  filter(!is.na(beds_district_12)) |>
+  select(year, beds_district_12, building_id, hvac_heat_generation_remaining_life_years,
+         roof_remaining_life_years) |>
+  mutate(year = as.character(year)) |>
+  pivot_longer(ends_with("_years"), names_to = "item", values_to = "life") |>
+  filter(!is.na(life), life >= 0, life <= 100) |>
+  pivot_wider(names_from = year, values_from = life, values_fn = first,
+              names_prefix = "y")
+panel |>
+  summarise(
+    `pairs 2005-2010` = sum(!is.na(y2005) & !is.na(y2010)),
+    `median change 2005-2010` = median((y2010 - y2005)[!is.na(y2005) & !is.na(y2010)]),
+    `pairs 2010-2015` = sum(!is.na(y2010) & !is.na(y2015)),
+    `median change 2010-2015` = median((y2015 - y2010)[!is.na(y2010) & !is.na(y2015)]),
+    .by = item
+  ) |>
+  kable(caption = "Same building (district + building id), change in reported remaining life across surveys. About -5 is expected between surveys without replacement.")
+```
+
+# Findings and open questions
+
+```{r findings-numbers, include=FALSE}
+es_short <- pct1(anom[["E/S with life <= 2"]] / anom[["E or S rated"]])
+f_roof <- w |> filter(year == "2005") |> summarise(e = mean(roof_condition == "E", na.rm = TRUE)) |> pull(e)
+```
+
+All numbers below come from the tables above; nothing in the data was changed.
+
+## What looks wrong or surprising
+
+1. **2005 roof condition is not usable.** About `r pct1(f_roof)`% of 2005 roofs are "E" (3 "S"), against about 80% "S" in 2010 and 2015. It is excluded from every condition analysis here and should be set to NA, or re-extracted, before modelling.
+2. **A missing HVAC condition is rare and cannot be rebuilt from remaining life.** Of `r n_cond_na` HVAC cells with a missing condition where the system is not marked absent, only `r n_recover` have a remaining life (all 2005 heat generation and heating fuel). Even where both exist, a cross-validated tree on remaining life (with or without years since replacement and year) is no better than guessing the most common class, and finds at most about a quarter of the U/N cells (Table 9). A recovery rule is not feasible and not worth building.
+3. **Condition and remaining life agree on average but not cell by cell.** Median life is about 20 to 25 years for E, 10 to 15 for S, 3 to 5 for U and 0 to 1 for N. Still, `r min(es_short)`% to `r max(es_short)`% of E or S cells report 2 or fewer years of life, and 8 to 12% of U or N cells report 10 or more (24% for exterior walls and 38% for foundations, where a poor rating with a long life is plausible, so any rule should not apply to those).
+4. **Candidate reassignment ("S or E with <= t years of life moves down").** It would change 2,629 cells at t = 1, 3,881 at t = 2 and 5,518 at t = 3 (about 3, 5 and 7% of rated E/S cells; almost all are S, very few E). The share is highest for air handling (9%) and roof, windows and carpet (6 to 8%) and lowest for foundation and heating fuel (1 to 2%).
+5. **District style matters.** The district-level intraclass correlation of "E/S with <= 2 years of life" is `r round(icc, 2)`, so who fills in the survey explains a lot of the pattern. A global rule would partly correct district habits but also overwrite real variation; a district-level flag may be the safer route.
+6. **Remaining life does not tick down by 5 between surveys.** For the same building the median change in heat-generation life is -1 (2005 to 2010) and -4 (2010 to 2015); for the roof 0 and -2. Some districts may carry the number forward (not tested), which weakens remaining life as a measure of true condition. The share of E/S cells with <= 2 years rises from 3.9% (2005) to 4.7% and 5.0%, and with exactly 0 from 1.2% to 2.2%; 2015 is the spreadsheet source.
+7. **Composites differ by construction.** In 2010 `mold_any` contains the stains item, which is also the whole of `water_damage_any` that year (phi 0.95), and `mold_any` is 19.8% Y in 2010 against 5.4% in 2005 and 8.0% in 2015. `intake_hazard` falls from 15% to 8% and 2010 "garbage" is 0.0%. Only `water_leak_any` (31%, 28%, 24%) is asked identically every year. Composites rise with worse roof and window condition (for example mold_any 36% with a roof N against 9% with E), which supports their use as indicators.
+8. **Missingness.** The 2005 NA share is high for `iaq_outside_air_adequate` (36%; U answers are set to NA) and `iaq_ventilation_rating` (18%); `iaq_other_iaq_plan` is 40 to 46% NA in every year it is asked. Carpet is absent in 2005; `iaq_iaq_designated_person`, paper-faced and cellulose surfaces are not asked in 2005.
+9. **Cost.** Cost of 0 is common and treated as "not given". `r excl[[3]]` cost values (negative, over $100M or over $500 per gsf) and `r excl[[1]]` remaining-life values were excluded in section 5. Median cost per gsf rises with worse condition for most systems, but the cost fields are sparse for N cells (tens of cells per system).
+10. **Size.** `r nrow(trim_gps)` building-years have more than 500 classroom sq ft per registered student; the range check also lists extreme students, floors and remaining-life values that were not cleaned.
+
+## Decisions made after this report
+
+* **2005 roof condition:** kept as extracted, flagged unreliable.
+* **Short remaining life:** E/S with 5 or fewer years left becomes U in new `<system>_condition_derived` columns (not walls or foundation); the original rating is kept. *Updated after the final-variable review below: heat generation, heating fuel and the cooling unit use 3 or fewer years; the shared systems (piped, ducted, air handling, controls) use 5.*
+* **Moisture rating:** Fair becomes Poor when two or more other moisture signs are reported, in `iaq_moisture_rating_derived` (added after the final-variable review below); the original rating is kept.
+* **District rating style:** ignored for now.
+* **Mold:** new `mold_damage_odor_any` (mold, stains / water damage or moldy odors) is the cross-year variable.
+* **Cost 0, extremes, derived 2005 "present":** left as is / accepted.
+
+# Candidate final analysis variables
+
+```{r final-build}
+# Four candidate analysis variables, built here from the clean table so the
+# choices can be inspected before they move into 02_harmonize_variables.R.
+# IAQ plan items (epa_tools_for_schools, other_iaq_plan, iaq_designated_person)
+# are left out on purpose: a plan is not a building condition.
+LEV <- c("N", "U", "S", "E")
+n_obs <- \(m) rowSums(!is.na(m))
+rate_bad <- \(x) case_when(x == "G" ~ 0, x == "F" ~ 1, x == "P" ~ 2, .default = NA_real_)
+
+fin <- w |>
+  mutate(
+    # 1 heating: heat generation, adjusted for short remaining life
+    heat_condition = hvac_heat_generation_condition_derived,
+    # 2 cooling: no cooling is the lowest level, below N
+    cool_condition = factor(
+      case_when(
+        hvac_cooling_present %in% FALSE ~ "none",
+        .default = as.character(hvac_cooling_condition_derived)
+      ),
+      levels = c("none", LEV), ordered = TRUE
+    ),
+    # 3 moisture: count of problems across four indicators (0 to 5)
+    m_leak = as.numeric(water_leak_any),
+    m_mold = as.numeric(mold_damage_odor_any),
+    m_found = as.numeric(foundation_water_penetration),
+    m_rate = rate_bad(as.character(iaq_moisture_rating)),
+    # 4 IAQ: mean of seven 0-1 problem indicators (plan items excluded)
+    q_vent = rate_bad(as.character(iaq_ventilation_rating)) / 2,
+    q_filter = rate_bad(as.character(iaq_filter_condition)) / 2,
+    q_air = as.numeric(!iaq_outside_air_adequate),
+    q_damper = as.numeric(!iaq_dampers_working),
+    q_duct = as.numeric(iaq_duct_debris),
+    q_intdebris = as.numeric(iaq_intake_debris),
+    q_blocked = as.numeric(!iaq_intakes_unblocked)
+  )
+m_cols <- c("m_leak", "m_mold", "m_found", "m_rate")
+q_cols <- c("q_vent", "q_filter", "q_air", "q_damper", "q_duct", "q_intdebris", "q_blocked")
+fin <- fin |>
+  mutate(
+    moisture_n_obs = n_obs(pick(all_of(m_cols))),
+    # needs at least 3 of 4 indicators observed, otherwise NA
+    moisture_score = if_else(moisture_n_obs >= 3,
+                             rowSums(pick(all_of(m_cols)), na.rm = TRUE), NA_real_),
+    moisture_cat = cut(moisture_score, c(-Inf, 0, 1, Inf),
+                       labels = c("none", "one problem", "two or more"), ordered_result = TRUE),
+    iaq_n_obs = n_obs(pick(all_of(q_cols))),
+    # needs at least 4 of 7 observed; mean of the observed ones
+    iaq_score = if_else(iaq_n_obs >= 4,
+                        rowMeans(pick(all_of(q_cols)), na.rm = TRUE), NA_real_),
+    iaq_cat = cut(iaq_score, c(-Inf, 0, 0.2, Inf),
+                  labels = c("none", "some", "many"), ordered_result = TRUE)
+  )
+
+# District for each building: BCS district (beds_district_12) to the CCD LEA id
+# through the 02 crosswalk; the LEA id is the Census school-district GEOID
+xwalk <- readRDS(here("02_identify_schools", "data_rds", "district_crosswalk.rds")) |>
+  transmute(year = factor(year, levels = YEARS), beds_district_12, leaid = ccd_leaid) |>
+  distinct(year, beds_district_12, .keep_all = TRUE)
+fin <- left_join(fin, xwalk, by = c("year", "beds_district_12"))
+
+# Census school-district boundaries (2020 cartographic files, cached after the
+# first run). Unified and elementary districts tile the state; the three
+# secondary districts overlap them and are skipped
+options(tigris_use_cache = TRUE)
+get_sd <- \(type) tigris::school_districts("NY", type = type, cb = TRUE,
+                                           year = 2020, progress_bar = FALSE) |>
+  select(leaid = GEOID, district = NAME)
+ny_districts <- bind_rows(get_sd("unified"), get_sd("elementary"))
+ny_state <- tigris::states(cb = TRUE, year = 2020, progress_bar = FALSE) |>
+  filter(STUSPS == "NY")
+```
+
+```{r final-defs}
+tribble(
+  ~variable, ~built_from, ~notes,
+  "heat_condition", "hvac_heat_generation_condition_derived", "E > S > U > N; E/S with <= 3 years left counted as U. Fuel and the shared systems are not used (compare below)",
+  "cool_condition", "hvac_cooling_present, hvac_cooling_condition_derived", "none < N < U < S < E; no central cooling is the lowest level. In 2005 'present' is derived from the rating",
+  "moisture_score / moisture_cat", "water_leak_any, mold_damage_odor_any, foundation_water_penetration, iaq_moisture_rating (G 0, F 1, P 2)", "Sum of problems, 0 to 5; needs 3 of 4 observed. Category: none / one / two or more",
+  "iaq_score / iaq_cat", "ventilation rating, filter condition (G/F/P), outside air inadequate, dampers not working, duct debris, intake debris, intakes blocked", "Mean of 0-1 problem indicators; needs 4 of 7 observed. Category: none / some (<= 0.2) / many. IAQ plan items excluded"
+) |> kable(caption = "Candidate final variables")
+```
+
+## Heating and cooling
+
+```{r final-hvac, fig.height = 3.6}
+hvac_long <- fin |>
+  select(year, heat_condition, cool_condition) |>
+  mutate(across(-year, as.character)) |>
+  pivot_longer(-year, names_to = "var", values_to = "level") |>
+  filter(!is.na(level)) |>
+  count(year, var, level) |>
+  mutate(share = n / sum(n), .by = c(year, var),
+         level = factor(level, levels = c("none", LEV)),
+         var = recode(var, heat_condition = "Heating (heat generation)",
+                      cool_condition = "Cooling (none = lowest)"))
+ggplot(hvac_long, aes(year, share, fill = level)) +
+  geom_col() +
+  facet_wrap(~var) +
+  scale_fill_manual(values = c(none = "#4D4D4D", cond_cols)) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = NULL, y = "Share of rated buildings", fill = NULL)
+
+fin |>
+  summarise(
+    `heat: downgraded E/S to U` = pct1(mean(heat_condition != hvac_heat_generation_condition &
+                                            !is.na(hvac_heat_generation_condition), na.rm = TRUE)),
+    `heat: missing` = pct1(mean(is.na(heat_condition))),
+    `cooling: none` = pct1(mean(cool_condition == "none", na.rm = TRUE)),
+    `cooling: missing` = pct1(mean(is.na(cool_condition))),
+    .by = year
+  ) |>
+  arrange(year) |>
+  kable(caption = "Heating and cooling: percent of building-years")
+
+# Would the shared piped distribution or fuel tell a different story than heat generation?
+fin |>
+  mutate(across(c(heat_condition, hvac_piped_distribution_condition_derived,
+                  hvac_heating_fuel_condition_derived), as.integer)) |>
+  summarise(
+    `r(heat gen, piped distribution)` = cor(heat_condition, hvac_piped_distribution_condition_derived, use = "complete.obs", method = "spearman"),
+    `r(heat gen, heating fuel)` = cor(heat_condition, hvac_heating_fuel_condition_derived, use = "complete.obs", method = "spearman")
+  ) |>
+  kable(digits = 2, caption = "Spearman correlation of heat generation with other heating components")
+```
+
+## Mold, moisture and humidity
+
+```{r final-moist, fig.height = 3.4}
+fin |>
+  select(year, all_of(m_cols)) |>
+  pivot_longer(-year, names_to = "item", values_to = "v") |>
+  summarise(share_problem = mean(v > 0, na.rm = TRUE),
+            share_missing = mean(is.na(v)), .by = c(year, item)) |>
+  mutate(item = recode(item, m_leak = "Leaks / condensation", m_mold = "Mold, stains, damage or odors",
+                       m_found = "Foundation water penetration", m_rate = "Moisture rating F or P")) |>
+  ggplot(aes(year, share_problem, fill = year)) +
+  geom_col(width = 0.7) +
+  facet_wrap(~item, nrow = 1) +
+  scale_fill_manual(values = year_cols, guide = "none") +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = NULL, y = "Share reporting a problem")
+
+fin |>
+  select(all_of(m_cols)) |>
+  rename(leak = m_leak, mold_damage_odor = m_mold, foundation_water = m_found, moisture_rating = m_rate) |>
+  cor(use = "pairwise.complete.obs") |>
+  kable(digits = 2, caption = "Correlation of the four moisture indicators (do they measure one thing?)")
+
+fin |>
+  filter(!is.na(moisture_cat)) |>
+  count(year, moisture_cat) |>
+  mutate(share = pct1(n / sum(n)), .by = year) |>
+  select(-n) |>
+  pivot_wider(names_from = year, values_from = share) |>
+  kable(caption = "Moisture category, % of building-years with a score")
+```
+
+## Indoor air quality
+
+```{r final-iaq, fig.height = 3.4}
+fin |>
+  select(year, all_of(q_cols)) |>
+  pivot_longer(-year, names_to = "item", values_to = "v") |>
+  summarise(share_problem = mean(v > 0, na.rm = TRUE), .by = c(year, item)) |>
+  mutate(item = recode(item, q_vent = "Ventilation F/P", q_filter = "Filter F/P",
+                       q_air = "Outside air inadequate", q_damper = "Dampers not working",
+                       q_duct = "Duct debris", q_intdebris = "Intake debris",
+                       q_blocked = "Intakes blocked")) |>
+  ggplot(aes(year, share_problem, fill = year)) +
+  geom_col(width = 0.7) +
+  facet_wrap(~item, nrow = 1) +
+  scale_fill_manual(values = year_cols, guide = "none") +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = NULL, y = "Share reporting a problem") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+fin |>
+  filter(!is.na(iaq_cat)) |>
+  count(year, iaq_cat) |>
+  mutate(share = pct1(n / sum(n)), .by = year) |>
+  select(-n) |>
+  pivot_wider(names_from = year, values_from = share) |>
+  kable(caption = "IAQ category, % of building-years with a score")
+
+# Should IAQ and moisture be one variable? Correlation between the two scores
+fin |>
+  summarise(`r(moisture score, IAQ score)` = cor(moisture_score, iaq_score, use = "complete.obs"),
+            `r(moisture score, IAQ score), 2010` = cor(moisture_score[year == "2010"], iaq_score[year == "2010"], use = "complete.obs")) |>
+  kable(digits = 2, caption = "Correlation of the moisture and IAQ scores (a low r argues for keeping them separate)")
+```
+
+## Comparison over time
+
+```{r final-time, fig.height = 3.6}
+# Mean level per year, with condition levels as numbers (N 1 ... E 4,
+# cooling none 0) so the four variables sit on one display; each panel has
+# its own scale, and higher is better for condition, worse for the scores
+by_year <- fin |>
+  summarise(
+    `Heating condition (1-4, higher better)` = mean(as.integer(heat_condition), na.rm = TRUE),
+    `Cooling condition (0-4, higher better)` = mean(as.integer(cool_condition) - 1, na.rm = TRUE),
+    `Moisture score (0-5, higher worse)` = mean(moisture_score, na.rm = TRUE),
+    `IAQ score (0-1, higher worse)` = mean(iaq_score, na.rm = TRUE),
+    .by = year
+  ) |>
+  pivot_longer(-year, names_to = "var", values_to = "mean")
+ggplot(by_year, aes(year, mean, group = 1)) +
+  geom_line() + geom_point(size = 2) +
+  facet_wrap(~var, scales = "free_y", nrow = 1) +
+  labs(x = NULL, y = "Mean, all buildings") +
+  theme(strip.text = element_text(size = 6.5))
+
+# The same, restricted to buildings present in all three surveys (district + building id),
+# so a change in the building mix cannot drive the trend
+panel_ids <- fin |>
+  filter(!is.na(beds_district_12)) |>
+  count(beds_district_12, building_id) |>
+  filter(n == 3)
+fin_bal <- semi_join(fin, panel_ids, by = c("beds_district_12", "building_id"))
+fin_bal |>
+  summarise(
+    buildings = n_distinct(paste(beds_district_12, building_id)),
+    heat = mean(as.integer(heat_condition), na.rm = TRUE),
+    cool = mean(as.integer(cool_condition) - 1, na.rm = TRUE),
+    moisture = mean(moisture_score, na.rm = TRUE),
+    iaq = mean(iaq_score, na.rm = TRUE),
+    .by = year
+  ) |>
+  arrange(year) |>
+  kable(digits = 2, caption = "Buildings in all three surveys: same variables as above")
+```
+
+## Building age
+
+```{r final-flags}
+# Four 0/1 "poor" flags per building-year, used for age and persistence below.
+# cooling none counts as poor; moisture / IAQ use the top category
+fin <- fin |>
+  mutate(
+    heat_bad = as.numeric(heat_condition %in% c("U", "N")) + 0 * as.numeric(!is.na(heat_condition)),
+    heat_bad = if_else(is.na(heat_condition), NA_real_, heat_bad),
+    cool_bad = if_else(is.na(cool_condition), NA_real_,
+                       as.numeric(cool_condition %in% c("none", "N", "U"))),
+    moist_bad = if_else(is.na(moisture_cat), NA_real_,
+                        as.numeric(moisture_cat == "two or more")),
+    iaq_bad = if_else(is.na(iaq_cat), NA_real_, as.numeric(iaq_cat == "many")),
+    n_bad = heat_bad + cool_bad + moist_bad + iaq_bad,
+    bkey = if_else(is.na(beds_district_12), NA_character_,
+                   paste(beds_district_12, building_id)),
+    age_bin = cut(building_age, c(-Inf, 10, 25, 50, 75, Inf),
+                  labels = c("<= 10", "11-25", "26-50", "51-75", "76+"))
+  )
+flag_names <- c(heat_bad = "Heating poor (U or N)", cool_bad = "Cooling none, N or U",
+                moist_bad = "Moisture: two or more problems", iaq_bad = "IAQ: many problems")
+```
+
+```{r final-age, fig.height = 3.8}
+fin |>
+  filter(!is.na(age_bin)) |>
+  select(year, age_bin, all_of(names(flag_names))) |>
+  pivot_longer(-c(year, age_bin), names_to = "var", values_to = "bad") |>
+  summarise(share = mean(bad, na.rm = TRUE), .by = c(year, age_bin, var)) |>
+  mutate(var = factor(flag_names[var], levels = flag_names)) |>
+  ggplot(aes(age_bin, share, colour = year, group = year)) +
+  geom_line() + geom_point(size = 1.5) +
+  facet_wrap(~var, nrow = 1) +
+  scale_colour_manual(values = year_cols) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = "Building age (years since built)", y = "Share rated poor", colour = NULL) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+fin |>
+  summarise(
+    buildings = sum(!is.na(building_age)),
+    `Heating condition` = cor(building_age, as.integer(heat_condition), use = "complete.obs", method = "spearman"),
+    `Cooling condition` = cor(building_age, as.integer(cool_condition), use = "complete.obs", method = "spearman"),
+    `Moisture score` = cor(building_age, moisture_score, use = "complete.obs", method = "spearman"),
+    `IAQ score` = cor(building_age, iaq_score, use = "complete.obs", method = "spearman"),
+    .by = year
+  ) |>
+  arrange(year) |>
+  kable(digits = 2, caption = "Spearman correlation with building age (condition: higher is better; scores: higher is worse)")
+
+# Age of the building is a weak proxy for the age of the equipment: heating
+# poor-rated share by years since the heat source was replaced
+fin |>
+  filter(!is.na(hvac_heat_generation_years_since_replaced),
+         hvac_heat_generation_years_since_replaced >= 0,
+         hvac_heat_generation_years_since_replaced <= 150) |>
+  mutate(since_bin = cut(hvac_heat_generation_years_since_replaced, c(-1, 5, 15, 30, 50, Inf),
+                         labels = c("0-5", "6-15", "16-30", "31-50", "51+"))) |>
+  summarise(n = n(), poor = pct1(mean(heat_bad, na.rm = TRUE)), .by = since_bin) |>
+  arrange(since_bin) |>
+  kable(col.names = c("Years since heat source replaced", "Building-years", "% heating poor (U/N)"),
+        caption = "Heating condition by time since replacement (all years pooled)")
+```
+
+## Persistence over time
+
+```{r final-persist}
+# Only buildings found in all three surveys (district + building id), so that
+# "persistently bad" cannot come from a building appearing once
+# (a key repeated within a year is dropped: it cannot be followed over time)
+bal <- fin |>
+  filter(!is.na(bkey)) |>
+  filter(n() == 3, n_distinct(year) == 3, .by = bkey)
+
+persist_tab <- imap(flag_names, \(lab, v) {
+  m <- bal |>
+    select(bkey, year, x = all_of(v)) |>
+    pivot_wider(names_from = year, values_from = x, names_prefix = "y") |>
+    drop_na()
+  p <- c(mean(m$y2005), mean(m$y2010), mean(m$y2015))
+  trans <- bind_rows(select(m, a = y2005, b = y2010), select(m, a = y2010, b = y2015))
+  tibble(
+    variable = lab, buildings = nrow(m),
+    `poor in all 3 (observed)` = pct1(mean(m$y2005 == 1 & m$y2010 == 1 & m$y2015 == 1)),
+    `poor in all 3 (if independent)` = pct1(prod(p)),
+    `P(poor next | poor now)` = pct1(mean(trans$b[trans$a == 1])),
+    `P(poor next | not poor now)` = pct1(mean(trans$b[trans$a == 0]))
+  )
+}) |> list_rbind()
+kable(persist_tab, caption = "Building persistence: buildings in all three surveys, percent")
+```
+
+```{r final-persist-n, fig.height = 3}
+# One badness index per building-year: how many of the four flags are poor (0-4)
+idx <- bal |>
+  select(bkey, year, n_bad) |>
+  pivot_wider(names_from = year, values_from = n_bad, names_prefix = "y") |>
+  drop_na()
+tibble(
+  `Spearman 2005-2010` = cor(idx$y2005, idx$y2010, method = "spearman"),
+  `Spearman 2010-2015` = cor(idx$y2010, idx$y2015, method = "spearman"),
+  buildings = nrow(idx)
+) |> kable(digits = 2, caption = "Building-level year-to-year correlation of the 0-4 count of poor flags")
+
+# Surveys (out of 3) in which a building has two or more poor flags, against what
+# independence would give with the same yearly prevalence
+two_plus <- idx |> mutate(across(starts_with("y"), \(x) as.numeric(x >= 2)))
+pr <- c(mean(two_plus$y2005), mean(two_plus$y2010), mean(two_plus$y2015))
+grid <- expand.grid(a = 0:1, b = 0:1, c = 0:1)
+pgrid <- with(grid, ifelse(a == 1, pr[1], 1 - pr[1]) * ifelse(b == 1, pr[2], 1 - pr[2]) *
+                ifelse(c == 1, pr[3], 1 - pr[3]))
+expected <- tapply(pgrid, rowSums(grid), sum)
+observed <- table(factor(rowSums(select(two_plus, starts_with("y"))), levels = 0:3)) / nrow(two_plus)
+tibble(surveys = 0:3, observed = as.numeric(observed), `if independent` = as.numeric(expected)) |>
+  pivot_longer(-surveys, names_to = "type", values_to = "share") |>
+  ggplot(aes(factor(surveys), share, fill = type)) +
+  geom_col(position = position_dodge(0.8), width = 0.75) +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_manual(values = c(observed = "#2166AC", `if independent` = "#BBBBBB")) +
+  labs(x = "Number of surveys (of 3) with two or more poor flags", y = "Share of buildings", fill = NULL)
+```
+
+```{r final-district}
+# Districts with at least 3 buildings in every survey; the district mean of the
+# 0-4 count. "Persistently worst" = top quartile in all three surveys
+dist_year <- fin |>
+  filter(!is.na(beds_district_12), !is.na(n_bad)) |>
+  summarise(n = n(), mean_bad = mean(n_bad), name = str_to_title(first(district_name)),
+            .by = c(beds_district_12, year))
+eligible <- dist_year |>
+  summarise(ok = n() == 3 && all(n >= 3), .by = beds_district_12) |>
+  filter(ok) |>
+  pull(beds_district_12)
+dist_wide <- dist_year |>
+  filter(beds_district_12 %in% eligible) |>
+  mutate(q = mean_bad >= quantile(mean_bad, 0.75), .by = year) |>
+  pivot_wider(id_cols = c(beds_district_12), names_from = year,
+              values_from = c(mean_bad, q), names_sep = "_") |>
+  # names are spelled differently by year; take one per district so the join
+  # does not repeat rows
+  left_join(dist_year |> arrange(desc(year)) |> distinct(beds_district_12, .keep_all = TRUE) |>
+              select(beds_district_12, name), by = "beds_district_12")
+n_all3 <- sum(dist_wide$q_2005 & dist_wide$q_2010 & dist_wide$q_2015)
+tibble(
+  `eligible districts` = nrow(dist_wide),
+  `Spearman 2005-2010` = cor(dist_wide$mean_bad_2005, dist_wide$mean_bad_2010, method = "spearman"),
+  `Spearman 2010-2015` = cor(dist_wide$mean_bad_2010, dist_wide$mean_bad_2015, method = "spearman"),
+  `top quartile in all 3 (observed)` = n_all3,
+  `top quartile in all 3 (if independent)` = round(nrow(dist_wide) / 64, 1)
+) |> kable(digits = 2, caption = "District persistence of the mean count of poor flags")
+
+dist_wide |>
+  mutate(avg = (mean_bad_2005 + mean_bad_2010 + mean_bad_2015) / 3) |>
+  arrange(desc(avg)) |>
+  slice_head(n = 12) |>
+  select(District = name, `2005` = mean_bad_2005, `2010` = mean_bad_2010,
+         `2015` = mean_bad_2015, `3-survey mean` = avg) |>
+  kable(digits = 2, caption = "Twelve districts with the highest 3-survey mean count of poor flags (0-4)")
+```
+
+## Relative persistence (ranks)
+
+```{r final-rank, fig.height = 5}
+# The checks above use fixed cutoffs. Ranks ask the relative question: is a
+# building / district that is worse than most others in one survey also worse
+# than most others in the next, even if everyone improves or worsens overall?
+# A building's index is the mean of its within-year percentile on the four
+# measures (conditions reversed so higher = worse); all four are needed.
+pr <- \(x) (rank(x, ties.method = "average", na.last = "keep") - 1) / (sum(!is.na(x)) - 1)
+fin <- fin |>
+  mutate(
+    badness = rowMeans(cbind(pr(-as.integer(heat_condition)), pr(-as.integer(cool_condition)),
+                             pr(moisture_score), pr(iaq_score))),
+    .by = year
+  )
+qlab <- c("Q1 best", "Q2", "Q3", "Q4 worst")
+to_q <- \(x) cut(x, c(-0.001, 0.25, 0.5, 0.75, 1), labels = qlab)
+
+bal_b <- fin |>
+  filter(!is.na(bkey)) |>
+  filter(n() == 3, n_distinct(year) == 3, .by = bkey) |>
+  select(bkey, year, badness) |>
+  pivot_wider(names_from = year, values_from = badness, names_prefix = "y") |>
+  drop_na() |>
+  mutate(across(starts_with("y"), pr))
+
+# Districts: same eligible set as above, mean building index, ranked within year
+dist_rank <- fin |>
+  filter(beds_district_12 %in% eligible, !is.na(badness)) |>
+  summarise(m = mean(badness), .by = c(beds_district_12, year)) |>
+  pivot_wider(names_from = year, values_from = m, names_prefix = "y") |>
+  drop_na() |>
+  mutate(across(starts_with("y"), pr))
+
+pairs_long <- bind_rows(
+  bal_b |> transmute(unit = "Buildings", step = "2005 to 2010", now = y2005, nxt = y2010),
+  bal_b |> transmute(unit = "Buildings", step = "2010 to 2015", now = y2010, nxt = y2015),
+  dist_rank |> transmute(unit = "Districts", step = "2005 to 2010", now = y2005, nxt = y2010),
+  dist_rank |> transmute(unit = "Districts", step = "2010 to 2015", now = y2010, nxt = y2015)
+)
+ggplot(pairs_long, aes(now, nxt)) +
+  geom_point(alpha = 0.15, size = 0.7) +
+  geom_smooth(method = "loess", formula = y ~ x, se = FALSE, colour = "#B2182B", linewidth = 0.8) +
+  geom_abline(slope = 1, intercept = 0, linetype = 2, colour = "grey50") +
+  facet_grid(unit ~ step) +
+  labs(x = "Percentile in the earlier survey (1 = worst)", y = "Percentile in the next survey")
+```
+
+```{r final-rank-tab}
+trans_tab <- \(d) {
+  bind_rows(transmute(d, a = to_q(y2005), b = to_q(y2010)),
+            transmute(d, a = to_q(y2010), b = to_q(y2015))) |>
+    count(a, b) |>
+    mutate(pct = pct1(n / sum(n)), .by = a) |>
+    select(-n) |>
+    pivot_wider(names_from = b, values_from = pct) |>
+    rename(`Quartile now` = a)
+}
+kable(trans_tab(bal_b), caption = "Buildings: where each quartile ends up one survey later (row %, both steps pooled; 25 = no persistence)")
+kable(trans_tab(dist_rank), caption = "Districts: where each quartile ends up one survey later (row %, both steps pooled)")
+
+# Followed through all three surveys: those in the worst quartile in 2005
+follow <- \(d, unit) {
+  w05 <- filter(d, y2005 > 0.75)
+  tibble(unit = unit, `worst quartile in 2005` = nrow(w05),
+         `still worst quartile 2010` = pct1(mean(w05$y2010 > 0.75)),
+         `worst quartile in 2010 and 2015` = pct1(mean(w05$y2010 > 0.75 & w05$y2015 > 0.75)),
+         `mean percentile 2010` = round(mean(w05$y2010), 2),
+         `mean percentile 2015` = round(mean(w05$y2015), 2))
+}
+bind_rows(follow(bal_b, "Buildings"), follow(dist_rank, "Districts")) |>
+  kable(caption = "The worst quartile of 2005, followed forward (if there were no persistence: 25%, 6%, and mean percentile 0.5)")
+```
+
+## Maps by school district
+
+```{r final-maps, fig.height = 7, fig.width = 9}
+# District polygons are the 2020 Census boundaries for every survey year, and a
+# district's value is the mean over its buildings, so districts with one or two
+# buildings are noisy (the building count is in district_stats). Districts
+# without BCS buildings or without a polygon stay grey.
+district_stats <- fin |>
+  filter(!is.na(leaid)) |>
+  summarise(
+    n = n(),
+    `Heating: share U or N` = mean(heat_bad, na.rm = TRUE),
+    `Cooling: share none, N or U` = mean(cool_bad, na.rm = TRUE),
+    `Moisture: mean score` = mean(moisture_score, na.rm = TRUE),
+    `IAQ: mean score` = mean(iaq_score, na.rm = TRUE),
+    .by = c(leaid, year)
+  ) |>
+  pivot_longer(starts_with(c("Heating", "Cooling", "Moisture", "IAQ")),
+               names_to = "var", values_to = "value")
+map_dat <- ny_districts |> inner_join(district_stats, by = "leaid")
+map_one <- \(v, lab) {
+  ggplot() +
+    geom_sf(data = ny_state, fill = "grey90", colour = NA) +
+    geom_sf(data = filter(map_dat, var == v), aes(fill = value),
+            colour = "white", linewidth = 0.05) +
+    facet_wrap(~year, nrow = 1) +
+    scale_fill_viridis_c(option = "magma", direction = -1, name = lab) +
+    theme_void(base_size = 8) +
+    theme(strip.text = element_text(face = "bold"), legend.position = "bottom",
+          legend.key.width = unit(1, "cm"))
+}
+(map_one("Heating: share U or N", "Heating: share U/N") /
+   map_one("Cooling: share none, N or U", "Cooling: share none/N/U") /
+   map_one("Moisture: mean score", "Moisture score") /
+   map_one("IAQ: mean score", "IAQ score"))
+```
+
+```{r final-geo}
+fin |>
+  summarise(`building-years with a district polygon` = pct1(mean(leaid %in% ny_districts$leaid)),
+            .by = year) |>
+  arrange(year) |>
+  kable(caption = "Share of building-years that can be mapped to a district")
+```
+
+## Other considerations
+
+```{r final-miss}
+fin |>
+  summarise(
+    heat_condition = mean(is.na(heat_condition)),
+    cool_condition = mean(is.na(cool_condition)),
+    moisture_score = mean(is.na(moisture_score)),
+    iaq_score = mean(is.na(iaq_score)),
+    .by = year
+  ) |>
+  arrange(year) |>
+  mutate(across(-year, pct1)) |>
+  kable(caption = "Percent missing in each candidate variable")
+```
+
+* **Cooling "none" falls from 2005 to 2015.** Part of this is real (air conditioning spreading), but 2005 `present` is derived from the rating, and window units are not counted as central cooling (`cooling_window_units_text` keeps them), so check this before reading the trend as causal.
+* **Heating and cooling are about the equipment, not exposure.** A school with rated-E heat can still be too hot; the cooling variable is the closer match for a temperature study, and `years_since_replaced` or remaining life may be useful extra covariates.
+* **Moisture and IAQ scores are counts of reported problems, so they depend on how thorough the rater is** (district style was not modelled). They are ordinal, not interval; the categories are safer for regression than the raw scores.
+* **Yes/no questions differ by year** (2010 mold and damage in one question; 2015 mold and odors in one), so the mold indicator is the least comparable component; year fixed effects are advisable in any pooled model.
+* **Building changes over time** are handled by the all-three-surveys table above; buildings that open, close or change ids drop out of it.
+* **Geography:** maps are by school district (the unit the survey reports in). Building-level coordinates are in `02_identify_schools/data_rds/bcs_geocodes_arcgis.rds` for when a monitor or PM2.5 grid is matched.
+
+
+# Proposed final analytic variables (for review)
+
+This section is for deciding which building quality variables go into the school-level analysis (aims: heating and cooling modify the temperature effect; moisture and indoor air quality modify the PM2.5 effect). The chosen flags are built in `02_harmonize_variables.R` (and are in the data dictionary); this section reads them, and the `cand` table below adds the explored-only flags so the shares can be inspected.
+
+**How the variables will be used.** Each school gets a 0/1 flag per variable. The flags are then averaged over the schools assigned to a block group, weighted by enrollment (methods A and B), or taken from the one assigned school (methods C and D). The average of a flag is the share of students in schools with the problem, so each case ends up with one number per variable per method. Flags are used instead of 0 to 3 scores because most ratings are "S" (about 80%), so an average of E/S/U/N codes would mostly measure E against S; the contrast that matters is U or N.
+
+**Rules agreed so far**
+
+* **Cooling rating is "none" when there is no cooling**, as the lowest level (below N), not missing.
+* **Heating and cooling flags use the derived ratings** (E/S with few years of life counted as U): 5 or fewer years for the shared systems, **3 or fewer years for heating (generation, fuel) and the cooling unit** (a 5-year cutoff flagged about 45% of buildings on the heating summary and about 60% on cooling). The derived ratings make "poor" common and shift the time trend relative to the ratings as reported, so the as-reported shares are kept in the table below for reference and the survey year should be in any pooled model.
+* **Three summaries, split by what the form says each system serves** (changed from an earlier split that put piped distribution with heating and ducts and air handling with cooling; the form lists all three as serving both): **heating** = heat generation and fuel (the heating-only items); **cooling** = the cooling unit (none = lowest); **shared distribution and ventilation** = piped distribution, ducted distribution, air handling and HVAC controls, which serve both. `hvac_summary` is the lowest of the three. See the next section for the components.
+* **PM2.5 modifiers kept:** `leaks_any` (it overlaps with the moisture rating but still flags 1,400 leaking buildings that are not `moisture_poor`) and `intake_hazard_any`. **`outside_air_inadequate` is dropped** (12% missing; 36% in 2005). It still serves as one possible *sign* for downgrading Fair ventilation below.
+* **Cooling flag carried forward: `cooling_none_or_poor`** (none, N or U). `cooling_none` and `cooling_poor` are shown for reference only.
+* **Moisture: Fair with two or more other moisture signs is downgraded to Poor** (`iaq_moisture_rating_derived`; signs are leaks or condensation, mold / stains / water damage / odors, and foundation water penetration). **Only Poor is carried forward** (`moisture_poor`); Fair is not treated as a problem.
+* **Fair moisture is not automatically a problem; Poor is.** Fair is explored below for signs of mold, leaks or foundation water, to see whether some Fair ratings should count as a problem.
+* **Building age** (`year_built`) is kept as a covariate.
+* **Intake location** is relevant: `intake_hazard` (intake near a bus lane, garbage or trucks) is used.
+* **Waves to school years:** each school year takes the most recent wave at or before it (2005 to 2009 use the 2005 survey, 2010 to 2014 the 2010 survey, 2015 to 2019 the 2015 survey).
+* **Missing values:** a weighted average skips schools with no value and rescales the weights over the rest; a block group is NA only if no assigned school has a value. The share of weight with data is saved.
+* **Multi-building schools:** a school's value is the gsf-weighted share of its buildings with the flag (94.5% of school-years have one building).
+
+```{r prop-build}
+# Candidate flags for every building-year. Condition levels as numbers:
+# none 0 (cooling only), N 1, U 2, S 3, E 4. Derived conditions are used
+# (E/S with <= 5 years of life counted as U), as in the section above.
+lev_num <- \(x) match(as.character(x), LEV)
+# 0/1 flag that stays NA where the underlying item is missing
+flag01 <- \(cond, observed) if_else(observed, as.integer(cond), NA_integer_)
+age_bound <- \(yr, built) pmin(pmax(as.numeric(as.character(yr)) - built, 0), 150)
+
+cand <- w |>
+  mutate(
+    ## Heating and cooling components ----
+    heat_gen = lev_num(hvac_heat_generation_condition_derived),
+    heat_fuel = lev_num(hvac_heating_fuel_condition_derived),
+    cool_unit = if_else(hvac_cooling_present %in% FALSE, 0L,
+                        lev_num(hvac_cooling_condition_derived)),
+    # Shared by heating and cooling (the form lists them as serving both), so
+    # they are not assigned to either side
+    sh_pipe = lev_num(hvac_piped_distribution_condition_derived),
+    sh_duct = lev_num(hvac_ducted_distribution_condition_derived),
+    sh_ah = lev_num(hvac_air_handling_condition_derived),
+    sh_ctrl = lev_num(hvac_controls_condition_derived),
+    # heating_summary, cooling_summary and shared_summary (lowest rating among
+    # the rated components) are built in 02_harmonize_variables.R, along with
+    # the 0/1 flags; the components above are rebuilt here only for the
+    # correlation tables. All three combined (explored, not in the pipeline):
+    hvac_summary = pmin(heating_summary, cooling_summary, shared_summary, na.rm = TRUE),
+    # The same summaries from the ratings as reported (no remaining-life
+    # downgrade), to see how much that rule moves the flags
+    heating_summary_raw = pmin(lev_num(hvac_heat_generation_condition),
+                               lev_num(hvac_heating_fuel_condition),
+                               na.rm = TRUE),
+    cooling_summary_raw = if_else(hvac_cooling_present %in% FALSE, 0L,
+                                  lev_num(hvac_cooling_condition)),
+    shared_summary_raw = pmin(lev_num(hvac_piped_distribution_condition),
+                              lev_num(hvac_ducted_distribution_condition),
+                              lev_num(hvac_air_handling_condition),
+                              lev_num(hvac_controls_condition), na.rm = TRUE),
+
+    ## Moisture: Fair with two or more other signs is downgraded to Poor ----
+    m_rating = as.character(iaq_moisture_rating),
+    m_rating_derived = as.character(iaq_moisture_rating_derived),
+    m_leak = as.logical(water_leak_any),
+    m_mold = as.logical(mold_damage_odor_any),
+    m_found = as.logical(foundation_water_penetration),
+    m_evidence = iaq_moisture_signs_n,
+    moisture_source = factor(
+      case_when(m_rating_derived == "P" & m_rating == "P" ~ "P (rated Poor)",
+                m_rating_derived == "P" ~ "P (Fair downgraded)",
+                m_rating_derived == "F" ~ "F",
+                m_rating_derived == "G" ~ "G"),
+      levels = c("G", "F", "P (Fair downgraded)", "P (rated Poor)")
+    ),
+
+    ## Ventilation and filter: Fair with two or more other signs -> Poor ----
+    # Signs are IAQ items only (not the HVAC conditions, which belong to the
+    # temperature modifiers): dampers not working, outside air inadequate
+    # (ventilation only: it is not about filters), intakes blocked, duct
+    # debris, intake debris. A sign that is NA counts as 0.
+    s_damper = as.numeric(!iaq_dampers_working),
+    s_air = as.numeric(!iaq_outside_air_adequate),
+    s_blocked = as.numeric(!iaq_intakes_unblocked),
+    s_duct = as.numeric(iaq_duct_debris),
+    s_intdeb = as.numeric(iaq_intake_debris),
+    # Ventilation: built in the pipeline (iaq_ventilation_rating_derived)
+    v_signs = iaq_ventilation_signs_n,
+    vent_rating_adj = as.character(iaq_ventilation_rating_derived),
+    # Filter: explored here only, not downgraded in the pipeline
+    f_signs = rowSums(cbind(s_damper, s_blocked, s_duct, s_intdeb), na.rm = TRUE),
+    filter_rating_adj = if_else(iaq_filter_condition %in% "F" & f_signs >= 2, "P",
+                                as.character(iaq_filter_condition)),
+
+    ## Building age ----
+    bldg_age = age_bound(year, if_else(year_built_implausible %in% TRUE,
+                                       NA_real_, as.numeric(year_built)))
+  )
+
+# The chosen 0/1 flags (heating_poor, cooling_none_or_poor, hvac_shared_poor,
+# moisture_poor, ventilation_poor_adj, leaks_any, intake_hazard_any) are built
+# in 02_harmonize_variables.R and read from the table. Only the flags that were
+# explored and not carried forward are built here.
+cand <- cand |>
+  mutate(
+    cooling_none = flag01(cooling_summary == 0, !is.na(cooling_summary)),
+    cooling_poor = flag01(cooling_summary %in% 1:2, !is.na(cooling_summary)),
+    hvac_poor = flag01(hvac_summary <= 2, !is.na(hvac_summary)),
+    moisture_P_original = flag01(m_rating == "P", !is.na(m_rating)),
+    ventilation_F_or_P = flag01(iaq_ventilation_rating %in% c("F", "P"),
+                                !is.na(iaq_ventilation_rating)),
+    filter_F_or_P = flag01(iaq_filter_condition %in% c("F", "P"),
+                           !is.na(iaq_filter_condition)),
+    filter_poor_adj = flag01(filter_rating_adj == "P", !is.na(filter_rating_adj))
+  )
+```
+
+## Heating and cooling summaries
+
+**Check the size of the poor shares.** Because the derived ratings move E/S cells with few years of life (3 or fewer for heating and the cooling unit, 5 or fewer for the shared systems and the rest) down to U, and a summary takes the *lowest* of its components, "poor" is far more common than in the ratings as reported (see the table below). A flag that is 40 to 55% positive says little about which schools are different, and its rise over time may partly reflect how remaining life was reported (2015 is the spreadsheet source). The as-reported rows are shown next to the derived ones so the choice can be made on the data.
+
+Components follow the sections of the HVAC form. **Heating** is the lowest rating of the two heating-only sections, **heat generation and heating fuel**. **Cooling** is the **cooling unit** alone (none = 0). **Shared distribution and ventilation** is the lowest of the four sections that serve both heating and cooling: **piped distribution, ducted distribution, air handling and HVAC controls**. The combined HVAC summary is the lowest of the three. The shared score is kept apart so heating and cooling stay distinct and the shared systems can be tested as their own modifier instead of being assigned to one side.
+
+```{r prop-hvac, fig.height = 3.6}
+lvl_lab <- c("none", "N", "U", "S", "E")
+
+cand |>
+  select(year, heating_summary, cooling_summary, shared_summary, hvac_summary) |>
+  pivot_longer(-year, names_to = "var", values_to = "value") |>
+  filter(!is.na(value)) |>
+  count(year, var, value) |>
+  mutate(share = n / sum(n), .by = c(year, var),
+         level = factor(lvl_lab[value + 1], levels = lvl_lab),
+         var = recode(var, heating_summary = "Heating summary",
+                      cooling_summary = "Cooling summary (none = lowest)",
+                      shared_summary = "Shared distribution and ventilation",
+                      hvac_summary = "All three combined")) |>
+  mutate(var = factor(var, levels = c("Heating summary", "Cooling summary (none = lowest)",
+                                      "Shared distribution and ventilation",
+                                      "All three combined"))) |>
+  ggplot(aes(year, share, fill = level)) +
+  geom_col() +
+  facet_wrap(~var) +
+  scale_fill_manual(values = c(none = "#4D4D4D", cond_cols)) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = NULL, y = "Share of rated buildings", fill = NULL)
+
+# How much do the summaries add to the single main component, and how much
+# does the remaining-life downgrade (E/S with <= 5 years left counted as U) add?
+# The flags use the derived ratings, so the as-reported rows show the effect of
+# that rule
+cand |>
+  summarise(
+    `heating: heat generation alone U/N` = pct1(mean(heat_gen <= 2, na.rm = TRUE)),
+    `heating: summary U/N` = pct1(mean(heating_poor, na.rm = TRUE)),
+    `heating: summary U/N, ratings as reported (no downgrade)` = pct1(mean(heating_summary_raw <= 2, na.rm = TRUE)),
+    `heating: summary missing` = pct1(mean(is.na(heating_summary))),
+    `cooling: none` = pct1(mean(cooling_none, na.rm = TRUE)),
+    `cooling: poor (N/U)` = pct1(mean(cooling_poor, na.rm = TRUE)),
+    `cooling: none or poor` = pct1(mean(cooling_none_or_poor, na.rm = TRUE)),
+    `cooling: none or poor, ratings as reported (no downgrade)` = pct1(mean(cooling_summary_raw <= 2, na.rm = TRUE)),
+    `cooling: summary missing` = pct1(mean(is.na(cooling_summary))),
+    `shared: summary U/N` = pct1(mean(hvac_shared_poor, na.rm = TRUE)),
+    `shared: summary U/N, ratings as reported (no downgrade)` = pct1(mean(shared_summary_raw <= 2, na.rm = TRUE)),
+    `shared: summary missing` = pct1(mean(is.na(shared_summary))),
+    `all three combined: none, N or U` = pct1(mean(hvac_poor, na.rm = TRUE)),
+    `all three combined: none, N or U, as reported (no downgrade)` = pct1(mean(pmin(heating_summary_raw, cooling_summary_raw, shared_summary_raw, na.rm = TRUE) <= 2, na.rm = TRUE)),
+    .by = year
+  ) |>
+  arrange(year) |>
+  pivot_longer(-year) |>
+  pivot_wider(names_from = year, values_from = value) |>
+  kable(caption = "Heating, cooling and shared-system summary flags, % of building-years")
+
+# Do the components of each summary agree? (Spearman, rated cells)
+bind_rows(
+  cand |> select(heat_gen, heat_fuel) |>
+    cor(use = "pairwise.complete.obs", method = "spearman") |>
+    as.data.frame() |> tibble::rownames_to_column("component"),
+  cand |> select(sh_pipe, sh_duct, sh_ah, sh_ctrl) |>
+    cor(use = "pairwise.complete.obs", method = "spearman") |>
+    as.data.frame() |> tibble::rownames_to_column("component")
+) |>
+  kable(digits = 2, caption = "Spearman correlation of the components within the heating and shared summaries")
+
+# Do the shared systems go with heating or with cooling? If they track one
+# side more closely, that would argue for assigning them there
+cand |>
+  summarise(
+    `shared vs heating` = cor(shared_summary, heating_summary, use = "complete.obs", method = "spearman"),
+    `shared vs cooling (rated units only)` = cor(shared_summary[cooling_summary > 0], cooling_summary[cooling_summary > 0], use = "complete.obs", method = "spearman"),
+    `heating vs cooling (rated units only)` = cor(heating_summary[cooling_summary > 0], cooling_summary[cooling_summary > 0], use = "complete.obs", method = "spearman")
+  ) |>
+  kable(digits = 2, caption = "Spearman correlation between the three summaries")
+```
+
+## Moisture: can "Fair" be quality-adjusted?
+
+Poor moisture ratings are rare (about 1%); Fair is common (about a third). The question is whether some Fair ratings hide a real moisture problem. Three other items answer a related question: **leaks or condensation** (`water_leak_any`), **mold, stains, water damage or odors** (`mold_damage_odor_any`) and **foundation water penetration**. Fair buildings report these much more often than Good ones, so **a Fair rating with two or more of these signs is downgraded to Poor** (`iaq_moisture_rating_derived`), and only Poor is carried forward. *Caution: the mold item is not comparable across waves (2010 includes the stains item and is about 20% against 5 to 8% in the other years), so a downgrade is more likely in 2010 for that reason.*
+
+```{r prop-moist, fig.height = 3.4}
+moist <- cand |> filter(!is.na(m_rating))
+# (the sign counts are for the original rating; the derived categories are
+# in moisture_source)
+
+# Do the other items rise from Good to Fair to Poor?
+moist |>
+  summarise(
+    n = n(),
+    `leaks / condensation` = pct1(mean(m_leak, na.rm = TRUE)),
+    `mold, stains or odors` = pct1(mean(m_mold, na.rm = TRUE)),
+    `foundation water` = pct1(mean(m_found, na.rm = TRUE)),
+    .by = c(year, m_rating)
+  ) |>
+  arrange(year, factor(m_rating, levels = c("G", "F", "P"))) |>
+  kable(caption = "Share (%) reporting each other moisture sign, by moisture rating and year")
+
+# Among Fair buildings: how many other signs?
+moist |>
+  filter(m_rating == "F") |>
+  count(year, `signs reported` = pmin(m_evidence, 2)) |>
+  mutate(share = pct1(n / sum(n)), .by = year) |>
+  select(-n) |>
+  pivot_wider(names_from = year, values_from = share) |>
+  kable(caption = "Fair moisture buildings by number of other signs (2 = two or more), % within year")
+
+# The derived categories
+cand |>
+  filter(!is.na(moisture_source)) |>
+  count(year, moisture_source) |>
+  mutate(share = pct1(n / sum(n)), .by = year) |>
+  select(-n) |>
+  pivot_wider(names_from = year, values_from = share) |>
+  kable(caption = "Moisture rating after downgrading Fair with two or more other signs to Poor, % within year")
+```
+
+Do the downgraded buildings look like Poor ones? A check against variables that were not used to build the categories: window condition, roof condition (2005 left out, unreliable) and building age.
+
+```{r prop-moist-validate, fig.height = 3.2}
+moist |>
+  mutate(
+    `windows U/N` = if_else(is.na(windows_condition_derived), NA,
+                            windows_condition_derived %in% c("N", "U")),
+    `roof U/N (2010, 2015)` = if_else(is.na(roof_condition_derived) | year == "2005", NA,
+                                      roof_condition_derived %in% c("N", "U"))
+  ) |>
+  summarise(
+    n = n(),
+    `windows U/N (%)` = pct1(mean(`windows U/N`, na.rm = TRUE)),
+    `roof U/N, 2010-15 (%)` = pct1(mean(`roof U/N (2010, 2015)`, na.rm = TRUE)),
+    `mean building age (years)` = round(mean(bldg_age, na.rm = TRUE), 1),
+    .by = moisture_source
+  ) |>
+  arrange(moisture_source) |>
+  kable(caption = "Moisture categories against variables not used to define them")
+```
+
+## Ventilation and filter: can Fair be downgraded?
+
+The same idea as for moisture: if Fair ventilation or filter ratings that come with other signs of a poorly working air system look like Poor ones, they can be downgraded. The signs are the IAQ items only, so the PM2.5 modifiers stay separate from the HVAC (temperature) ones: **dampers not working, outside air inadequate** (ventilation only), **intakes blocked, duct debris and intake debris**. Outside air is missing for about 12% of buildings (36% in 2005); a missing sign counts as 0, so 2005 has fewer chances to be downgraded.
+
+```{r prop-vent-filter}
+vf <- bind_rows(
+  cand |> filter(iaq_ventilation_rating %in% c("G", "F", "P")) |>
+    mutate(item = "Ventilation", rating = as.character(iaq_ventilation_rating),
+           n_signs = v_signs, rating_adj = vent_rating_adj),
+  cand |> filter(iaq_filter_condition %in% c("G", "F", "P")) |>
+    mutate(item = "Filter", rating = as.character(iaq_filter_condition),
+           n_signs = f_signs, rating_adj = filter_rating_adj,
+           s_air = NA_real_)
+) |>
+  mutate(
+    windows_poor = if_else(is.na(windows_condition_derived), NA,
+                           windows_condition_derived %in% c("N", "U")),
+    roof_poor = if_else(is.na(roof_condition_derived) | year == "2005", NA,
+                        roof_condition_derived %in% c("N", "U")),
+    group = case_when(rating == "F" & n_signs >= 2 ~ "F, 2+ signs (downgraded)",
+                      rating == "F" & n_signs == 1 ~ "F, 1 sign",
+                      rating == "F" ~ "F, 0 signs",
+                      .default = rating),
+    group = factor(group, levels = c("G", "F, 0 signs", "F, 1 sign",
+                                     "F, 2+ signs (downgraded)", "P"))
+  )
+
+# Do the signs rise from Good to Fair to Poor?
+vf |>
+  summarise(
+    n = n(),
+    `dampers not working` = pct1(mean(s_damper, na.rm = TRUE)),
+    `outside air inadequate` = pct1(mean(s_air, na.rm = TRUE)),
+    `intakes blocked` = pct1(mean(s_blocked, na.rm = TRUE)),
+    `duct debris` = pct1(mean(s_duct, na.rm = TRUE)),
+    `intake debris` = pct1(mean(s_intdeb, na.rm = TRUE)),
+    .by = c(item, rating)
+  ) |>
+  arrange(item, factor(rating, levels = c("G", "F", "P"))) |>
+  kable(caption = "Share (%) reporting each sign, by rating (outside air is not used for the filter)")
+
+# Do downgraded Fair buildings look like Poor ones? Variables not used to
+# define the signs
+vf |>
+  summarise(
+    n = n(),
+    `windows U/N (%)` = pct1(mean(windows_poor, na.rm = TRUE)),
+    `roof U/N, 2010-15 (%)` = pct1(mean(roof_poor, na.rm = TRUE)),
+    `mean building age (years)` = round(mean(bldg_age, na.rm = TRUE), 1),
+    .by = c(item, group)
+  ) |>
+  arrange(item, group) |>
+  kable(caption = "Rating groups against variables not used to define them")
+
+# What would the downgrade do to each year?
+vf |>
+  summarise(
+    `Fair buildings` = sum(rating == "F"),
+    `Fair with 2+ signs (%)` = pct1(mean(n_signs[rating == "F"] >= 2)),
+    `Poor as rated (%)` = pct1(mean(rating == "P")),
+    `Poor after downgrade (%)` = pct1(mean(rating_adj == "P")),
+    .by = c(item, year)
+  ) |>
+  arrange(item, year) |>
+  kable(caption = "Poor share by year, as rated and after downgrading Fair with two or more signs")
+```
+
+## Intake location
+
+`intake_hazard` is the cross-year composite of an air intake near a bus lane, garbage or trucks (2005 and 2010 ask the three items; 2015 asks one location item).
+
+```{r prop-intake}
+cand |>
+  summarise(
+    `intake near bus` = pct1(mean(iaq_intake_near_bus, na.rm = TRUE)),
+    `intake near garbage` = pct1(mean(iaq_intake_near_garbage, na.rm = TRUE)),
+    `intake near trucks` = pct1(mean(iaq_intake_near_trucks, na.rm = TRUE)),
+    `intake_hazard (composite)` = pct1(mean(intake_hazard_any, na.rm = TRUE)),
+    `intake_hazard missing` = pct1(mean(is.na(intake_hazard_any))),
+    .by = year
+  ) |>
+  arrange(year) |>
+  pivot_longer(-year) |>
+  pivot_wider(names_from = year, values_from = value) |>
+  kable(caption = "Air intake location, % of building-years (the three items are not asked in 2015)")
+```
+
+## Building age (covariate)
+
+```{r prop-age}
+cand |>
+  summarise(
+    `year built missing or implausible (%)` = pct1(mean(is.na(bldg_age))),
+    `median age (years)` = median(bldg_age, na.rm = TRUE),
+    `age over 75 (%)` = pct1(mean(bldg_age > 75, na.rm = TRUE)),
+    .by = year
+  ) |>
+  arrange(year) |>
+  kable(caption = "Building age at survey, from year_built")
+```
+
+## Candidate variable list
+
+```{r prop-list}
+tribble(
+  ~variable, ~definition, ~aim, ~status,
+  "heating_poor", "(02) heating summary (lowest of heat generation and fuel) is U or N", "temperature", "chosen",
+  "cooling_none_or_poor", "(02) cooling unit is none, N or U", "temperature", "chosen",
+  "hvac_shared_poor", "(02) shared summary (lowest of piped distribution, ducted distribution, air handling, controls) is U or N", "temperature", "chosen",
+  "hvac_poor", "lowest of the heating, cooling and shared summaries is none, N or U", "temperature", "explored, not carried forward (kept as three separate flags; not in the pipeline)",
+  "moisture_poor", "(02) moisture rating Poor, after Fair with two or more other signs is downgraded to Poor", "PM2.5", "chosen",
+  "leaks_any", "(02) roof or plumbing leaks, or condensation", "PM2.5", "chosen",
+  "leaks_classroom, leaks_other", "(02) leaks or condensation in classrooms; in other spaces (they overlap)", "PM2.5", "chosen",
+  "leaks_roof_active", "(02) roof section: water penetration / active leaks", "PM2.5", "chosen",
+  "leaks_foundation", "(02) foundation water penetration", "PM2.5", "chosen",
+  "water_intrusion_any", "(02) any of classroom leaks, other-space leaks, active roof leaks, foundation water", "PM2.5", "chosen",
+  "count_water_intrusion", "(02) how many of the four water intrusion flags (0 to 4; distribution below)", "PM2.5", "chosen",
+  "mold_water_damage", "(02) visible mold or water damage (any item asked that year); level depends on the number of items asked", "PM2.5", "built, treatment to be decided",
+  "mold_water_damage_matched", "(02) same, needing 2+ items in 2005 and 2015 to match the 2010 level", "PM2.5", "built, treatment to be decided",
+  "intake_hazard_any", "(02) air intake near a bus lane, garbage or trucks", "PM2.5", "chosen",
+  "ventilation_poor_adj", "(02) ventilation rating Poor, after Fair with 2+ signs is downgraded to Poor (iaq_ventilation_rating_derived)", "PM2.5", "chosen",
+  "filter_poor_adj", "filter condition Poor, after Fair with 2+ signs is downgraded to Poor", "PM2.5", "explored, not carried forward (signs are indirect)",
+  "outside_air_inadequate", "outside air not adequate", "PM2.5", "dropped (12% missing); used as a sign only",
+  "bldg_age", "survey year minus year built (covariate, 0 to 150)", "covariate", "chosen",
+  "cooling_none, cooling_poor", "cooling none; cooling N or U", "temperature", "explored, not carried forward",
+  "moisture_P_original", "moisture rating Poor as reported (no downgrade)", "PM2.5", "explored, not carried forward"
+) |>
+  kable(caption = "Building quality variables (0/1 flags unless noted)")
+
+flag_cols <- c("heating_poor", "cooling_none", "cooling_poor", "cooling_none_or_poor",
+               "hvac_shared_poor", "hvac_poor",
+               "moisture_poor", "moisture_P_original",
+               "ventilation_poor_adj", "filter_poor_adj", "leaks_any",
+               "leaks_classroom", "leaks_other", "leaks_roof_active",
+               "leaks_foundation", "water_intrusion_any",
+               "mold_water_damage", "mold_water_damage_matched",
+               "intake_hazard_any")
+
+cand |>
+  summarise(across(all_of(flag_cols), \(x) pct1(mean(x, na.rm = TRUE))), .by = year) |>
+  arrange(year) |>
+  pivot_longer(-year, names_to = "flag") |>
+  pivot_wider(names_from = year, values_from = value) |>
+  left_join(
+    cand |>
+      summarise(across(all_of(flag_cols), \(x) pct1(mean(is.na(x))))) |>
+      pivot_longer(everything(), names_to = "flag", values_to = "% missing (all years)"),
+    by = "flag"
+  ) |>
+  kable(caption = "Share flagged (%) by survey year, and overall percent missing")
+```
+
+## Water intrusion count and the mold / water damage flags
+
+`count_water_intrusion` is how many of the four water-intrusion flags (classroom leaks, other-space leaks, active roof leaks, foundation water) a building reports. The flags overlap, so a count of 2 does not always mean two separate leaks. `mold_water_damage` is visible mold or water damage (2005: four mold-location items plus water damage in classrooms and other areas; 2010: the combined stains / mold / water damage question; 2015: the mold-or-odors item plus water damage), a 0/1 flag. It is evidence of damage rather than active intrusion. Its level differs by survey because the number of items does (6, 1 and 3): "any of k items" rises with k, while single items run at 17 to 27% and the 2010 question is one item. `mold_water_damage_matched` needs two or more items in 2005 and 2015 to reach about the 2010 level (an assumption, matched by prevalence).
+
+```{r prop-count}
+cand |>
+  count(year, count_water_intrusion) |>
+  mutate(pct = pct1(n / sum(n)), .by = year) |>
+  mutate(count_water_intrusion = coalesce(as.character(count_water_intrusion), "missing"),
+         cell = paste0(n, " (", pct, ")")) |>
+  select(count_water_intrusion, year, cell) |>
+  pivot_wider(names_from = year, values_from = cell) |>
+  kable(caption = "Number of water intrusion issues reported, n (% of buildings) by survey year")
+
+cand |>
+  summarise(`mean count` = round(mean(count_water_intrusion, na.rm = TRUE), 2),
+            `% with 2 or more` = pct1(mean(count_water_intrusion >= 2, na.rm = TRUE)),
+            `water_intrusion_any (%)` = pct1(mean(water_intrusion_any, na.rm = TRUE)),
+            `mold_water_damage (%)` = pct1(mean(mold_water_damage, na.rm = TRUE)),
+            `mold_water_damage_matched (%)` = pct1(mean(mold_water_damage_matched, na.rm = TRUE)),
+            `% missing mold_water_damage` = pct1(mean(is.na(mold_water_damage))),
+            .by = year) |>
+  arrange(year) |>
+  kable(caption = "Water intrusion count and mold / water damage flags by survey year")
+
+# Is the mold / damage flag related to the water intrusion count in the same way
+# each year? (the check that it means the same thing across surveys)
+cand |>
+  filter(!is.na(count_water_intrusion), !is.na(mold_water_damage)) |>
+  summarise(n = n(),
+            `% plain, count 0` = pct1(mean(mold_water_damage[count_water_intrusion == 0])),
+            `% plain, count 2+` = pct1(mean(mold_water_damage[count_water_intrusion >= 2])),
+            `% matched, count 0` = pct1(mean(mold_water_damage_matched[count_water_intrusion == 0])),
+            `% matched, count 2+` = pct1(mean(mold_water_damage_matched[count_water_intrusion >= 2])),
+            .by = year) |>
+  arrange(year) |>
+  kable(caption = "Mold / water damage flags by water intrusion count")
+```
+
+## Ventilation faults count
+
+`count_ventilation_faults` is how many of four faults a building reports: dampers not working, intakes blocked, duct debris and intake debris. Outside air inadequate is left out because it is missing for 36% of 2005 buildings. Intake hazard (`intake_hazard_any`, outdoor sources near the intake) is a separate variable, and its question differs by year.
+
+```{r prop-vent-count}
+cand |>
+  count(year, count_ventilation_faults) |>
+  mutate(pct = pct1(n / sum(n)), .by = year) |>
+  mutate(count_ventilation_faults = coalesce(as.character(count_ventilation_faults), "missing"),
+         cell = paste0(n, " (", pct, ")")) |>
+  select(count_ventilation_faults, year, cell) |>
+  pivot_wider(names_from = year, values_from = cell) |>
+  kable(caption = "Number of ventilation faults reported, n (% of buildings) by survey year")
+
+# Does the count track the ventilation rating the same way each year?
+cand |>
+  filter(!is.na(iaq_ventilation_rating)) |>
+  summarise(`mean faults` = round(mean(count_ventilation_faults, na.rm = TRUE), 2),
+            .by = c(year, iaq_ventilation_rating)) |>
+  pivot_wider(names_from = iaq_ventilation_rating, values_from = `mean faults`) |>
+  arrange(year) |>
+  kable(caption = "Mean ventilation faults by ventilation rating (G, F, P) and survey year")
+```
+
+**Decided:** the cooling flag is `cooling_none_or_poor`, heating and the cooling unit use a 3-year remaining-life cutoff, moisture is `moisture_poor` (Fair with two or more other signs downgraded to Poor, only Poor kept), the HVAC components are split by what the form says each serves (heating: generation and fuel; cooling: the unit; shared: piped, ducted, air handling, controls), and the three HVAC flags are kept separate (a combined `hvac_poor` is explored here only). **The chosen flags are now columns in the clean table** (built in `02_harmonize_variables.R` and listed in the data dictionary); this section reads them from there. `leaks_any` and `intake_hazard_any` are kept, and `outside_air_inadequate` is dropped for missingness. Fair ventilation with two or more signs is downgraded to Poor in the pipeline (`iaq_ventilation_rating_derived`); the filter downgrade is explored here but not carried forward. **Shared systems flag:** `hvac_shared_poor` is kept as written (lowest of the four, 5-year cutoff). It flags 56 to 62% of building-years, so it is common; the heating, cooling and shared flags are used as separate variables, and `hvac_poor` (67 to 70%) is not carried forward. **Still to look at:** the share flagged by `hvac_poor` and `moisture_poor` in the table above, and whether each separates schools usefully before it is used as a modifier.

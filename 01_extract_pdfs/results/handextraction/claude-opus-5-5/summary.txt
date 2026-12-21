@@ -1,0 +1,6 @@
+Model claude-opus-5-5 vs hand extraction: 20 PDFs, 2900 cells
+agreement, all cells:                99.8%  (2895 of 2900)
+agreement where hand has a value:    99.8%  (2549 of 2554)
+agreement where hand is empty:      100.0%  (346 of 346)
+agreement if letters/digits-only matches are counted: 100.0%
+mismatches: 5  (missed 1, extra 0, different 4); 4 would match if only letters/digits were compared

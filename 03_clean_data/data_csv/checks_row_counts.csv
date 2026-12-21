@@ -1,0 +1,4 @@
+year,n_rows,n_input_buildings,n_output_rows,n_dropped,rows_match_input,only_in_universe
+2005,2786,4339,4339,1553,TRUE,TRUE
+2010,2782,4377,4377,1595,TRUE,TRUE
+2015,2699,4272,4272,1573,TRUE,TRUE

@@ -1,0 +1,31 @@
+component,evidence,points
+Building name,Same cleaned name,30
+Building name,"Same core name (after removing level words, numbers, etc.)",25
+Building name,One core name contained in the other (campus or annex named after its school; 2+ words),22
+Building name,Similar core names (Jaro-Winkler similarity 0.75 to <1),0 to 25 (scaled with similarity)
+Building name,Otherwise,0
+Street address,Same house number and street,30
+Street address,"Same street, different house number",10
+Street address,"Different street, or street missing",0
+ZIP code,Same 5-digit ZIP,+5
+ZIP code,Different 5-digit ZIP,-3
+Distance (precise geocode),0.1 mi or less,20
+Distance (precise geocode),Over 0.1 to 0.25 mi,15
+Distance (precise geocode),Over 0.25 to 0.5 mi,8
+Distance (precise geocode),Over 0.5 to 1 mi,3
+Distance (precise geocode),Over 1 to 3 mi,-5
+Distance (precise geocode),Over 3 mi,-15
+"Distance (coarse geocode: street only, ZIP or town)",1 mi or less,+2
+"Distance (coarse geocode: street only, ZIP or town)",Over 1 to 5 mi,0
+"Distance (coarse geocode: street only, ZIP or town)",Over 5 mi,-5
+Grades served,"Overlap of the two grade sets (Jaccard index, 0 to 1)",0 to 15 (15 x overlap)
+Grades served,No grades in common,-15
+Enrollment,Smaller / larger enrollment 0.5 or more,+4
+Enrollment,Ratio 0.2 to <0.5,0
+Enrollment,Ratio below 0.2,-2
+School level,"Compatible level (elementary, middle, high)",+3
+School level,Different level,-5
+School number,Same school number in the name,+10
+School number,Different school number,-20
+CCD school status,School closed or inactive in the CCD,-5
+CCD school status,School found only in a different CCD year than the matched one,-3

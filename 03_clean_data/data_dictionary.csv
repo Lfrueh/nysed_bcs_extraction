@@ -1,0 +1,426 @@
+variable,label,type,years_available,source_items,notes
+bcs_id,Building-year key (year|file_name),text,2005; 2010; 2015,"year, file_name",Same key as 02_identify_schools
+year,Survey year,text,2005; 2010; 2015,,"2005, 2010, 2015"
+file_name,PDF file name (2015: carries the spreadsheet row number),text,2005; 2010; 2015,,
+data_source,Where the values come from,text,2005; 2010; 2015,,"pdf_extraction (2005, 2010) or nysed_excel (2015)"
+building_id,identification > building id,text,2005; 2010; 2015,identification.building_id,Raw text
+building_name,identification > building name,text,2005; 2010; 2015,identification.building_name,Raw text
+district_name,identification > district name,text,2005; 2010; 2015,identification.district_name,Raw text
+beds_district_code,identification > beds district code,text,2005; 2010; 2015,identification.beds_district_code,Raw text
+survey_date,identification > survey date,date,2005; 2010; 2015,identification.survey_date,Raw text
+match_status,Link to the NCES school,text,2005; 2010; 2015,02_identify_schools,matched or unmatched; BOCES and non-school buildings were dropped in 02 and are not in this table (see checks_dropped_buildings.csv)
+unmatched_reason,Why an in-universe building has no school,text,2005; 2010; 2015,02_identify_schools,
+ncessch,NCES school ID,text,2005; 2010; 2015,02_identify_schools,"Text, 12 digits"
+ncessch_alt,Other NCES schools on the same campus,text,2005; 2010; 2015,02_identify_schools,
+beds_school_12,BEDS school code (12 digits),text,2005; 2010; 2015,02_identify_schools,From the CCD match only; NA for unmatched buildings
+ccd_school_name,Matched CCD school name,text,2005; 2010; 2015,02_identify_schools,
+match_confidence,Match confidence,text,2005; 2010; 2015,02_identify_schools,high / medium / low
+env_appearance,environment > appearance,ordered factor (P < F < G),2005; 2010; 2015,environment.appearance,Ordered G > F > P; U and X = NA
+env_appearance_comments,environment > appearance comments,text,2005; 2010; 2015,environment.appearance_comments,"Raw text, not parsed"
+env_cleanliness,environment > cleanliness,ordered factor (P < F < G),2005; 2010; 2015,environment.cleanliness,Ordered G > F > P; U and X = NA
+env_cleanliness_comments,environment > cleanliness comments,text,2005; 2010; 2015,environment.cleanliness_comments,"Raw text, not parsed"
+env_cockroaches,environment > cockroaches,logical,2005; 2010; 2015,environment.cockroaches,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+env_other_vermin,environment > other vermin,logical,2005; 2010; 2015,environment.other_vermin,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+env_rodents,environment > rodents,logical,2005; 2010; 2015,environment.rodents,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+env_vermin_comments,environment > vermin comments,text,2005; 2010,environment.vermin_comments,"Raw text, not parsed"
+env_wood_insects,environment > wood insects,logical,2005; 2010; 2015,environment.wood_insects,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+hvac_air_handling_comments,hvac > air handling > comments,text,2005; 2010; 2015,hvac.air_handling.comments,"Raw text, not parsed"
+hvac_air_handling_condition,hvac > air handling > condition,ordered factor (N < U < S < E),2005; 2010; 2015,hvac.air_handling.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+hvac_air_handling_remaining_life_years,hvac > air handling > remaining life years,numeric,2005; 2010; 2015,hvac.air_handling.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+hvac_air_handling_replacement_cost,hvac > air handling > replacement cost,numeric,2005; 2010; 2015,hvac.air_handling.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+hvac_air_handling_year_last_replaced,hvac > air handling > year last replaced,numeric,2005; 2010; 2015,hvac.air_handling.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+hvac_central_hvac,hvac > central hvac,logical,2005; 2010; 2015,hvac.central_hvac,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+hvac_controls_comments,hvac > controls > comments,text,2005; 2010; 2015,hvac.controls.comments,"Raw text, not parsed"
+hvac_controls_condition,hvac > controls > condition,ordered factor (N < U < S < E),2005; 2010; 2015,hvac.controls.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+hvac_controls_remaining_life_years,hvac > controls > remaining life years,numeric,2005; 2010; 2015,hvac.controls.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+hvac_controls_replacement_cost,hvac > controls > replacement cost,numeric,2005; 2010; 2015,hvac.controls.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+hvac_controls_year_last_replaced,hvac > controls > year last replaced,numeric,2005; 2010; 2015,hvac.controls.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+hvac_cooling_comments,hvac > cooling > comments,text,2005; 2010; 2015,hvac.cooling.comments,"Raw text, not parsed"
+hvac_cooling_condition,hvac > cooling > condition,ordered factor (N < U < S < E),2005; 2010; 2015,hvac.cooling.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+hvac_cooling_remaining_life_years,hvac > cooling > remaining life years,numeric,2005; 2010; 2015,hvac.cooling.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+hvac_cooling_replacement_cost,hvac > cooling > replacement cost,numeric,2005; 2010; 2015,hvac.cooling.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+hvac_cooling_year_last_replaced,hvac > cooling > year last replaced,numeric,2005; 2010; 2015,hvac.cooling.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+hvac_ducted_distribution_comments,hvac > ducted distribution > comments,text,2005; 2010; 2015,hvac.ducted_distribution.comments,"Raw text, not parsed"
+hvac_ducted_distribution_condition,hvac > ducted distribution > condition,ordered factor (N < U < S < E),2005; 2010; 2015,hvac.ducted_distribution.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+hvac_ducted_distribution_remaining_life_years,hvac > ducted distribution > remaining life years,numeric,2005; 2010; 2015,hvac.ducted_distribution.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+hvac_ducted_distribution_replacement_cost,hvac > ducted distribution > replacement cost,numeric,2005; 2010; 2015,hvac.ducted_distribution.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+hvac_ducted_distribution_year_last_replaced,hvac > ducted distribution > year last replaced,numeric,2005; 2010; 2015,hvac.ducted_distribution.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+hvac_heat_generation_comments,hvac > heat generation > comments,text,2005; 2010; 2015,hvac.heat_generation.comments,"Raw text, not parsed"
+hvac_heat_generation_condition,hvac > heat generation > condition,ordered factor (N < U < S < E),2005; 2010; 2015,hvac.heat_generation.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+hvac_heat_generation_remaining_life_years,hvac > heat generation > remaining life years,numeric,2005; 2010; 2015,hvac.heat_generation.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+hvac_heat_generation_replacement_cost,hvac > heat generation > replacement cost,numeric,2005; 2010; 2015,hvac.heat_generation.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+hvac_heat_generation_source,hvac > heat generation > source,text,2005; 2010; 2015,hvac.heat_generation.source,Semicolon-joined options as extracted; see the dummy columns
+hvac_heat_generation_year_last_replaced,hvac > heat generation > year last replaced,numeric,2005; 2010; 2015,hvac.heat_generation.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+hvac_heating_fuel_comments,hvac > heating fuel > comments,text,2005; 2010; 2015,hvac.heating_fuel.comments,"Raw text, not parsed"
+hvac_heating_fuel_condition,hvac > heating fuel > condition,ordered factor (N < U < S < E),2005; 2010; 2015,hvac.heating_fuel.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+hvac_heating_fuel_remaining_life_years,hvac > heating fuel > remaining life years,numeric,2005; 2010; 2015,hvac.heating_fuel.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+hvac_heating_fuel_replacement_cost,hvac > heating fuel > replacement cost,numeric,2005; 2010; 2015,hvac.heating_fuel.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+hvac_heating_fuel_year_last_replaced,hvac > heating fuel > year last replaced,numeric,2005; 2010; 2015,hvac.heating_fuel.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+hvac_piped_distribution_comments,hvac > piped distribution > comments,text,2005; 2010; 2015,hvac.piped_distribution.comments,"Raw text, not parsed"
+hvac_piped_distribution_condition,hvac > piped distribution > condition,ordered factor (N < U < S < E),2005; 2010; 2015,hvac.piped_distribution.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+hvac_piped_distribution_remaining_life_years,hvac > piped distribution > remaining life years,numeric,2005; 2010; 2015,hvac.piped_distribution.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+hvac_piped_distribution_replacement_cost,hvac > piped distribution > replacement cost,numeric,2005; 2010; 2015,hvac.piped_distribution.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+hvac_piped_distribution_year_last_replaced,hvac > piped distribution > year last replaced,numeric,2005; 2010; 2015,hvac.piped_distribution.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+hvac_technology,hvac > technology,text,2005; 2010; 2015,hvac.technology,Semicolon-joined options as extracted; see the dummy columns
+floors,identification > floors,numeric,2005; 2010; 2015,identification.floors,Numeric; 0 kept; flagged or unparseable = NA
+gsf,identification > gsf,numeric,2005; 2010; 2015,identification.gsf,Numeric; 0 kept; flagged or unparseable = NA
+ownership,identification > ownership,text,2005; 2010; 2015,identification.ownership,"Codes kept as printed: A-D (2005, 2015) and LSD_DIST, LSD_NDE, PART (2010); not harmonized. Other values = NA"
+year_built,identification > year built,numeric,2005; 2010; 2015,identification.year_built,Numeric; 0 kept; flagged or unparseable = NA
+iaq_class_condensation,indoor air quality > class condensation,logical,2005; 2010; 2015,indoor_air_quality.class_condensation,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_class_plumbing_leaks,indoor air quality > class plumbing leaks,logical,2005; 2010; 2015,indoor_air_quality.class_plumbing_leaks,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_class_roof_leaks,indoor air quality > class roof leaks,logical,2005; 2010; 2015,indoor_air_quality.class_roof_leaks,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_class_water_damage,indoor air quality > class water damage,logical,2005; 2015,indoor_air_quality.class_water_damage,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_dampers_working,indoor air quality > dampers working,logical,2005; 2010; 2015,indoor_air_quality.dampers_working,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_duct_debris,indoor air quality > duct debris,logical,2005; 2010; 2015,indoor_air_quality.duct_debris,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_epa_tools_for_schools,indoor air quality > epa tools for schools,logical,2005; 2010; 2015,indoor_air_quality.epa_tools_for_schools,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_filter_condition,indoor air quality > filter condition,ordered factor (P < F < G),2005; 2010; 2015,indoor_air_quality.filter_condition,Ordered G > F > P; U and X = NA
+iaq_iaq_plan_comments,indoor air quality > iaq plan comments,text,2005,indoor_air_quality.iaq_plan_comments,"Raw text, not parsed"
+iaq_intake_debris,indoor air quality > intake debris,logical,2005; 2010; 2015,indoor_air_quality.intake_debris,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_intake_near_bus,indoor air quality > intake near bus,logical,2005; 2010,indoor_air_quality.intake_near_bus,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_intake_near_garbage,indoor air quality > intake near garbage,logical,2005; 2010,indoor_air_quality.intake_near_garbage,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_intake_near_trucks,indoor air quality > intake near trucks,logical,2005; 2010,indoor_air_quality.intake_near_trucks,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_intakes_unblocked,indoor air quality > intakes unblocked,logical,2005; 2010; 2015,indoor_air_quality.intakes_unblocked,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_moisture_rating,indoor air quality > moisture rating,ordered factor (P < F < G),2005; 2010; 2015,indoor_air_quality.moisture_rating,Ordered G > F > P; U and X = NA
+iaq_mold_classrooms,indoor air quality > mold classrooms,logical,2005,indoor_air_quality.mold_classrooms,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_mold_comments,indoor air quality > mold comments,text,2005; 2010; 2015,indoor_air_quality.mold_comments,"Raw text, not parsed"
+iaq_mold_common_areas,indoor air quality > mold common areas,logical,2005,indoor_air_quality.mold_common_areas,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_mold_grilles,indoor air quality > mold grilles,logical,2005,indoor_air_quality.mold_grilles,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_mold_improvement_cost,indoor air quality > mold improvement cost,numeric,2005; 2010; 2015,indoor_air_quality.mold_improvement_cost,Numeric; 0 kept; flagged or unparseable = NA
+iaq_mold_other,indoor air quality > mold other,logical,2005,indoor_air_quality.mold_other,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_mold_other_specify,indoor air quality > mold other specify,text,2005,indoor_air_quality.mold_other_specify,Raw text
+iaq_other_condensation,indoor air quality > other condensation,logical,2005; 2010; 2015,indoor_air_quality.other_condensation,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_other_iaq_plan,indoor air quality > other iaq plan,logical,2005; 2010; 2015,indoor_air_quality.other_iaq_plan,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_other_plumbing_leaks,indoor air quality > other plumbing leaks,logical,2005; 2010; 2015,indoor_air_quality.other_plumbing_leaks,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_other_roof_leaks,indoor air quality > other roof leaks,logical,2005; 2010; 2015,indoor_air_quality.other_roof_leaks,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_other_water_damage,indoor air quality > other water damage,logical,2005; 2015,indoor_air_quality.other_water_damage,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_outside_air_adequate,indoor air quality > outside air adequate,logical,2005; 2010; 2015,indoor_air_quality.outside_air_adequate,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_ventilation_comments,indoor air quality > ventilation comments,text,2005; 2010; 2015,indoor_air_quality.ventilation_comments,"Raw text, not parsed"
+iaq_ventilation_rating,indoor air quality > ventilation rating,ordered factor (P < F < G),2005; 2010; 2015,indoor_air_quality.ventilation_rating,Ordered G > F > P; U and X = NA
+exterior_walls_cladding_concerns_cracks_gaps,moisture envelope > exterior walls > cladding concerns > cracks gaps,logical,2005; 2010; 2015,moisture_envelope.exterior_walls.cladding_concerns.cracks_gaps,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+exterior_walls_cladding_concerns_efflorescence,moisture envelope > exterior walls > cladding concerns > efflorescence,logical,2005; 2010; 2015,moisture_envelope.exterior_walls.cladding_concerns.efflorescence,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+exterior_walls_cladding_concerns_inadequate_flashing,moisture envelope > exterior walls > cladding concerns > inadequate flashing,logical,2005; 2010; 2015,moisture_envelope.exterior_walls.cladding_concerns.inadequate_flashing,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+exterior_walls_cladding_concerns_moisture_penetration,moisture envelope > exterior walls > cladding concerns > moisture penetration,logical,2005; 2010; 2015,moisture_envelope.exterior_walls.cladding_concerns.moisture_penetration,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+exterior_walls_cladding_concerns_other,moisture envelope > exterior walls > cladding concerns > other,text,2005; 2010; 2015,moisture_envelope.exterior_walls.cladding_concerns.other,Raw text
+exterior_walls_cladding_concerns_rot_decay_corrosion,moisture envelope > exterior walls > cladding concerns > rot decay corrosion,logical,2005; 2010; 2015,moisture_envelope.exterior_walls.cladding_concerns.rot_decay_corrosion,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+exterior_walls_comments,moisture envelope > exterior walls > comments,text,2005; 2010; 2015,moisture_envelope.exterior_walls.comments,"Raw text, not parsed"
+exterior_walls_condition,moisture envelope > exterior walls > condition,ordered factor (N < U < S < E),2005; 2010; 2015,moisture_envelope.exterior_walls.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+exterior_walls_remaining_life_years,moisture envelope > exterior walls > remaining life years,numeric,2005; 2010; 2015,moisture_envelope.exterior_walls.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+exterior_walls_replacement_cost,moisture envelope > exterior walls > replacement cost,numeric,2005; 2010; 2015,moisture_envelope.exterior_walls.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+exterior_walls_year_last_replaced,moisture envelope > exterior walls > year last replaced,numeric,2005; 2010; 2015,moisture_envelope.exterior_walls.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+foundation_comments,moisture envelope > foundation > comments,text,2005; 2010; 2015,moisture_envelope.foundation.comments,"Raw text, not parsed"
+foundation_condition,moisture envelope > foundation > condition,ordered factor (N < U < S < E),2005; 2010; 2015,moisture_envelope.foundation.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+foundation_remaining_life_years,moisture envelope > foundation > remaining life years,numeric,2005; 2010; 2015,moisture_envelope.foundation.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+foundation_replacement_cost,moisture envelope > foundation > replacement cost,numeric,2005; 2010; 2015,moisture_envelope.foundation.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+foundation_water_penetration,moisture envelope > foundation > water penetration,logical,2005; 2010; 2015,moisture_envelope.foundation.water_penetration,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+foundation_year_last_replaced,moisture envelope > foundation > year last replaced,numeric,2005; 2010; 2015,moisture_envelope.foundation.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+roof_comments,moisture envelope > roof > comments,text,2005; 2010; 2015,moisture_envelope.roof.comments,"Raw text, not parsed"
+roof_condition,moisture envelope > roof > condition,ordered factor (N < U < S < E),2005; 2010; 2015,moisture_envelope.roof.condition,"Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA. CAUTION 2005: about 80% E (vs 10% in 2010/2015); the PDFs themselves print E (Haiku, Sonnet and the hand extraction agree), so re-extracting cannot fix it; probably the form default. Kept as extracted; treat as unreliable, see README"
+roof_remaining_life_years,moisture envelope > roof > remaining life years,numeric,2005; 2010; 2015,moisture_envelope.roof.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+roof_replacement_cost,moisture envelope > roof > replacement cost,numeric,2005; 2010; 2015,moisture_envelope.roof.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+roof_roofing_concerns_failures_splits_cracks,moisture envelope > roof > roofing concerns > failures splits cracks,logical,2005; 2010; 2015,moisture_envelope.roof.roofing_concerns.failures_splits_cracks,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+roof_roofing_concerns_inadequate_flashing,moisture envelope > roof > roofing concerns > inadequate flashing,logical,2005; 2010; 2015,moisture_envelope.roof.roofing_concerns.inadequate_flashing,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+roof_roofing_concerns_other,moisture envelope > roof > roofing concerns > other,text,2005; 2010; 2015,moisture_envelope.roof.roofing_concerns.other,Raw text
+roof_roofing_concerns_poor_roof_drains,moisture envelope > roof > roofing concerns > poor roof drains,logical,2005; 2010; 2015,moisture_envelope.roof.roofing_concerns.poor_roof_drains,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+roof_roofing_concerns_rot_decay_corrosion,moisture envelope > roof > roofing concerns > rot decay corrosion,logical,2005; 2010; 2015,moisture_envelope.roof.roofing_concerns.rot_decay_corrosion,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+roof_roofing_concerns_water_penetration_active_leaks,moisture envelope > roof > roofing concerns > water penetration active leaks,logical,2005; 2010; 2015,moisture_envelope.roof.roofing_concerns.water_penetration_active_leaks,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+roof_year_last_replaced,moisture envelope > roof > year last replaced,numeric,2005; 2010; 2015,moisture_envelope.roof.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+skylights_condition,moisture envelope > skylights > condition,ordered factor (N < U < S < E),2005; 2010; 2015,moisture_envelope.skylights.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+skylights_present,moisture envelope > skylights > present,logical,2005; 2010; 2015,moisture_envelope.skylights.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+windows_comments,moisture envelope > windows > comments,text,2005; 2010; 2015,moisture_envelope.windows.comments,"Raw text, not parsed"
+windows_condition,moisture envelope > windows > condition,ordered factor (N < U < S < E),2005; 2010; 2015,moisture_envelope.windows.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+windows_remaining_life_years,moisture envelope > windows > remaining life years,numeric,2005; 2010; 2015,moisture_envelope.windows.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+windows_replacement_cost,moisture envelope > windows > replacement cost,numeric,2005; 2010; 2015,moisture_envelope.windows.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+windows_rescue_windows_operable,moisture envelope > windows > rescue windows operable,logical,2005; 2010; 2015,moisture_envelope.windows.rescue_windows_operable,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+windows_year_last_replaced,moisture envelope > windows > year last replaced,numeric,2005; 2010; 2015,moisture_envelope.windows.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+classroom_count,occupancy and use > classroom count,numeric,2005; 2010; 2015,occupancy_and_use.classroom_count,Numeric; 0 kept; flagged or unparseable = NA
+classroom_gsf,occupancy and use > classroom gsf,numeric,2005; 2010; 2015,occupancy_and_use.classroom_gsf,Numeric; 0 kept; flagged or unparseable = NA
+closure_days,occupancy and use > closure days,numeric,2005; 2010; 2015,occupancy_and_use.closure_days,Numeric; 0 kept; flagged or unparseable = NA
+grades_housed,occupancy and use > grades housed,text,2005; 2010; 2015,occupancy_and_use.grades_housed,Semicolon-joined options as extracted
+noninstructional_other_desc,occupancy and use > noninstructional other desc,text,2005; 2015,occupancy_and_use.noninstructional_other_desc,"Raw text, not parsed"
+noninstructional_spaces_used,occupancy and use > noninstructional spaces used,text,2005; 2010; 2015,occupancy_and_use.noninstructional_spaces_used,Semicolon-joined options as extracted
+renovations_past_12mo,occupancy and use > renovations past 12mo,logical,2005; 2010; 2015,occupancy_and_use.renovations_past_12mo,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+students_noninstructional,occupancy and use > students noninstructional,numeric,2005; 2010; 2015,occupancy_and_use.students_noninstructional,Numeric; 0 kept; flagged or unparseable = NA
+students_permanent,occupancy and use > students permanent,numeric,2005; 2010; 2015,occupancy_and_use.students_permanent,Numeric; 0 kept; flagged or unparseable = NA
+students_registered,occupancy and use > students registered,numeric,2005; 2010; 2015,occupancy_and_use.students_registered,Numeric; 0 kept; flagged or unparseable = NA
+students_temporary,occupancy and use > students temporary,numeric,2005; 2010; 2015,occupancy_and_use.students_temporary,Numeric; 0 kept; flagged or unparseable = NA
+summer_instruction,occupancy and use > summer instruction,logical,2005; 2010; 2015,occupancy_and_use.summer_instruction,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+use_district_admin,occupancy and use > use district admin,logical,2005; 2010; 2015,occupancy_and_use.use_district_admin,"Y = TRUE, N = FALSE"
+use_instructional,occupancy and use > use instructional,logical,2005; 2010; 2015,occupancy_and_use.use_instructional,"Y = TRUE, N = FALSE"
+use_other_district,occupancy and use > use other district,logical,2005; 2010; 2015,occupancy_and_use.use_other_district,"Y = TRUE, N = FALSE"
+use_other_district_desc,occupancy and use > use other district desc,text,2005; 2010; 2015,occupancy_and_use.use_other_district_desc,"Raw text, not parsed"
+use_other_org,occupancy and use > use other org,logical,2005; 2010; 2015,occupancy_and_use.use_other_org,"Y = TRUE, N = FALSE"
+capital_expenses_est,ratings > capital expenses est,numeric,2005; 2010; 2015,ratings.capital_expenses_est,Numeric; 0 kept; flagged or unparseable = NA
+hs_committee_consulted,ratings > hs committee consulted,logical,2005; 2010; 2015,ratings.hs_committee_consulted,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+overall_rating,ratings > overall rating,ordered factor (F < U < S < E),2005; 2010; 2015,ratings.overall_rating,Ordered E > S > U > F; values off the scale = NA
+space_adequacy,ratings > space adequacy,ordered factor (P < F < G),2005; 2010; 2015,ratings.space_adequacy,Ordered G > F > P; U and X = NA
+space_adequacy_comments,ratings > space adequacy comments,text,2005; 2010; 2015,ratings.space_adequacy_comments,"Raw text, not parsed"
+hvac_air_handling_present,hvac > air handling > present,logical,2005; 2010; 2015,hvac.air_handling.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+hvac_controls_present,hvac > controls > present,logical,2005; 2010; 2015,hvac.controls.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+hvac_cooling_present,hvac > cooling > present,logical,2005; 2010; 2015,hvac.cooling.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+hvac_ducted_distribution_present,hvac > ducted distribution > present,logical,2005; 2010; 2015,hvac.ducted_distribution.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+hvac_heat_generation_present,hvac > heat generation > present,logical,2005; 2010; 2015,hvac.heat_generation.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+hvac_heating_fuel_present,hvac > heating fuel > present,logical,2005; 2010; 2015,hvac.heating_fuel.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+hvac_piped_distribution_present,hvac > piped distribution > present,logical,2005; 2010; 2015,hvac.piped_distribution.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_cellulose_surfaces,indoor air quality > cellulose surfaces,logical,2010; 2015,indoor_air_quality.cellulose_surfaces,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_iaq_designated_person,indoor air quality > iaq designated person,logical,2010; 2015,indoor_air_quality.iaq_designated_person,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_mold_where,indoor air quality > mold where,text,2010; 2015,indoor_air_quality.mold_where,Semicolon-joined options as extracted; see the dummy columns
+iaq_mold_where_comments,indoor air quality > mold where comments,text,2010; 2015,indoor_air_quality.mold_where_comments,"Raw text, not parsed"
+iaq_moldy_odors,indoor air quality > moldy odors,logical,2010,indoor_air_quality.moldy_odors,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_moldy_odors_comments,indoor air quality > moldy odors comments,text,2010,indoor_air_quality.moldy_odors_comments,"Raw text, not parsed"
+iaq_moldy_odors_where,indoor air quality > moldy odors where,text,2010,indoor_air_quality.moldy_odors_where,Raw text
+iaq_paper_faced_surfaces,indoor air quality > paper faced surfaces,logical,2010; 2015,indoor_air_quality.paper_faced_surfaces,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+iaq_stains_mold_water_damage,indoor air quality > stains mold water damage,logical,2010,indoor_air_quality.stains_mold_water_damage,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+carpet_comments,interior floors > carpet > comments,text,2010; 2015,interior_floors.carpet.comments,"Raw text, not parsed"
+carpet_condition,interior floors > carpet > condition,ordered factor (N < U < S < E),2010; 2015,interior_floors.carpet.condition,Ordered E > S > U > N; NF and critical failure = N; X = NA; flagged cells = NA
+carpet_location,interior floors > carpet > location,text,2010; 2015,interior_floors.carpet.location,Semicolon-joined options as extracted; see the dummy columns
+carpet_present,interior floors > carpet > present,logical,2010; 2015,interior_floors.carpet.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+carpet_remaining_life_years,interior floors > carpet > remaining life years,numeric,2010; 2015,interior_floors.carpet.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+carpet_replacement_cost,interior floors > carpet > replacement cost,numeric,2010; 2015,interior_floors.carpet.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+carpet_year_last_replaced,interior floors > carpet > year last replaced,numeric,2010; 2015,interior_floors.carpet.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+skylights_comments,moisture envelope > skylights > comments,text,2010,moisture_envelope.skylights.comments,"Raw text, not parsed"
+skylights_remaining_life_years,moisture envelope > skylights > remaining life years,numeric,2010,moisture_envelope.skylights.remaining_life_years,Numeric; 0 kept; flagged or unparseable = NA
+skylights_replacement_cost,moisture envelope > skylights > replacement cost,numeric,2010,moisture_envelope.skylights.replacement_cost,Numeric; 0 kept; flagged or unparseable = NA
+skylights_year_last_replaced,moisture envelope > skylights > year last replaced,numeric,2010,moisture_envelope.skylights.year_last_replaced,Numeric; 0 kept; flagged or unparseable = NA
+windows_present,moisture envelope > windows > present,logical,2005; 2010; 2015,moisture_envelope.windows.present,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA"
+custodians_full_time,occupancy and use > custodians full time,numeric,2010; 2015,occupancy_and_use.custodians_full_time,Numeric; 0 kept; flagged or unparseable = NA
+custodians_part_time,occupancy and use > custodians part time,numeric,2010; 2015,occupancy_and_use.custodians_part_time,Numeric; 0 kept; flagged or unparseable = NA
+noninstructional_spaces_comments,occupancy and use > noninstructional spaces comments,text,2010,occupancy_and_use.noninstructional_spaces_comments,"Raw text, not parsed"
+iaq_fresh_air_intake_location_2015,indoor air quality > fresh air intake location 2015,logical,2015,indoor_air_quality.fresh_air_intake_location_2015,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA. 2015-only item that replaces several older questions; not comparable"
+iaq_mold_visible_or_odors_2015,indoor air quality > mold visible or odors 2015,logical,2015,indoor_air_quality.mold_visible_or_odors_2015,"Y = TRUE, N = FALSE; X (n/a) and U (unknown) = NA; flagged cells = NA. 2015-only item that replaces several older questions; not comparable"
+grades_housed_raw,"Grades housed, text as extracted",text,2005; 2010; 2015,occupancy_and_use.grades_housed,Used to rescue flagged 2015 grade lists
+n_cells_flagged,Cells set to NA because of a flag,numeric,2005; 2010; 2015,,Counted before the recode
+n_cells_from_sonnet,Cells taken from the Sonnet re-read,numeric,2005; 2010; 2015,,
+hvac_air_handling_present_derived,Present was derived from the condition rating: hvac > air handling > present,logical,2005; 2010; 2015,hvac.air_handling.present,"TRUE for 2005 rows where present was filled from the condition (X = N, else Y)"
+hvac_controls_present_derived,Present was derived from the condition rating: hvac > controls > present,logical,2005; 2010; 2015,hvac.controls.present,"TRUE for 2005 rows where present was filled from the condition (X = N, else Y)"
+hvac_cooling_present_derived,Present was derived from the condition rating: hvac > cooling > present,logical,2005; 2010; 2015,hvac.cooling.present,"TRUE for 2005 rows where present was filled from the condition (X = N, else Y)"
+hvac_ducted_distribution_present_derived,Present was derived from the condition rating: hvac > ducted distribution > present,logical,2005; 2010; 2015,hvac.ducted_distribution.present,"TRUE for 2005 rows where present was filled from the condition (X = N, else Y)"
+hvac_heat_generation_present_derived,Present was derived from the condition rating: hvac > heat generation > present,logical,2005; 2010; 2015,hvac.heat_generation.present,"TRUE for 2005 rows where present was filled from the condition (X = N, else Y)"
+hvac_heating_fuel_present_derived,Present was derived from the condition rating: hvac > heating fuel > present,logical,2005; 2010; 2015,hvac.heating_fuel.present,"TRUE for 2005 rows where present was filled from the condition (X = N, else Y)"
+hvac_piped_distribution_present_derived,Present was derived from the condition rating: hvac > piped distribution > present,logical,2005; 2010; 2015,hvac.piped_distribution.present,"TRUE for 2005 rows where present was filled from the condition (X = N, else Y)"
+windows_present_derived,Present was derived from the condition rating: moisture envelope > windows > present,logical,2005; 2010; 2015,moisture_envelope.windows.present,"TRUE for 2005 rows where present was filled from the condition (X = N, else Y)"
+iaq_class_condensation_unknown,Answered U (unable to determine): indoor air quality > class condensation,logical,2005; 2010; 2015,indoor_air_quality.class_condensation,
+iaq_class_plumbing_leaks_unknown,Answered U (unable to determine): indoor air quality > class plumbing leaks,logical,2005; 2010; 2015,indoor_air_quality.class_plumbing_leaks,
+iaq_class_roof_leaks_unknown,Answered U (unable to determine): indoor air quality > class roof leaks,logical,2005; 2010; 2015,indoor_air_quality.class_roof_leaks,
+iaq_other_condensation_unknown,Answered U (unable to determine): indoor air quality > other condensation,logical,2005; 2010; 2015,indoor_air_quality.other_condensation,
+iaq_other_plumbing_leaks_unknown,Answered U (unable to determine): indoor air quality > other plumbing leaks,logical,2005; 2010; 2015,indoor_air_quality.other_plumbing_leaks,
+iaq_other_roof_leaks_unknown,Answered U (unable to determine): indoor air quality > other roof leaks,logical,2005; 2010; 2015,indoor_air_quality.other_roof_leaks,
+iaq_outside_air_adequate_unknown,Answered U (unable to determine): indoor air quality > outside air adequate,logical,2005; 2010; 2015,indoor_air_quality.outside_air_adequate,
+hvac_air_handling_condition_critical,"Critical failure (CF), counted as N: hvac > air handling > condition",logical,2005; 2010; 2015,hvac.air_handling.condition,
+hvac_controls_condition_critical,"Critical failure (CF), counted as N: hvac > controls > condition",logical,2005; 2010; 2015,hvac.controls.condition,
+hvac_cooling_condition_critical,"Critical failure (CF), counted as N: hvac > cooling > condition",logical,2005; 2010; 2015,hvac.cooling.condition,
+hvac_ducted_distribution_condition_critical,"Critical failure (CF), counted as N: hvac > ducted distribution > condition",logical,2005; 2010; 2015,hvac.ducted_distribution.condition,
+hvac_heat_generation_condition_critical,"Critical failure (CF), counted as N: hvac > heat generation > condition",logical,2005; 2010; 2015,hvac.heat_generation.condition,
+hvac_heating_fuel_condition_critical,"Critical failure (CF), counted as N: hvac > heating fuel > condition",logical,2005; 2010; 2015,hvac.heating_fuel.condition,
+hvac_piped_distribution_condition_critical,"Critical failure (CF), counted as N: hvac > piped distribution > condition",logical,2005; 2010; 2015,hvac.piped_distribution.condition,
+carpet_condition_critical,"Critical failure (CF), counted as N: interior floors > carpet > condition",logical,2010; 2015,interior_floors.carpet.condition,
+exterior_walls_condition_critical,"Critical failure (CF), counted as N: moisture envelope > exterior walls > condition",logical,2005; 2010; 2015,moisture_envelope.exterior_walls.condition,
+foundation_condition_critical,"Critical failure (CF), counted as N: moisture envelope > foundation > condition",logical,2005; 2010; 2015,moisture_envelope.foundation.condition,
+roof_condition_critical,"Critical failure (CF), counted as N: moisture envelope > roof > condition",logical,2005; 2010; 2015,moisture_envelope.roof.condition,
+skylights_condition_critical,"Critical failure (CF), counted as N: moisture envelope > skylights > condition",logical,2005; 2010; 2015,moisture_envelope.skylights.condition,
+windows_condition_critical,"Critical failure (CF), counted as N: moisture envelope > windows > condition",logical,2005; 2010; 2015,moisture_envelope.windows.condition,
+year_built_implausible,Year implausible (set to NA): identification > year built,logical,2005; 2010; 2015,identification.year_built,
+hvac_air_handling_year_last_replaced_implausible,Year implausible (set to NA): hvac > air handling > year last replaced,logical,2005; 2010; 2015,hvac.air_handling.year_last_replaced,
+hvac_controls_year_last_replaced_implausible,Year implausible (set to NA): hvac > controls > year last replaced,logical,2005; 2010; 2015,hvac.controls.year_last_replaced,
+hvac_cooling_year_last_replaced_implausible,Year implausible (set to NA): hvac > cooling > year last replaced,logical,2005; 2010; 2015,hvac.cooling.year_last_replaced,
+hvac_ducted_distribution_year_last_replaced_implausible,Year implausible (set to NA): hvac > ducted distribution > year last replaced,logical,2005; 2010; 2015,hvac.ducted_distribution.year_last_replaced,
+hvac_heat_generation_year_last_replaced_implausible,Year implausible (set to NA): hvac > heat generation > year last replaced,logical,2005; 2010; 2015,hvac.heat_generation.year_last_replaced,
+hvac_heating_fuel_year_last_replaced_implausible,Year implausible (set to NA): hvac > heating fuel > year last replaced,logical,2005; 2010; 2015,hvac.heating_fuel.year_last_replaced,
+hvac_piped_distribution_year_last_replaced_implausible,Year implausible (set to NA): hvac > piped distribution > year last replaced,logical,2005; 2010; 2015,hvac.piped_distribution.year_last_replaced,
+carpet_year_last_replaced_implausible,Year implausible (set to NA): interior floors > carpet > year last replaced,logical,2010; 2015,interior_floors.carpet.year_last_replaced,
+exterior_walls_year_last_replaced_implausible,Year implausible (set to NA): moisture envelope > exterior walls > year last replaced,logical,2005; 2010; 2015,moisture_envelope.exterior_walls.year_last_replaced,
+foundation_year_last_replaced_implausible,Year implausible (set to NA): moisture envelope > foundation > year last replaced,logical,2005; 2010; 2015,moisture_envelope.foundation.year_last_replaced,
+roof_year_last_replaced_implausible,Year implausible (set to NA): moisture envelope > roof > year last replaced,logical,2005; 2010; 2015,moisture_envelope.roof.year_last_replaced,
+skylights_year_last_replaced_implausible,Year implausible (set to NA): moisture envelope > skylights > year last replaced,logical,2010,moisture_envelope.skylights.year_last_replaced,
+windows_year_last_replaced_implausible,Year implausible (set to NA): moisture envelope > windows > year last replaced,logical,2005; 2010; 2015,moisture_envelope.windows.year_last_replaced,
+grades_list,Grades housed as a list of grade codes,list,2005; 2010; 2015,occupancy_and_use.grades_housed,"PreK = -1, K = 0; list column (text in the CSV); 2005 grade 3 added when 2 and 4 are ticked"
+grade_min,Lowest grade housed,numeric,2005; 2010; 2015,occupancy_and_use.grades_housed,"PreK = -1, K = 0"
+grade_max,Highest grade housed,numeric,2005; 2010; 2015,occupancy_and_use.grades_housed,2005 K-3 schools may look one grade short (grade 3 box rarely read)
+grade_ungraded,Ungraded / Other listed,logical,2005; 2010; 2015,occupancy_and_use.grades_housed,
+grade_source,Where the grade range came from,text,2005; 2010; 2015,occupancy_and_use.grades_housed,"checkbox, or raw_text when the checkbox value was flagged"
+grade_level,School level from the grade range,text,2005; 2010; 2015,occupancy_and_use.grades_housed,"Applied in order: elementary (max <= 6), middle (min >= 5, max <= 9), high (min >= 9), K-8 (min <= 1, max 8), K-12 (min <= 1, max 12), 7-12 (min 6-7, max 12), other"
+heat_boiler_hot_water,Heat source includes: boiler_hot_water,logical,2005; 2010; 2015,hvac.heat_generation.source,NA when the list is blank or the option is not on that year's form
+heat_boiler_steam,Heat source includes: boiler_steam,logical,2005; 2010; 2015,hvac.heat_generation.source,NA when the list is blank or the option is not on that year's form
+heat_furnace,Heat source includes: furnace,logical,2005; 2010; 2015,hvac.heat_generation.source,NA when the list is blank or the option is not on that year's form
+heat_unit_ventilation,Heat source includes: unit_ventilation,logical,2015,hvac.heat_generation.source,NA when the list is blank or the option is not on that year's form
+heat_geothermal,Heat source includes: geothermal,logical,2010; 2015,hvac.heat_generation.source,NA when the list is blank or the option is not on that year's form
+heat_biomass,Heat source includes: biomass,logical,2010; 2015,hvac.heat_generation.source,NA when the list is blank or the option is not on that year's form
+heat_electric,Heat source includes: electric,logical,2015,hvac.heat_generation.source,NA when the list is blank or the option is not on that year's form
+heat_other,Heat source includes: other,logical,2005; 2010; 2015,hvac.heat_generation.source,NA when the list is blank or the option is not on that year's form
+tech_cv,Ventilation technology includes: cv,logical,2005; 2010; 2015,hvac.technology,NA when the list is blank or the option is not on that year's form
+tech_vav,Ventilation technology includes: vav,logical,2005; 2010; 2015,hvac.technology,NA when the list is blank or the option is not on that year's form
+tech_dual_duct,Ventilation technology includes: dual_duct,logical,2005; 2010; 2015,hvac.technology,NA when the list is blank or the option is not on that year's form
+tech_other,Ventilation technology includes: other,logical,2005; 2010; 2015,hvac.technology,NA when the list is blank or the option is not on that year's form
+carpet_loc_instructional,Carpet location includes: instructional,logical,2010; 2015,interior_floors.carpet.location,NA when the list is blank or the option is not on that year's form
+carpet_loc_common,Carpet location includes: common,logical,2010; 2015,interior_floors.carpet.location,NA when the list is blank or the option is not on that year's form
+cooling_central,Central cooling system present and rated,logical,2005; 2010; 2015,"hvac.cooling.present, hvac.cooling.condition",FALSE when present is N; NA when present but not rated
+cooling_window_units_text,Cooling comment mentions window units,logical,2005; 2010; 2015,hvac.cooling.comments,"Text-derived: TRUE if comment contains 'window', FALSE if a comment exists without it, NA if no comment"
+iaq_mold_where_any,Any mold location listed,logical,2010; 2015,indoor_air_quality.mold_where,Derived helper for mold_any; blank list = FALSE
+mold_any,"Mold (visible or odors) reported, any location",logical,2005; 2010; 2015,see mold_any_basis,"Y if any item asked that year is Y, N if some item has a valid answer and none is Y, NA if no item has a valid answer (X, U and flagged items are ignored). NOT strictly comparable across years: 2005 asks four location items, 2010 two (mold location list, moldy odors; the stains item is excluded, but the list is only filled when stains is ticked), 2015 one"
+mold_any_basis,Items used for the composite in that year,text,2005; 2010; 2015,see composite,
+mold_any_n_missing,Number of those items that were NA,numeric,2005; 2010; 2015,see composite,
+water_leak_any,"Roof or plumbing leak or condensation, classrooms or other spaces",logical,2005; 2010; 2015,"iaq_class_/other_ roof_leaks, plumbing_leaks, condensation",Same six items every year: the comparable moisture set.
+water_leak_any_basis,Items used for the composite in that year,text,2005; 2010; 2015,see composite,
+water_leak_any_n_missing,Number of those items that were NA,numeric,2005; 2010; 2015,see composite,
+water_damage_any,Water damage reported,logical,2005; 2010; 2015,see water_damage_any_basis,2005 and 2015 class + other water damage; 2010 stains_mold_water_damage only. Not strictly comparable
+water_damage_any_basis,Items used for the composite in that year,text,2005; 2010; 2015,see composite,
+water_damage_any_n_missing,Number of those items that were NA,numeric,2005; 2010; 2015,see composite,
+mold_damage_odor_any,"Visible stains, mold, water damage or moldy odors reported",logical,2005; 2010; 2015,see mold_damage_odor_any_basis,"Best cross-year match to the 2010 stains/mold/water-damage question. 2005: 4 mold + 2 water-damage items (no odor question); 2010: stains item, mold-location list, moldy odors; 2015: mold visible-or-odors + 2 water-damage items (odors cannot be split out). Same any-Y rule as the other composites. Unanswered items count as not-yes (2005 can leave items blank; the 2015 spreadsheet reads an unticked box as N), see README"
+mold_damage_odor_any_basis,Items used for the composite in that year,text,2005; 2010; 2015,see composite,
+mold_damage_odor_any_n_missing,Number of those items that were NA,numeric,2005; 2010; 2015,see composite,
+intake_hazard,"Air intake near bus, garbage or trucks",logical,2005; 2010; 2015,see intake_hazard_basis,2005/2010 any of three items; 2015 the single fresh-air-intake location item. Not strictly comparable
+intake_hazard_basis,Items used for the composite in that year,text,2005; 2010; 2015,see composite,
+intake_hazard_n_missing,Number of those items that were NA,numeric,2005; 2010; 2015,see composite,
+classroom_gsf_per_student,Classroom square feet per registered student (main measure),numeric,2005; 2010; 2015,"classroom_gsf, students_registered",NA when either is 0 or missing
+gsf_per_student,Whole-building gross square feet per registered student (secondary),numeric,2005; 2010; 2015,"gsf, students_registered",NA when either is 0 or missing
+building_age,Survey year minus year built,numeric,2005; 2010; 2015,"year, year_built",
+hvac_air_handling_years_since_replaced,Survey year minus hvac > air handling > year last replaced,numeric,2005; 2010; 2015,hvac.air_handling.year_last_replaced,
+hvac_controls_years_since_replaced,Survey year minus hvac > controls > year last replaced,numeric,2005; 2010; 2015,hvac.controls.year_last_replaced,
+hvac_cooling_years_since_replaced,Survey year minus hvac > cooling > year last replaced,numeric,2005; 2010; 2015,hvac.cooling.year_last_replaced,
+hvac_ducted_distribution_years_since_replaced,Survey year minus hvac > ducted distribution > year last replaced,numeric,2005; 2010; 2015,hvac.ducted_distribution.year_last_replaced,
+hvac_heat_generation_years_since_replaced,Survey year minus hvac > heat generation > year last replaced,numeric,2005; 2010; 2015,hvac.heat_generation.year_last_replaced,
+hvac_heating_fuel_years_since_replaced,Survey year minus hvac > heating fuel > year last replaced,numeric,2005; 2010; 2015,hvac.heating_fuel.year_last_replaced,
+hvac_piped_distribution_years_since_replaced,Survey year minus hvac > piped distribution > year last replaced,numeric,2005; 2010; 2015,hvac.piped_distribution.year_last_replaced,
+exterior_walls_years_since_replaced,Survey year minus moisture envelope > exterior walls > year last replaced,numeric,2005; 2010; 2015,moisture_envelope.exterior_walls.year_last_replaced,
+foundation_years_since_replaced,Survey year minus moisture envelope > foundation > year last replaced,numeric,2005; 2010; 2015,moisture_envelope.foundation.year_last_replaced,
+roof_years_since_replaced,Survey year minus moisture envelope > roof > year last replaced,numeric,2005; 2010; 2015,moisture_envelope.roof.year_last_replaced,
+windows_years_since_replaced,Survey year minus moisture envelope > windows > year last replaced,numeric,2005; 2010; 2015,moisture_envelope.windows.year_last_replaced,
+carpet_years_since_replaced,Survey year minus interior floors > carpet > year last replaced,numeric,2010; 2015,interior_floors.carpet.year_last_replaced,
+skylights_years_since_replaced,Survey year minus moisture envelope > skylights > year last replaced,numeric,2010,moisture_envelope.skylights.year_last_replaced,
+hvac_air_handling_condition_derived,"Condition, E / S downgraded to U when remaining life <= 5 years: hvac > air handling > condition",ordered factor (N < U < S < E),2005; 2010; 2015,hvac.air_handling.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+hvac_controls_condition_derived,"Condition, E / S downgraded to U when remaining life <= 5 years: hvac > controls > condition",ordered factor (N < U < S < E),2005; 2010; 2015,hvac.controls.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+hvac_cooling_condition_derived,"Condition, E / S downgraded to U when remaining life <= 3 years: hvac > cooling > condition",ordered factor (N < U < S < E),2005; 2010; 2015,hvac.cooling.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+hvac_ducted_distribution_condition_derived,"Condition, E / S downgraded to U when remaining life <= 5 years: hvac > ducted distribution > condition",ordered factor (N < U < S < E),2005; 2010; 2015,hvac.ducted_distribution.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+hvac_heat_generation_condition_derived,"Condition, E / S downgraded to U when remaining life <= 3 years: hvac > heat generation > condition",ordered factor (N < U < S < E),2005; 2010; 2015,hvac.heat_generation.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+hvac_heating_fuel_condition_derived,"Condition, E / S downgraded to U when remaining life <= 3 years: hvac > heating fuel > condition",ordered factor (N < U < S < E),2005; 2010; 2015,hvac.heating_fuel.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+hvac_piped_distribution_condition_derived,"Condition, E / S downgraded to U when remaining life <= 5 years: hvac > piped distribution > condition",ordered factor (N < U < S < E),2005; 2010; 2015,hvac.piped_distribution.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+roof_condition_derived,"Condition, E / S downgraded to U when remaining life <= 5 years: moisture envelope > roof > condition",ordered factor (N < U < S < E),2005; 2010; 2015,moisture_envelope.roof.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+skylights_condition_derived,"Condition, E / S downgraded to U when remaining life <= 5 years: moisture envelope > skylights > condition",ordered factor (N < U < S < E),2005; 2010; 2015,moisture_envelope.skylights.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+windows_condition_derived,"Condition, E / S downgraded to U when remaining life <= 5 years: moisture envelope > windows > condition",ordered factor (N < U < S < E),2005; 2010; 2015,moisture_envelope.windows.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+carpet_condition_derived,"Condition, E / S downgraded to U when remaining life <= 5 years: interior floors > carpet > condition",ordered factor (N < U < S < E),2010; 2015,interior_floors.carpet.condition,Original rating kept in the plain condition column; N and U unchanged; NA life = no change
+iaq_moisture_signs_n,Number of other moisture signs reported (0 to 3),numeric,2005; 2010; 2015,"water_leak_any, mold_damage_odor_any, foundation_water_penetration",Counts the signs that are TRUE; a sign that is NA counts as 0
+iaq_moisture_rating_derived,Moisture rating with Fair downgraded to Poor,ordered factor (P < F < G),2005; 2010; 2015,"iaq_moisture_rating, iaq_moisture_signs_n",G / F / P; Fair becomes Poor when two or more other moisture signs are reported. The original rating stays in iaq_moisture_rating
+iaq_ventilation_signs_n,Number of ventilation problem signs reported (0 to 5),numeric,2005; 2010; 2015,"iaq_dampers_working, iaq_outside_air_adequate, iaq_intakes_unblocked, iaq_duct_debris, iaq_intake_debris","Counts dampers not working, outside air inadequate, intakes blocked, duct debris and intake debris that are TRUE; a sign that is NA counts as 0"
+iaq_ventilation_rating_derived,Ventilation rating with Fair downgraded to Poor,ordered factor (P < F < G),2005; 2010; 2015,"iaq_ventilation_rating, iaq_ventilation_signs_n",G / F / P; Fair becomes Poor when two or more ventilation signs are reported. The original rating stays in iaq_ventilation_rating. The filter rating is not downgraded
+heating_summary,"Heating system level, lowest of heat generation and fuel",numeric,2005; 2010; 2015,"hvac_heat_generation_condition_derived, hvac_heating_fuel_condition_derived","Numeric 1 to 4 = N, U, S, E (derived conditions: E/S with <= 3 years of life counted as U); NA if neither was rated"
+cooling_summary,Cooling system level,numeric,2005; 2010; 2015,"hvac_cooling_present, hvac_cooling_condition_derived","0 = no central cooling, then 1 to 4 = N, U, S, E (E/S with <= 3 years of life counted as U); NA if present but not rated"
+shared_summary,"Shared heating and cooling systems level, lowest of piped distribution, ducted distribution, air handling and controls",numeric,2005; 2010; 2015,"hvac_piped_distribution, hvac_ducted_distribution, hvac_air_handling, hvac_controls (derived conditions)","Numeric 1 to 4 = N, U, S, E (E/S with <= 5 years of life counted as U); the form says these systems serve both heating and cooling, so they are kept apart from the other two summaries"
+heating_poor,Flag: heating level is U or N,numeric,2005; 2010; 2015,heating_summary,0/1; NA when the summary is NA
+cooling_none_or_poor,"Flag: no central cooling, or cooling unit rated N or U",numeric,2005; 2010; 2015,cooling_summary,0/1; NA when the summary is NA. No cooling counts as the lowest level
+hvac_shared_poor,Flag: shared systems level is U or N,numeric,2005; 2010; 2015,shared_summary,0/1; NA when the summary is NA. Flags about 60% of building-years because it takes the lowest of four systems
+moisture_poor,"Flag: moisture rating Poor, after Fair with 2+ other signs is downgraded",numeric,2005; 2010; 2015,iaq_moisture_rating_derived,0/1; NA when the rating is NA. Fair is not treated as a problem
+ventilation_poor_adj,"Flag: ventilation rating Poor, after Fair with 2+ signs is downgraded",numeric,2005; 2010; 2015,iaq_ventilation_rating_derived,0/1; NA when the rating is NA
+leaks_any,Flag: roof or plumbing leak or condensation reported,numeric,2005; 2010; 2015,water_leak_any,"0/1 version of water_leak_any. Unanswered items count as not-yes (2005 can leave items blank; the 2015 spreadsheet reads an unticked box as N), see README"
+intake_hazard_any,"Flag: air intake near a bus lane, garbage or trucks",numeric,2005; 2010; 2015,intake_hazard,"0/1 version of intake_hazard; not strictly comparable across years. Unanswered items count as not-yes (2005 can leave items blank; the 2015 spreadsheet reads an unticked box as N), see README"
+count_ventilation_faults,Number of ventilation faults reported (0 to 4),numeric,2005; 2010; 2015,"iaq_dampers_working, iaq_intakes_unblocked, iaq_duct_debris, iaq_intake_debris","Counts dampers not working, intakes blocked, duct debris and intake debris that are TRUE. Outside air inadequate is left out (missing for 36% of 2005). A fault that is NA counts as not reported; NA when fewer than 3 of the 4 were answered, so 2005 counts are slightly low. Same questions in all surveys"
+mold_water_damage,Flag: visible mold or water damage reported,numeric,2005; 2010; 2015,"2005: 4 mold-location items + water damage (classrooms, other areas); 2010: combined stains / mold / water damage question; 2015: mold-or-odors item + water damage (classrooms, other areas)","0/1; yes if any item asked that year is yes; NA if none answered. Evidence of moisture damage, not active intrusion. Level differs by survey because the number of items does (6, 1, 3): 32.5% / 18.3% / 28.2%. 2010 mold cannot be separated from damage; 2015 includes odors; 2005 has no odor question"
+mold_water_damage_matched,"Flag: mold or water damage, matched to the 2010 level",numeric,2005; 2010; 2015,same items as mold_water_damage,0/1; 2005 and 2015: two or more of the items are yes; 2010: the combined question as asked. Prevalence 17.9% / 18.3% / 15.8%. The match by prevalence is an assumption (the 2010 single question behaves like a threshold on how much damage a building has)
+leaks_classroom,Flag: leak or condensation reported in classrooms,numeric,2005; 2010; 2015,"iaq_class_roof_leaks, iaq_class_plumbing_leaks, iaq_class_condensation",0/1; yes if any of the three is yes; NA if none was answered. Overlaps leaks_other
+leaks_other,Flag: leak or condensation reported in other spaces,numeric,2005; 2010; 2015,"iaq_other_roof_leaks, iaq_other_plumbing_leaks, iaq_other_condensation",0/1; yes if any of the three is yes; NA if none was answered. Overlaps leaks_classroom
+leaks_roof_active,Flag: roof section reports water penetration / active leaks,numeric,2005; 2010; 2015,roof.roofing_concerns.water_penetration_active_leaks,"0/1. Higher in 2005 than later, as are all roof concern items in 2005"
+leaks_foundation,Flag: foundation water penetration reported,numeric,2005; 2010; 2015,moisture_envelope.foundation.water_penetration,0/1 version of foundation_water_penetration
+water_intrusion_any,"Flag: any active water intrusion (classroom leaks, other-space leaks, active roof leaks or foundation water)",numeric,2005; 2010; 2015,"leaks_classroom, leaks_other, leaks_roof_active, leaks_foundation","0/1; yes if any is yes, no if at least one was answered and none is yes, NA if none answered. Same four items asked in all three surveys. Mold, stains, damage and odors are not included. Unanswered items count as not-yes (2005 can leave items blank; the 2015 spreadsheet reads an unticked box as N), see README"
+intake_hazard_bus_truck,Flag: air intake near a bus loading area or truck delivery areas (variant of intake_hazard_any without garbage),numeric,2005; 2010; 2015,"iaq_intake_near_bus, iaq_intake_near_trucks (2005, 2010); iaq_fresh_air_intake_location_2015 (2015)","0/1; 2005 and 2010 yes if either item is yes; 2015 the single intake-location item. The garbage item is answered No on every 2010 form, so it is left out. Not strictly comparable across years: two items in 2005 and 2010, one different item in 2015"
+count_water_intrusion,Number of water intrusion issues reported (0 to 4),numeric,2005; 2010; 2015,"leaks_classroom, leaks_other, leaks_roof_active, leaks_foundation","Counts the yes answers among the four; an unanswered item counts as not reported; NA only when none of the four was answered. The flags overlap, so a count of 2 does not mean two separate leaks"
+iaq_class_water_damage_flag,Flag reason (cell set to NA): indoor air quality > class water damage,text,2005,indoor_air_quality.class_water_damage,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+renovations_past_12mo_flag,Flag reason (cell set to NA): occupancy and use > renovations past 12mo,text,2005,occupancy_and_use.renovations_past_12mo,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+summer_instruction_flag,Flag reason (cell set to NA): occupancy and use > summer instruction,text,2005,occupancy_and_use.summer_instruction,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+foundation_water_penetration_flag,Flag reason (cell set to NA): moisture envelope > foundation > water penetration,text,2005; 2010,moisture_envelope.foundation.water_penetration,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_other_water_damage_flag,Flag reason (cell set to NA): indoor air quality > other water damage,text,2005,indoor_air_quality.other_water_damage,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+env_appearance_flag,Flag reason (cell set to NA): environment > appearance,text,2005,environment.appearance,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+env_cleanliness_flag,Flag reason (cell set to NA): environment > cleanliness,text,2005,environment.cleanliness,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+env_cockroaches_flag,Flag reason (cell set to NA): environment > cockroaches,text,2005,environment.cockroaches,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+env_other_vermin_flag,Flag reason (cell set to NA): environment > other vermin,text,2005,environment.other_vermin,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+env_rodents_flag,Flag reason (cell set to NA): environment > rodents,text,2005,environment.rodents,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+env_wood_insects_flag,Flag reason (cell set to NA): environment > wood insects,text,2005,environment.wood_insects,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_central_hvac_flag,Flag reason (cell set to NA): hvac > central hvac,text,2005,hvac.central_hvac,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_class_condensation_flag,Flag reason (cell set to NA): indoor air quality > class condensation,text,2005,indoor_air_quality.class_condensation,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_class_plumbing_leaks_flag,Flag reason (cell set to NA): indoor air quality > class plumbing leaks,text,2005,indoor_air_quality.class_plumbing_leaks,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_class_roof_leaks_flag,Flag reason (cell set to NA): indoor air quality > class roof leaks,text,2005,indoor_air_quality.class_roof_leaks,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_dampers_working_flag,Flag reason (cell set to NA): indoor air quality > dampers working,text,2005,indoor_air_quality.dampers_working,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_duct_debris_flag,Flag reason (cell set to NA): indoor air quality > duct debris,text,2005,indoor_air_quality.duct_debris,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_epa_tools_for_schools_flag,Flag reason (cell set to NA): indoor air quality > epa tools for schools,text,2005,indoor_air_quality.epa_tools_for_schools,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_filter_condition_flag,Flag reason (cell set to NA): indoor air quality > filter condition,text,2005,indoor_air_quality.filter_condition,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_intake_debris_flag,Flag reason (cell set to NA): indoor air quality > intake debris,text,2005,indoor_air_quality.intake_debris,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_intake_near_bus_flag,Flag reason (cell set to NA): indoor air quality > intake near bus,text,2005,indoor_air_quality.intake_near_bus,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_intake_near_garbage_flag,Flag reason (cell set to NA): indoor air quality > intake near garbage,text,2005,indoor_air_quality.intake_near_garbage,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_intake_near_trucks_flag,Flag reason (cell set to NA): indoor air quality > intake near trucks,text,2005,indoor_air_quality.intake_near_trucks,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_intakes_unblocked_flag,Flag reason (cell set to NA): indoor air quality > intakes unblocked,text,2005,indoor_air_quality.intakes_unblocked,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_moisture_rating_flag,Flag reason (cell set to NA): indoor air quality > moisture rating,text,2005,indoor_air_quality.moisture_rating,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_mold_classrooms_flag,Flag reason (cell set to NA): indoor air quality > mold classrooms,text,2005,indoor_air_quality.mold_classrooms,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_mold_common_areas_flag,Flag reason (cell set to NA): indoor air quality > mold common areas,text,2005,indoor_air_quality.mold_common_areas,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_mold_grilles_flag,Flag reason (cell set to NA): indoor air quality > mold grilles,text,2005,indoor_air_quality.mold_grilles,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_mold_other_flag,Flag reason (cell set to NA): indoor air quality > mold other,text,2005,indoor_air_quality.mold_other,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_other_condensation_flag,Flag reason (cell set to NA): indoor air quality > other condensation,text,2005,indoor_air_quality.other_condensation,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_other_plumbing_leaks_flag,Flag reason (cell set to NA): indoor air quality > other plumbing leaks,text,2005,indoor_air_quality.other_plumbing_leaks,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_other_roof_leaks_flag,Flag reason (cell set to NA): indoor air quality > other roof leaks,text,2005,indoor_air_quality.other_roof_leaks,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_outside_air_adequate_flag,Flag reason (cell set to NA): indoor air quality > outside air adequate,text,2005,indoor_air_quality.outside_air_adequate,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_ventilation_rating_flag,Flag reason (cell set to NA): indoor air quality > ventilation rating,text,2005,indoor_air_quality.ventilation_rating,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+exterior_walls_cladding_concerns_cracks_gaps_flag,Flag reason (cell set to NA): moisture envelope > exterior walls > cladding concerns > cracks gaps,text,2005; 2010,moisture_envelope.exterior_walls.cladding_concerns.cracks_gaps,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+exterior_walls_cladding_concerns_efflorescence_flag,Flag reason (cell set to NA): moisture envelope > exterior walls > cladding concerns > efflorescence,text,2005; 2010,moisture_envelope.exterior_walls.cladding_concerns.efflorescence,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+exterior_walls_cladding_concerns_inadequate_flashing_flag,Flag reason (cell set to NA): moisture envelope > exterior walls > cladding concerns > inadequate flashing,text,2005; 2010,moisture_envelope.exterior_walls.cladding_concerns.inadequate_flashing,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+exterior_walls_cladding_concerns_moisture_penetration_flag,Flag reason (cell set to NA): moisture envelope > exterior walls > cladding concerns > moisture penetration,text,2005; 2010,moisture_envelope.exterior_walls.cladding_concerns.moisture_penetration,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+exterior_walls_cladding_concerns_rot_decay_corrosion_flag,Flag reason (cell set to NA): moisture envelope > exterior walls > cladding concerns > rot decay corrosion,text,2005; 2010,moisture_envelope.exterior_walls.cladding_concerns.rot_decay_corrosion,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+roof_roofing_concerns_failures_splits_cracks_flag,Flag reason (cell set to NA): moisture envelope > roof > roofing concerns > failures splits cracks,text,2005; 2010,moisture_envelope.roof.roofing_concerns.failures_splits_cracks,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+roof_roofing_concerns_inadequate_flashing_flag,Flag reason (cell set to NA): moisture envelope > roof > roofing concerns > inadequate flashing,text,2005; 2010,moisture_envelope.roof.roofing_concerns.inadequate_flashing,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+roof_roofing_concerns_poor_roof_drains_flag,Flag reason (cell set to NA): moisture envelope > roof > roofing concerns > poor roof drains,text,2005; 2010,moisture_envelope.roof.roofing_concerns.poor_roof_drains,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+roof_roofing_concerns_rot_decay_corrosion_flag,Flag reason (cell set to NA): moisture envelope > roof > roofing concerns > rot decay corrosion,text,2005; 2010,moisture_envelope.roof.roofing_concerns.rot_decay_corrosion,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+roof_roofing_concerns_water_penetration_active_leaks_flag,Flag reason (cell set to NA): moisture envelope > roof > roofing concerns > water penetration active leaks,text,2005; 2010,moisture_envelope.roof.roofing_concerns.water_penetration_active_leaks,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+windows_comments_flag,Flag reason (cell set to NA): moisture envelope > windows > comments,text,2005,moisture_envelope.windows.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+street_flag,Flag reason (cell set to NA): identification > street,text,,identification.street,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+zip_flag,Flag reason (cell set to NA): identification > zip,text,2005,identification.zip,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+windows_year_last_replaced_flag,Flag reason (cell set to NA): moisture envelope > windows > year last replaced,text,2005,moisture_envelope.windows.year_last_replaced,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+windows_remaining_life_years_flag,Flag reason (cell set to NA): moisture envelope > windows > remaining life years,text,2005,moisture_envelope.windows.remaining_life_years,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+windows_replacement_cost_flag,Flag reason (cell set to NA): moisture envelope > windows > replacement cost,text,2005,moisture_envelope.windows.replacement_cost,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_heat_generation_comments_flag,Flag reason (cell set to NA): hvac > heat generation > comments,text,2005; 2010,hvac.heat_generation.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+roof_roofing_concerns_other_flag,Flag reason (cell set to NA): moisture envelope > roof > roofing concerns > other,text,,moisture_envelope.roof.roofing_concerns.other,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+use_other_district_desc_flag,Flag reason (cell set to NA): occupancy and use > use other district desc,text,,occupancy_and_use.use_other_district_desc,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+roof_comments_flag,Flag reason (cell set to NA): moisture envelope > roof > comments,text,2010,moisture_envelope.roof.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+foundation_comments_flag,Flag reason (cell set to NA): moisture envelope > foundation > comments,text,2005; 2010,moisture_envelope.foundation.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+exterior_walls_comments_flag,Flag reason (cell set to NA): moisture envelope > exterior walls > comments,text,2005; 2010,moisture_envelope.exterior_walls.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+ownership_flag,Flag reason (cell set to NA): identification > ownership,text,2005; 2010,identification.ownership,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+city_flag,Flag reason (cell set to NA): identification > city,text,2005,identification.city,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_air_handling_comments_flag,Flag reason (cell set to NA): hvac > air handling > comments,text,2005; 2010,hvac.air_handling.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_cellulose_surfaces_flag,Flag reason (cell set to NA): indoor air quality > cellulose surfaces,text,,indoor_air_quality.cellulose_surfaces,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_iaq_designated_person_flag,Flag reason (cell set to NA): indoor air quality > iaq designated person,text,,indoor_air_quality.iaq_designated_person,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_moldy_odors_flag,Flag reason (cell set to NA): indoor air quality > moldy odors,text,,indoor_air_quality.moldy_odors,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_paper_faced_surfaces_flag,Flag reason (cell set to NA): indoor air quality > paper faced surfaces,text,,indoor_air_quality.paper_faced_surfaces,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_stains_mold_water_damage_flag,Flag reason (cell set to NA): indoor air quality > stains mold water damage,text,,indoor_air_quality.stains_mold_water_damage,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hs_committee_consulted_flag,Flag reason (cell set to NA): ratings > hs committee consulted,text,2010,ratings.hs_committee_consulted,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+overall_rating_flag,Flag reason (cell set to NA): ratings > overall rating,text,2010; 2015,ratings.overall_rating,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+space_adequacy_flag,Flag reason (cell set to NA): ratings > space adequacy,text,2010,ratings.space_adequacy,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+foundation_replacement_cost_flag,Flag reason (cell set to NA): moisture envelope > foundation > replacement cost,text,2010,moisture_envelope.foundation.replacement_cost,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+foundation_remaining_life_years_flag,Flag reason (cell set to NA): moisture envelope > foundation > remaining life years,text,2010,moisture_envelope.foundation.remaining_life_years,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_cooling_comments_flag,Flag reason (cell set to NA): hvac > cooling > comments,text,2010,hvac.cooling.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_controls_comments_flag,Flag reason (cell set to NA): hvac > controls > comments,text,2010,hvac.controls.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_ducted_distribution_comments_flag,Flag reason (cell set to NA): hvac > ducted distribution > comments,text,2010,hvac.ducted_distribution.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_heating_fuel_comments_flag,Flag reason (cell set to NA): hvac > heating fuel > comments,text,2010,hvac.heating_fuel.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_piped_distribution_comments_flag,Flag reason (cell set to NA): hvac > piped distribution > comments,text,2010,hvac.piped_distribution.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_ventilation_comments_flag,Flag reason (cell set to NA): indoor air quality > ventilation comments,text,2010,indoor_air_quality.ventilation_comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+space_adequacy_comments_flag,Flag reason (cell set to NA): ratings > space adequacy comments,text,2010,ratings.space_adequacy_comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+roof_replacement_cost_flag,Flag reason (cell set to NA): moisture envelope > roof > replacement cost,text,,moisture_envelope.roof.replacement_cost,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+iaq_mold_where_comments_flag,Flag reason (cell set to NA): indoor air quality > mold where comments,text,2010,indoor_air_quality.mold_where_comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+foundation_year_last_replaced_flag,Flag reason (cell set to NA): moisture envelope > foundation > year last replaced,text,2010,moisture_envelope.foundation.year_last_replaced,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+capital_expenses_est_flag,Flag reason (cell set to NA): ratings > capital expenses est,text,,ratings.capital_expenses_est,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+carpet_comments_flag,Flag reason (cell set to NA): interior floors > carpet > comments,text,2010,interior_floors.carpet.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+exterior_walls_condition_flag,Flag reason (cell set to NA): moisture envelope > exterior walls > condition,text,2010,moisture_envelope.exterior_walls.condition,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+building_name_flag,Flag reason (cell set to NA): identification > building name,text,2010,identification.building_name,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+skylights_comments_flag,Flag reason (cell set to NA): moisture envelope > skylights > comments,text,2010,moisture_envelope.skylights.comments,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_piped_distribution_remaining_life_years_flag,Flag reason (cell set to NA): hvac > piped distribution > remaining life years,text,2010,hvac.piped_distribution.remaining_life_years,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_ducted_distribution_replacement_cost_flag,Flag reason (cell set to NA): hvac > ducted distribution > replacement cost,text,2010,hvac.ducted_distribution.replacement_cost,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_piped_distribution_year_last_replaced_flag,Flag reason (cell set to NA): hvac > piped distribution > year last replaced,text,2010,hvac.piped_distribution.year_last_replaced,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+grades_housed_flag,Flag reason (cell set to NA): occupancy and use > grades housed,text,2015,occupancy_and_use.grades_housed,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+hvac_ducted_distribution_remaining_life_years_flag,Flag reason (cell set to NA): hvac > ducted distribution > remaining life years,text,2010,hvac.ducted_distribution.remaining_life_years,"conflict (Haiku vs Sonnet), blank_yn, off_list, key_missing or unparseable"
+ccd_year,CCD year used for the match,text,2005; 2010; 2015,02_identify_schools,
+match_method,Matching rule that assigned the school,text,2005; 2010; 2015,02_identify_schools,
+match_score,Match score,numeric,2005; 2010; 2015,02_identify_schools,
+match_margin,Score margin over the next candidate,numeric,2005; 2010; 2015,02_identify_schools,
+n_cand,Candidate schools considered,numeric,2005; 2010; 2015,02_identify_schools,
+id_agree,ID-based agreement,logical,2005; 2010; 2015,02_identify_schools,
+dist_mi,Distance to matched school (miles),numeric,2005; 2010; 2015,02_identify_schools,
+grade_jacc,Grade overlap with matched school (Jaccard),numeric,2005; 2010; 2015,02_identify_schools,
+n_buildings_same_school,Buildings mapped to the same school,numeric,2005; 2010; 2015,02_identify_schools,
+main_building,Main building of the school,logical,2005; 2010; 2015,02_identify_schools,
+beds_district_12,BEDS district code (12 digits),text,2005; 2010; 2015,beds_district_code,"8-digit codes get 0000 appended, as in 02 step 03"
+street,Street address (from 02),text,2005; 2010; 2015,02_identify_schools,
+city,City (from 02),text,2005; 2010; 2015,02_identify_schools,
+zip5,ZIP code (from 02),text,2005; 2010; 2015,02_identify_schools,

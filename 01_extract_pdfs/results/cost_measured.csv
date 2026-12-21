@@ -1,0 +1,5 @@
+"model","set","pdfs","cost_per_pdf","secs_per_pdf","output_tokens","pdfs_needing_retry","pdfs_still_missing_keys"
+"claude-haiku-5-5","20 hand PDFs",20,0.0083725,18.15,5373.95,10,0
+"claude-opus-5-5","20 hand PDFs",20,0.282867,33.95,4722.1,0,0
+"claude-sonnet-5-5","20 hand PDFs",20,0.14525,26.75,5353.45,2,0
+"claude-haiku-5-5","100 pilot PDFs",100,0.0078809,17.98,5356.41,50,5

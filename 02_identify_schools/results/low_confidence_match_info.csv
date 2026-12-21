@@ -1,0 +1,4 @@
+group,N,generic_name_n,route_no_number_n,rural_n,generic_name_pct,route_no_number_pct,rural_pct
+Low confidence,175,55,21,63,31.4,12,36
+Unmatched,103,6,4,17,5.8,3.9,16.5
+Low confidence + unmatched,278,61,25,80,21.9,9,28.8

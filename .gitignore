@@ -1,0 +1,42 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.DS_Store
+__pycache__/
+
+# secrets and Python environment (copy .env.example to 01_extract_pdfs/.env and add your key)
+.env
+.venv/
+
+# --- Survey PDFs: too large to commit (about 1.3 GB) ---
+# Download the zipped BCS_2005 and BCS_2010 folders from NYSED and unzip them into 01_extract_pdfs/:
+#   https://www.nysed.gov/facilities-planning/building-condition-survey-and-visual-inspection
+# Only the README inside each folder is tracked.
+01_extract_pdfs/BCS_2005/*
+!01_extract_pdfs/BCS_2005/README.md
+01_extract_pdfs/BCS_2010/*
+!01_extract_pdfs/BCS_2010/README.md
+*.pdf
+
+# --- Raw model outputs (about 700 MB): regenerate with the pipeline in 01_extract_pdfs/ (this needs the PDFs and costs API money), or keep outside git ---
+01_extract_pdfs/runs/
+/.claude
+R-citation.bib
+
+# --- Not for release (kept locally; the pipeline reads them if present) ---
+# Another author's dataset (validation of the 2015 matches only); see 02_identify_schools/README.md
+02_identify_schools/from_Ambali_paper_2015.xlsx
+# ArcGIS geocoder answers: the service terms limit sharing them. Without it, step 05 re-queries ArcGIS (needs a token)
+02_identify_schools/data/arcgis_cache.csv
+# NYSED's 2015 spreadsheet (has architect / engineer contact columns): download it, see 01_extract_pdfs/BCS_2015/README.md
+01_extract_pdfs/BCS_2015/*
+!01_extract_pdfs/BCS_2015/README.md
+# Hand-entered validation form: contains architect / engineer names, emails and phones typed from the forms.
+# The shared record of the validation is results/handextraction/*/cell_level.csv (those values removed)
+01_extract_pdfs/validation_sample/handextraction_form.xlsx
+01_extract_pdfs/validation_sample/previous_forms/
+# Local assistant instructions
+CLAUDE.md
+.claude/

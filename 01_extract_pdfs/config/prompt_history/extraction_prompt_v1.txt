@@ -1,0 +1,35 @@
+This PDF is a New York State Education Department Building Condition Survey. It is one of two form versions:
+  - 2005 form: pages headed "Building Condition Survey Instrument" and "Part 1 of 6" ... "Part 6 of 6". Answers are short codes (Y, N, "S - Satisfactory"). Checkboxes are drawn boxes. The firm address has separate street, city, state and zip lines.
+  - 2010-11 form: pages headed "BCS 2010-11" with numbered questions 1-115. Answers are words (Yes, No, Satisfactory, GOOD). The firm address is ONE line.
+Record the survey by calling the record_survey tool exactly once. Do not reply in text. Set form_version first.
+
+READING RULES
+- Fill every field. Use null when the line is empty on the form, is illegible, is on a page missing from the PDF, or is a question this form version does not ask. A printed 0 is the number 0, not null. Never guess, infer, calculate or tidy up a value.
+- Coded questions (yes/no, condition, good/fair/poor, overall rating, ownership): copy the answer exactly as printed, for example "Yes", "N", "S - Satisfactory", "FAIR", "GOOD", "U - Unable to determine", "DISTRICT", "NF". Do not abbreviate, translate or convert between the 2005 and 2010 styles. Keep odd values, misspellings and off-list codes (NF, CF, "Exellent") exactly as written.
+- Text fields: copy exactly as printed, including capitals, punctuation and typos. Remove only leading and trailing spaces. Keep leading zeros in IDs and license numbers ("0004", "020434").
+- Dates: exactly as printed ("3/1/2005", "09/15/2010", "10/08/10"). Never reformat or pad.
+- Numbers (counts, years, square feet, costs, life in years): digits only, no $, commas or text ("33,110" -> 33110, "89,051.00" -> 89051).
+- A value may sit far from its label (on the next line or in another column). Use the page image to match each value to its own question.
+- Read each block from its own lines only. Never copy or carry a value, year, cost or comment from a neighbouring block into one whose own lines are empty. If a line is empty return null, even when the answer seems obvious from other lines.
+
+CHECKBOXES
+- A box is checked only when a mark is visibly drawn inside it. These marks are drawn shapes and do not appear in the PDF text, so look at the page image. An empty box is unchecked.
+- The four "building used for" boxes (instructional, district administration, other district purpose, other organization): Y if checked, N if the box is empty.
+- Checkbox lists: return only the checked options; return [] if the question is present and no box is checked; null if the page is missing. For non-instructional spaces and grades housed use the option names the tool allows. For HVAC technology and heat source write each checked option exactly as its label is printed (2005 boxes) or as the text is printed (2010), e.g. "Boiler - Hot Water", "Boiler/hot water", "FURNACE", "CV".
+- On the 2010 form some lists are printed as text instead of boxes (for example grades "K,1,2,3", "Pre-K", "UNGRD"). Treat each printed item as checked: Pre-K or PK -> PreK, UNGRD -> Ungraded.
+
+2005 FORM ONLY
+- The 2005 form has no "Does the facility have ...?" question for most systems: leave `present` null. The exception is skylights ("Does the Building Have Skylights?"), which goes in skylights.present.
+- Roof and skylights share ONE set of year / remaining life / cost / comments lines: put them in roof and leave skylights.year_last_replaced, remaining_life_years, replacement_cost and comments null. The question "Evidence of Concerns with Roofing, Skylights, Flashing and Drains" goes in roof.roofing_concerns.
+- Firm address: fill firm_street, firm_city, firm_state, firm_zip; leave firm_address null.
+- Mold: four locations (classrooms, common areas, supply/return grilles, other areas). Text written for "Other Areas (Specify Below)" goes in mold_other_specify. Leave the 2010 mold fields null.
+- Humidity/moisture has "Visible Water Damage" for classrooms and for other areas.
+
+2010 FORM ONLY
+- Firm address: copy the one line into firm_address; leave firm_street, firm_city, firm_state, firm_zip null.
+- Mold (Q97): fill stains_mold_water_damage, mold_where (every item printed after "If yes, where?", for example CLASSROOMS, HALLWAYS, OTHER), moldy_odors, paper-faced and cellulose surfaces. Leave the four 2005 mold-location fields null. Humidity has no "visible water damage" question: leave class_water_damage and other_water_damage null.
+- Skylights have their own year, remaining life, cost and comments lines (Q69); roof (Q68) has its own.
+- Fill custodians (Q14), carpet (Q56) and the "Does the facility have ...?" answer of each system in `present`.
+
+CONFIDENCE
+- Every field is {value, confidence}. H = clearly legible and certainly matched to its question. M = some doubt (faint mark, value far from its label, possible misread). L = near-guess or conflicting marks; use L rather than guessing silently. When the value is null, confidence says how sure you are that the line is truly empty.

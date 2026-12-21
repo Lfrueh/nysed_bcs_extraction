@@ -1,0 +1,78 @@
+table,column,description
+building_school_match,bcs_id,Building-year key: survey year and file name separated by |. Same key in 03_clean_data
+building_school_match,year,"BCS survey year (2005, 2010 or 2015)"
+building_school_match,file_name,"Source PDF name (2005, 2010) or spreadsheet row label (2015)"
+building_school_match,building_id,Building ID as printed on the form (text)
+building_school_match,building_name,Building name as printed on the form
+building_school_match,district_name,District name as printed on the form
+building_school_match,beds_district_12,12-character NYSED BEDS district code matched to the CCD district
+building_school_match,street,Building street address as printed
+building_school_match,city,Building city as printed
+building_school_match,zip5,5-digit ZIP
+building_school_match,ncessch,"NCES school ID (12 digits, text) of the assigned CCD school; NA when unmatched"
+building_school_match,beds_school_12,12-character BEDS school code of the assigned school (from the CCD)
+building_school_match,ccd_school_name,Name of the assigned school in the CCD
+building_school_match,ccd_year,CCD school year the assigned school record comes from (the nearest CCD year to the survey year that lists the school)
+building_school_match,confidence,"Match tier: high, medium, low (scored), propagated, elimination, hint, district_name, or none. Definitions in 02_identify_schools/README.md and results/supplement_match_confidence.csv"
+building_school_match,method,"How the school was chosen: scored, propagated (same district and building ID matched in another year), elimination (district's only school with the same grade span), hint_other_year, district_name_last_resort, or below_threshold (unmatched)"
+building_school_match,score,Total score of the assigned school (sum of nine components; maximum 117). Criteria in results/supplement_score_criteria.csv
+building_school_match,margin,Score of the assigned school minus the next-best candidate in the same district
+building_school_match,n_cand,Number of candidate CCD schools scored for the building (all schools in its district plus nearby-year schools missing from the CCD year)
+building_school_match,ncessch_alt,"Other CCD schools at the same address (campus alternatives), separated by ;"
+building_school_match,id_agree,TRUE if the BCS building ID equals the last 4 digits of the school's BEDS code. Recorded only; it adds no points
+building_school_match,dist_mi,Miles between the building's geocode and the assigned school's CCD coordinates
+building_school_match,grade_jacc,"Overlap of the building's grade set and the school's (Jaccard index, 0 to 1)"
+building_school_match,n_buildings_same_school,Number of buildings assigned to the same school in the same year
+building_school_match,main_building,"Among buildings sharing a school in a year, TRUE for the one with the most permanent students (ties: most classroom sq ft)"
+building_school_match,match_status,matched or unmatched
+building_school_match,rejected_ncessch,For unmatched buildings: the best-scoring school that was rejected (score below 20)
+building_school_match,rejected_beds_school_12,BEDS code of the rejected school
+building_school_match,rejected_ccd_school_name,Name of the rejected school
+building_school_match,rejected_score,Score of the rejected school
+building_school_match,rejected_margin,Margin of the rejected school over the runner-up
+building_school_match,rejected_dist_mi,Distance in miles to the rejected school
+building_school_match,unmatched_reason,Why a building has no school (below_threshold = best score under 20); NA when matched
+building_school_links,bcs_id,Building-year key
+building_school_links,year,Survey year
+building_school_links,ncessch,NCES school ID of a school linked to the building
+building_school_links,beds_school_12,BEDS code of that school
+building_school_links,ccd_school_name,School name
+building_school_links,link_type,primary = the assigned school; campus = another CCD school at the same address with overlapping grades
+building_school_links,score,Score of the school for this building (primary links)
+building_school_links,confidence,Match tier of the building's primary match
+building_school_links,building_grades,Grades housed in the building
+building_school_links,school_grades,Grades the school serves in the CCD
+building_school_links,grades_shared,Grades in common between the two
+building_school_links,grade_ambiguous,TRUE if at least one grade of the building is claimed by two schools of the same building
+building_school_links,grades_contested,The grades claimed by more than one school
+building_school_links,n_schools_in_building,Number of schools linked to the building
+building_school_candidates,bcs_id,Building-year key
+building_school_candidates,year,Survey year
+building_school_candidates,ncessch,Candidate NCES school ID
+building_school_candidates,ccd_school_name,Candidate school name
+building_school_candidates,score,Total score of the pair
+building_school_candidates,rank,Rank of the candidate within the building (1 = best)
+building_school_candidates,s_name,Points from the name comparison (max 30)
+building_school_candidates,s_num,"Points from the school-number comparison (+10 same, -20 different)"
+building_school_candidates,s_level,"Points from the school-level comparison (+3 compatible, -5 different)"
+building_school_candidates,s_addr,Points from street address (max 30) plus ZIP (+5 or -3)
+building_school_candidates,s_grade,"Points from grade overlap (15 x Jaccard, or -15 if none in common)"
+building_school_candidates,s_dist,Points from distance between geocode and school (20 to -15; coarse geocodes +2 to -5)
+building_school_candidates,s_enr,"Points from the enrollment ratio (+4, 0 or -2)"
+building_school_candidates,s_closed,-5 if the CCD lists the school as closed or inactive
+building_school_candidates,s_other_year,-3 if the school is taken from a CCD year other than the matched one
+building_school_candidates,id_agree,Building ID matches the last 4 digits of the BEDS code (no points)
+building_school_candidates,dist_mi,Miles between geocode and school coordinates
+building_school_candidates,grade_jacc,Grade overlap (Jaccard index)
+bcs_geocodes_arcgis,bcs_id,Building-year key
+bcs_geocodes_arcgis,year,Survey year
+bcs_geocodes_arcgis,geo_lat,Latitude from the ArcGIS World Geocoder (WGS84)
+bcs_geocodes_arcgis,geo_long,Longitude from the ArcGIS World Geocoder (WGS84)
+bcs_geocodes_arcgis,geo_tier,"Geocode precision: poi and address (precise; used for distance points), street (street name only), postal (ZIP centre). street and postal are coarse"
+bcs_geocodes_arcgis,geo_source,Geocoding source (arcgis_r)
+bcs_geocodes_arcgis,arcgis_addr_type,"Match type returned by ArcGIS (PointAddress, StreetAddress, StreetAddressExt, Subaddress, POI, StreetName, StreetInt, Postal)"
+bcs_geocodes_arcgis,arcgis_score,ArcGIS match score (0 to 100)
+bcs_geocodes_arcgis,arcgis_match_addr,Address ArcGIS matched to
+bcs_geocodes_arcgis,geo_dist_ccd_mi,Distance in miles from the geocode to the nearest CCD school in the building's district
+bcs_geocodes_arcgis,geo_flag,"ok, outside_ny, or far_from_district_schools (more than 25 mi from the district's schools)"
+bcs_ids / bcs_dropped,(all columns),"Identifying and size variables of every BCS record (12,988; 8,267 kept, 4,721 in bcs_dropped with drop_reason). Columns follow the BCS field names: year, file_name, source_row, district_name, beds_district_code, beds_district_8, building_name, building_id, street, city, zip, survey_date, students_registered, students_permanent, use_instructional, classroom_gsf, grades_housed, grades_housed_raw, gsf, plus the NYSED ent_id, inst_id, vendor_id, county_code, county_name, boces_code (2015 only) and source (the model or spreadsheet the value came from). bcs_dropped adds drop_reason"

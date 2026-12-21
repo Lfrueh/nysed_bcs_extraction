@@ -1,0 +1,928 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form_version": {
+   "type": ["string", "null"],
+   "enum": ["2005", "2010", null],
+   "description": "2005 = 'Building Condition Survey Instrument, Part X of 6'; 2010 = 'BCS 2010-11' with numbered questions 1-115."
+  },
+  "extraction_notes": {
+   "type": ["string", "null"],
+   "description": "Anything odd: illegible fields, contradictory answers, cut-off pages. Else null."
+  },
+  "identification": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "district_name": {
+     "type": ["string", "null"],
+     "description": "Name of school district."
+    },
+    "beds_district_code": {
+     "type": ["string", "null"],
+     "description": "BEDS district code, as printed (keep leading zeros)."
+    },
+    "building_name": {
+     "type": ["string", "null"],
+     "description": "Building name."
+    },
+    "building_id": {
+     "type": ["string", "null"],
+     "description": "SED control number / building ID, keep leading zeros, e.g. '0004'."
+    },
+    "survey_date": {
+     "type": ["string", "null"],
+     "description": "Survey inspection date exactly as printed, e.g. 3/1/2005 or 03/01/2005 (digits may or may not be zero-padded); do not reformat."
+    },
+    "street": {
+     "type": ["string", "null"],
+     "description": "911 street address."
+    },
+    "city": {
+     "type": ["string", "null"],
+     "description": "City."
+    },
+    "zip": {
+     "type": ["string", "null"],
+     "description": "ZIP (plus four if given)."
+    },
+    "year_built": {
+     "type": ["integer", "null"],
+     "description": "Year of original building."
+    },
+    "gsf": {
+     "type": ["integer", "null"],
+     "description": "Gross square footage as currently configured (digits only)."
+    },
+    "floors": {
+     "type": ["integer", "null"],
+     "description": "Number of floors."
+    },
+    "ownership": {
+     "type": ["string", "null"],
+     "description": "Ownership option a-d: a=owned & used by district; b=owned, leased to non-district; c=owned, part used/part leased; d=owned by non-district, leased to district. The 2010 form prints one word, e.g. DISTRICT. As printed."
+    }
+   },
+   "required": ["district_name", "beds_district_code", "building_name", "building_id", "survey_date", "street", "city", "zip", "year_built", "gsf", "floors", "ownership"]
+  },
+  "occupancy_and_use": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "use_instructional": {
+     "type": ["string", "null"],
+     "enum": ["Y", "N", null],
+     "description": "Used for student instructional purposes. Y = box checked, N = box empty."
+    },
+    "use_district_admin": {
+     "type": ["string", "null"],
+     "enum": ["Y", "N", null],
+     "description": "Used for district administration. Y = box checked, N = box empty."
+    },
+    "use_other_district": {
+     "type": ["string", "null"],
+     "enum": ["Y", "N", null],
+     "description": "Used for other district purposes. Y = box checked, N = box empty."
+    },
+    "use_other_district_desc": {
+     "type": ["string", "null"],
+     "description": "Description of other district purposes."
+    },
+    "use_other_org": {
+     "type": ["string", "null"],
+     "enum": ["Y", "N", null],
+     "description": "Used by other organizations. Y = box checked, N = box empty."
+    },
+    "custodians_full_time": {
+     "type": ["integer", "null"],
+     "description": "2010: full-time custodians (Q14A)."
+    },
+    "custodians_part_time": {
+     "type": ["integer", "null"],
+     "description": "2010: part-time custodians (Q14B)."
+    },
+    "students_registered": {
+     "type": ["integer", "null"],
+     "description": "Students registered as of October 1."
+    },
+    "students_permanent": {
+     "type": ["integer", "null"],
+     "description": "Students mostly in permanent instructional spaces."
+    },
+    "students_temporary": {
+     "type": ["integer", "null"],
+     "description": "Students mostly in temporary/portable spaces."
+    },
+    "students_noninstructional": {
+     "type": ["integer", "null"],
+     "description": "Students mostly in non-instructional spaces."
+    },
+    "noninstructional_spaces_used": {
+     "type": ["array", "null"],
+     "items": {
+      "type": "string",
+      "enum": ["Cafeteria", "Gymnasium", "Administrative Space", "Library", "Lobby", "Stairwell", "Storage", "Other"]
+     },
+     "description": "Non-instructional spaces used for instruction (checked boxes)."
+    },
+    "noninstructional_other_desc": {
+     "type": ["string", "null"],
+     "description": "2005: text written beside 'Other (Describe here)' for non-instructional spaces used for instruction."
+    },
+    "noninstructional_spaces_comments": {
+     "type": ["string", "null"],
+     "description": "2010 Q18d: comments beside the non-instructional-spaces checkboxes."
+    },
+    "grades_housed": {
+     "type": ["array", "null"],
+     "items": {
+      "type": "string",
+      "enum": ["PreK", "K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "Ungraded", "Other"]
+     },
+     "description": "Grades housed. 2010 lists them as text, e.g. '1,2,3'."
+    },
+    "closure_days": {
+     "type": ["integer", "null"],
+     "description": "Instruction days closed due to facility failures."
+    },
+    "summer_instruction": {
+     "type": ["string", "null"],
+     "description": "Used for instruction in summer. As printed."
+    },
+    "renovations_past_12mo": {
+     "type": ["string", "null"],
+     "description": "Renovations/construction in past twelve months. As printed."
+    },
+    "classroom_count": {
+     "type": ["integer", "null"],
+     "description": "Number of general purpose (2005) / instructional (2010) classrooms."
+    },
+    "classroom_gsf": {
+     "type": ["integer", "null"],
+     "description": "GSF of those classrooms combined."
+    }
+   },
+   "required": ["use_instructional", "use_district_admin", "use_other_district", "use_other_district_desc", "use_other_org", "custodians_full_time", "custodians_part_time", "students_registered", "students_permanent", "students_temporary", "students_noninstructional", "noninstructional_spaces_used", "noninstructional_other_desc", "noninstructional_spaces_comments", "grades_housed", "closure_days", "summer_instruction", "renovations_past_12mo", "classroom_count", "classroom_gsf"]
+  },
+  "architect_engineer": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "firm_name": {
+     "type": ["string", "null"],
+     "description": "Firm name."
+    },
+    "firm_address": {
+     "type": ["string", "null"],
+     "description": "2010: firm address, printed as ONE line (street, city, state, ZIP); copy it exactly as printed."
+    },
+    "firm_street": {
+     "type": ["string", "null"],
+     "description": "2005: firm street."
+    },
+    "firm_city": {
+     "type": ["string", "null"],
+     "description": "2005: firm city."
+    },
+    "firm_state": {
+     "type": ["string", "null"],
+     "description": "2005: firm state."
+    },
+    "firm_zip": {
+     "type": ["string", "null"],
+     "description": "2005: firm ZIP."
+    },
+    "phone": {
+     "type": ["string", "null"],
+     "description": "Phone."
+    },
+    "email": {
+     "type": ["string", "null"],
+     "description": "Email."
+    },
+    "ae_name": {
+     "type": ["string", "null"],
+     "description": "A/E name."
+    },
+    "ae_license": {
+     "type": ["string", "null"],
+     "description": "A/E license number, keep leading zeros."
+    }
+   },
+   "required": ["firm_name", "firm_address", "firm_street", "firm_city", "firm_state", "firm_zip", "phone", "email", "ae_name", "ae_license"]
+  },
+  "ratings": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "overall_rating": {
+     "type": ["string", "null"],
+     "description": "Overall building rating (Excellent/Satisfactory/Unsatisfactory/Failing). As printed."
+    },
+    "hs_committee_consulted": {
+     "type": ["string", "null"],
+     "description": "Overall rating set after consulting Health & Safety Committee. As printed."
+    },
+    "space_adequacy": {
+     "type": ["string", "null"],
+     "description": "Rating of space adequacy. As printed."
+    },
+    "space_adequacy_comments": {
+     "type": ["string", "null"],
+     "description": "Space adequacy comments."
+    },
+    "capital_expenses_est": {
+     "type": ["number", "null"],
+     "description": "Estimated capital construction expenses through 2010-11 (2005 form) or 2015-16 (2010 form), dollars, digits only."
+    }
+   },
+   "required": ["overall_rating", "hs_committee_consulted", "space_adequacy", "space_adequacy_comments", "capital_expenses_est"]
+  },
+  "indoor_air_quality": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "mold_classrooms": {
+     "type": ["string", "null"],
+     "description": "2005: mold visible in classrooms. As printed."
+    },
+    "mold_common_areas": {
+     "type": ["string", "null"],
+     "description": "2005: mold visible in common areas. As printed."
+    },
+    "mold_grilles": {
+     "type": ["string", "null"],
+     "description": "2005: mold on supply/return grilles. As printed."
+    },
+    "mold_other": {
+     "type": ["string", "null"],
+     "description": "2005: mold in other areas. As printed."
+    },
+    "mold_other_specify": {
+     "type": ["string", "null"],
+     "description": "2005: text naming the 'Other Areas (Specify Below)' where mold is visible."
+    },
+    "stains_mold_water_damage": {
+     "type": ["string", "null"],
+     "description": "2010 Q97a: visible stains, mold or water damage. As printed."
+    },
+    "mold_where": {
+     "type": ["array", "null"],
+     "items": {
+      "type": "string"
+     },
+     "description": "2010 Q97b 'If yes, where?': every checked box, as printed (e.g. CLASSROOMS, HALLWAYS, Supply return grille, OTHER); [] if none checked."
+    },
+    "mold_where_comments": {
+     "type": ["string", "null"],
+     "description": "2010 Q97b: comments under 'If yes, where?' (separate from the final Comments, 97h)."
+    },
+    "moldy_odors": {
+     "type": ["string", "null"],
+     "description": "2010: noticeable moldy odors. As printed."
+    },
+    "moldy_odors_where": {
+     "type": ["string", "null"],
+     "description": "2010 Q97d: if moldy odors, where (verbatim, e.g. CLASSROOMS)."
+    },
+    "moldy_odors_comments": {
+     "type": ["string", "null"],
+     "description": "2010 Q97d: comments under the moldy-odors question."
+    },
+    "paper_faced_surfaces": {
+     "type": ["string", "null"],
+     "description": "2010: paper-faced interior surfaces. As printed."
+    },
+    "cellulose_surfaces": {
+     "type": ["string", "null"],
+     "description": "2010: cellulose interior surfaces (e.g. ceiling tiles). As printed."
+    },
+    "mold_improvement_cost": {
+     "type": ["number", "null"],
+     "description": "Estimated cost of mold improvements, dollars."
+    },
+    "mold_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    },
+    "class_water_damage": {
+     "type": ["string", "null"],
+     "description": "2005: visible water damage in classrooms. As printed."
+    },
+    "class_roof_leaks": {
+     "type": ["string", "null"],
+     "description": "Active roof leaks in classrooms. As printed."
+    },
+    "class_plumbing_leaks": {
+     "type": ["string", "null"],
+     "description": "Active plumbing leaks in classrooms. As printed."
+    },
+    "class_condensation": {
+     "type": ["string", "null"],
+     "description": "Moisture condensation in classrooms. As printed."
+    },
+    "other_water_damage": {
+     "type": ["string", "null"],
+     "description": "2005: visible water damage in other areas. As printed."
+    },
+    "other_roof_leaks": {
+     "type": ["string", "null"],
+     "description": "Active roof leaks in other areas. As printed."
+    },
+    "other_plumbing_leaks": {
+     "type": ["string", "null"],
+     "description": "Active plumbing leaks in other areas. As printed."
+    },
+    "other_condensation": {
+     "type": ["string", "null"],
+     "description": "Moisture condensation in other areas. As printed."
+    },
+    "moisture_rating": {
+     "type": ["string", "null"],
+     "description": "Overall humidity/moisture rating. As printed."
+    },
+    "intake_near_bus": {
+     "type": ["string", "null"],
+     "description": "Fresh air intake near bus loading. As printed."
+    },
+    "intake_near_trucks": {
+     "type": ["string", "null"],
+     "description": "Near truck delivery. As printed."
+    },
+    "intake_near_garbage": {
+     "type": ["string", "null"],
+     "description": "Near garbage storage/disposal. As printed."
+    },
+    "intake_debris": {
+     "type": ["string", "null"],
+     "description": "Dirt/debris accumulated around intakes. As printed."
+    },
+    "intakes_unblocked": {
+     "type": ["string", "null"],
+     "description": "Intakes free of blockages. As printed."
+    },
+    "duct_debris": {
+     "type": ["string", "null"],
+     "description": "Dirt/debris visible in ductwork. As printed."
+    },
+    "dampers_working": {
+     "type": ["string", "null"],
+     "description": "Dampers functioning as designed. As printed."
+    },
+    "filter_condition": {
+     "type": ["string", "null"],
+     "description": "Condition of air filters. As printed."
+    },
+    "outside_air_adequate": {
+     "type": ["string", "null"],
+     "description": "Outside air adequate for occupant load. As printed."
+    },
+    "ventilation_rating": {
+     "type": ["string", "null"],
+     "description": "Ventilation/IAQ rating. As printed."
+    },
+    "ventilation_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    },
+    "epa_tools_for_schools": {
+     "type": ["string", "null"],
+     "description": "Uses EPA Tools for Schools. As printed."
+    },
+    "other_iaq_plan": {
+     "type": ["string", "null"],
+     "description": "Uses another IAQ plan. As printed."
+    },
+    "iaq_designated_person": {
+     "type": ["string", "null"],
+     "description": "2010: IAQ responsibilities assigned to a person. As printed."
+    },
+    "iaq_plan_comments": {
+     "type": ["string", "null"],
+     "description": "2005: comments under the IAQ management plan questions."
+    }
+   },
+   "required": ["mold_classrooms", "mold_common_areas", "mold_grilles", "mold_other", "mold_other_specify", "stains_mold_water_damage", "mold_where", "mold_where_comments", "moldy_odors", "moldy_odors_where", "moldy_odors_comments", "paper_faced_surfaces", "cellulose_surfaces", "mold_improvement_cost", "mold_comments", "class_water_damage", "class_roof_leaks", "class_plumbing_leaks", "class_condensation", "other_water_damage", "other_roof_leaks", "other_plumbing_leaks", "other_condensation", "moisture_rating", "intake_near_bus", "intake_near_trucks", "intake_near_garbage", "intake_debris", "intakes_unblocked", "duct_debris", "dampers_working", "filter_condition", "outside_air_adequate", "ventilation_rating", "ventilation_comments", "epa_tools_for_schools", "other_iaq_plan", "iaq_designated_person", "iaq_plan_comments"]
+  },
+  "hvac": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "central_hvac": {
+     "type": ["string", "null"],
+     "description": "Building has a central HVAC system. As printed."
+    },
+    "technology": {
+     "type": ["array", "null"],
+     "items": {
+      "type": "string"
+     },
+     "description": "HVAC technology. 2005: the label of every checked box (e.g. Constant Volume (CV), Variable Air Volume (VAV)); 2010: each item printed as text (e.g. CV, Dual-duct or multi-zone). As printed; [] if none."
+    },
+    "heat_generation": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "2010: 'Does the facility have ...?' answer. As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "source": {
+       "type": ["array", "null"],
+       "items": {
+        "type": "string"
+       },
+       "description": "Heat generation source. 2005: the label of every checked box (e.g. Boiler - Hot Water, Furnace-Forced Air); 2010: each item printed as text (e.g. Boiler/hot water, Boiler/Steam, FURNACE, OTHER). As printed; [] if none."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "source", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Heat generating systems."
+    },
+    "heating_fuel": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "2010: 'Does the facility have ...?' answer. As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Heating fuel/energy systems."
+    },
+    "cooling": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "2010: 'Does the facility have ...?' answer. As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Cooling/AC generating systems."
+    },
+    "air_handling": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "2010: 'Does the facility have ...?' answer. As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Air handling and ventilation equipment."
+    },
+    "piped_distribution": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "2010: 'Does the facility have ...?' answer. As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Piped heating/cooling distribution."
+    },
+    "ducted_distribution": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "2010: 'Does the facility have ...?' answer. As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Ducted heating/cooling distribution."
+    },
+    "controls": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "2010: 'Does the facility have ...?' answer. As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "HVAC control systems."
+    }
+   },
+   "required": ["central_hvac", "technology", "heat_generation", "heating_fuel", "cooling", "air_handling", "piped_distribution", "ducted_distribution", "controls"]
+  },
+  "moisture_envelope": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "roof": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "roofing_concerns": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "failures_splits_cracks": {
+         "type": ["string", "null"],
+         "description": "Failures/splits/cracks. As printed."
+        },
+        "rot_decay_corrosion": {
+         "type": ["string", "null"],
+         "description": "Rot/decay/corrosion. As printed."
+        },
+        "inadequate_flashing": {
+         "type": ["string", "null"],
+         "description": "Inadequate flashing/curbs/pitch pockets. As printed."
+        },
+        "water_penetration_active_leaks": {
+         "type": ["string", "null"],
+         "description": "Evidence of water penetration/active leaks. As printed."
+        },
+        "poor_roof_drains": {
+         "type": ["string", "null"],
+         "description": "Inadequate or poorly functioning roof drains. As printed."
+        },
+        "other": {
+         "type": ["string", "null"],
+         "description": "Other concerns, verbatim."
+        }
+       },
+       "required": ["failures_splits_cracks", "rot_decay_corrosion", "inadequate_flashing", "water_penetration_active_leaks", "poor_roof_drains", "other"],
+       "description": "Evidence of concerns with roofing, flashing and drains. On the 2005 form this question covers roof AND skylights."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["condition", "roofing_concerns", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Roof."
+    },
+    "exterior_walls": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "cladding_concerns": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "cracks_gaps": {
+         "type": ["string", "null"],
+         "description": "Cracks/gaps. As printed."
+        },
+        "inadequate_flashing": {
+         "type": ["string", "null"],
+         "description": "Inadequate flashing. As printed."
+        },
+        "efflorescence": {
+         "type": ["string", "null"],
+         "description": "Efflorescence. As printed."
+        },
+        "moisture_penetration": {
+         "type": ["string", "null"],
+         "description": "Moisture penetration. As printed."
+        },
+        "rot_decay_corrosion": {
+         "type": ["string", "null"],
+         "description": "Rot/decay/corrosion. As printed."
+        },
+        "other": {
+         "type": ["string", "null"],
+         "description": "Other problems, verbatim."
+        }
+       },
+       "required": ["cracks_gaps", "inadequate_flashing", "efflorescence", "moisture_penetration", "rot_decay_corrosion", "other"],
+       "description": "Evidence of concerns with exterior cladding."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["condition", "cladding_concerns", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Exterior walls/columns."
+    },
+    "foundation": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "water_penetration": {
+       "type": ["string", "null"],
+       "description": "Evidence of water penetration (structural concerns). As printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["condition", "water_penetration", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Foundation."
+    },
+    "windows": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "2010: 'Does the facility have ...?' answer. As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "rescue_windows_operable": {
+       "type": ["string", "null"],
+       "description": "All rescue windows operable. As printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "rescue_windows_operable", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Windows."
+    },
+    "skylights": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "'Does the building have skylights?' As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"],
+       "description": "2010: skylight year of last major reconstruction/replacement."
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"],
+       "description": "2010: skylight expected remaining useful life."
+      },
+      "replacement_cost": {
+       "type": ["number", "null"],
+       "description": "2010: skylight cost of reconstruction/replacement."
+      },
+      "comments": {
+       "type": ["string", "null"],
+       "description": "2010: skylight comments."
+      }
+     },
+     "required": ["present", "condition", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "Skylights."
+    }
+   },
+   "required": ["roof", "exterior_walls", "foundation", "windows", "skylights"]
+  },
+  "interior_floors": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "carpet": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "present": {
+       "type": ["string", "null"],
+       "description": "2010: 'Does the facility have ...?' answer. As printed."
+      },
+      "condition": {
+       "type": ["string", "null"],
+       "description": "As printed."
+      },
+      "location": {
+       "type": ["array", "null"],
+       "items": {
+        "type": "string"
+       },
+       "description": "2010: where located (INSTRUCT, COMMON), as printed."
+      },
+      "year_last_replaced": {
+       "type": ["integer", "null"]
+      },
+      "remaining_life_years": {
+       "type": ["integer", "null"]
+      },
+      "replacement_cost": {
+       "type": ["number", "null"]
+      },
+      "comments": {
+       "type": ["string", "null"]
+      }
+     },
+     "required": ["present", "condition", "location", "year_last_replaced", "remaining_life_years", "replacement_cost", "comments"],
+     "description": "2010: carpet."
+    }
+   },
+   "required": ["carpet"]
+  },
+  "environment": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "appearance": {
+     "type": ["string", "null"],
+     "description": "General appearance rating. As printed."
+    },
+    "appearance_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    },
+    "cleanliness": {
+     "type": ["string", "null"],
+     "description": "Cleanliness rating. As printed."
+    },
+    "cleanliness_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    },
+    "rodents": {
+     "type": ["string", "null"],
+     "description": "Active rodent infestation. As printed."
+    },
+    "wood_insects": {
+     "type": ["string", "null"],
+     "description": "Wood-boring/eating insects. As printed."
+    },
+    "cockroaches": {
+     "type": ["string", "null"],
+     "description": "Cockroaches. As printed."
+    },
+    "other_vermin": {
+     "type": ["string", "null"],
+     "description": "Other vermin. As printed."
+    },
+    "vermin_comments": {
+     "type": ["string", "null"],
+     "description": "Comments."
+    }
+   },
+   "required": ["appearance", "appearance_comments", "cleanliness", "cleanliness_comments", "rodents", "wood_insects", "cockroaches", "other_vermin", "vermin_comments"]
+  }
+ },
+ "required": ["form_version", "extraction_notes", "identification", "occupancy_and_use", "architect_engineer", "ratings", "indoor_air_quality", "hvac", "moisture_envelope", "interior_floors", "environment"],
+ "description": "NYSED Building Condition Survey, focused on identification, IAQ, HVAC and moisture, harmonized across the 2005 and 2010-11 forms."
+}

@@ -1,0 +1,447 @@
+---
+title: "NYSED Building Condition Survey: AI extraction report"
+subtitle: "How the 2005 and 2010 PDFs were read, how confident the models were, where they disagreed, and whether it worked"
+author: "Lisa Frueh"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    toc_float: true
+    number_sections: true
+    code_folding: hide
+    self_contained: true
+# Knit button / render: pandoc is not on the PATH here, so the knit hook points
+# RStudio's bundled pandoc and writes the HTML to 01_extract_pdfs/results/.
+knit: >
+  (function(input, ...) {
+    Sys.setenv(RSTUDIO_PANDOC = "/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64")
+    rmarkdown::render(input, output_dir = file.path(dirname(input), "results"),
+                      envir = globalenv())
+  })
+---
+
+<!--
+HOW TO RENDER (from any working directory, in R):
+  Sys.setenv(RSTUDIO_PANDOC = "/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64")
+  rmarkdown::render(here::here("01_extract_pdfs", "13_extraction_report.Rmd"),
+                    output_dir = here::here("01_extract_pdfs", "results"))
+Free: no API calls. Needs the tables from 06 and 10a-10c (runs/tables/), the
+scores from 07 and 08 (results/) and runs/cost_log.csv. Nothing here changes data.
+-->
+
+```{r setup, include=FALSE}
+# Libraries up top; paths through here::here() so the report knits from anywhere
+library(tidyverse)
+library(here)
+library(knitr)
+
+knitr::opts_chunk$set(
+  echo = TRUE, message = FALSE, warning = FALSE,
+  fig.width = 9, fig.height = 3.6, dpi = 110, fig.align = "center"
+)
+options(knitr.kable.NA = "")
+theme_set(theme_minimal(base_size = 9) +
+            theme(strip.text = element_text(face = "bold")))
+
+# Same helpers the pipeline uses, so cells are compared exactly as in 10b
+for (f in c("csv_io", "read_sources", "codes", "normalize")) {
+  source(here("01_extract_pdfs", "R", "helper_functions", paste0(f, ".R")))
+}
+
+TABLE_DIR <- here("01_extract_pdfs", "runs", "tables")
+RES_DIR <- here("01_extract_pdfs", "results")
+pct1 <- \(x) round(100 * x, 1)
+fmt <- \(x) format(x, big.mark = ",")
+conf_cols <- c(H = "#2166AC", M = "#EF8A62", L = "#B2182B")
+```
+
+```{r data}
+# One row per PDF x field x source (every model and the checkbox reader)
+src <- read_source_rows(TABLE_DIR)
+
+# The final chosen value per cell, with source and flags (10a, 10b)
+merged <- read_csv_chr(file.path(TABLE_DIR, "merged_long.csv"), na = "") |>
+  mutate(across(c(flag_key_missing, flag_blank_yn, conflict, flag_off_list, flag_sonnet_blank),
+                \(x) x == "TRUE"))
+
+cost <- read_csv(here("01_extract_pdfs", "runs", "cost_log.csv"), show_col_types = FALSE)
+
+model_cmp <- read_csv(file.path(RES_DIR, "model_comparison.csv"), show_col_types = FALSE)
+conf_cmp <- read_csv(file.path(RES_DIR, "confidence_comparison.csv"), show_col_types = FALSE)
+cross <- read_csv(file.path(RES_DIR, "cross_model.csv"), show_col_types = FALSE)
+cost_proj <- read_csv(file.path(RES_DIR, "cost_projection.csv"), show_col_types = FALSE)
+cal_adj <- read_csv(file.path(RES_DIR, "calibration_adjudication.csv"), show_col_types = FALSE)
+triggers <- read_csv(file.path(RES_DIR, "tier_triggers.csv"), show_col_types = FALSE)
+pilot80 <- read_csv(here("01_extract_pdfs", "config", "pilot_80_calibration.csv"),
+                    col_types = cols(.default = "c"))
+
+haiku <- filter(src, source == "claude-haiku-5-5")
+sonnet <- filter(src, source == "claude-sonnet-5-5")
+is_blank <- \(x) is.na(x) | x == ""
+
+# Haiku vs Sonnet on every cell both models saw. A cell counts as agreeing
+# when the answers are the same after the same normalisation 10b uses
+both <- inner_join(
+  select(haiku, year, file_name, path, kind, h_raw = value_raw, h_conf = confidence),
+  select(sonnet, year, file_name, path, s_raw = value_raw, s_conf = confidence),
+  by = c("year", "file_name", "path")
+) |>
+  mutate(
+    h_blank = is_blank(h_raw), s_blank = is_blank(s_raw),
+    same = canon(kind, ifelse(is.na(h_raw), "", h_raw)) ==
+      canon(kind, ifelse(is.na(s_raw), "", s_raw)),
+    outcome = case_when(
+      h_blank & s_blank ~ "both blank",
+      same ~ "same answer",
+      h_blank ~ "Haiku blank, Sonnet answered",
+      s_blank ~ "Haiku answered, Sonnet blank",
+      .default = "both answered, different"
+    ),
+    section = str_extract(path, "^[^.]+")
+  )
+
+pdf_cells <- filter(merged, source != "nysed_excel_2015")
+n_pdfs <- distinct(pdf_cells, year, file_name) |> nrow()
+n_cells_pdf <- nrow(pdf_cells)
+n_sonnet_pdfs <- distinct(sonnet, year, file_name) |> nrow()
+hand <- filter(model_cmp, model == "claude-haiku-5-5")
+n_flagged <- sum(pdf_cells$flag_blank_yn | pdf_cells$conflict | pdf_cells$flag_off_list | pdf_cells$flag_key_missing)
+any_ans <- filter(both, !(h_blank & s_blank))
+pil <- semi_join(both, pilot80, by = c("year", "file_name")) |>
+  filter(!(h_blank & s_blank))
+```
+
+# Bottom line
+
+```{r numbers, include=FALSE}
+h_share <- haiku |> filter(!is_blank(value_raw), !is.na(confidence)) |> count(confidence) |>
+  mutate(p = n / sum(n)) |> select(confidence, p) |> deframe()
+```
+
+* **What was done.** Claude Haiku 5.5 read all `r fmt(n_pdfs)` PDFs (2005 and 2010) into 188 fields each, giving every answer a confidence label. Claude Sonnet 5.5 then re-read `r fmt(n_sonnet_pdfs)` PDFs: 1,845 where Haiku left keys or yes/no answers blank, plus the 20 hand-extracted and 80 pilot PDFs used for testing. Checkboxes were read exactly from the PDF drawings with code. The 2015 survey came as a spreadsheet and needed no AI.
+* **Accuracy against a hand extraction** of 20 PDFs (`r fmt(hand$cells)` cells): Haiku agreed on **`r hand$pct`%** of cells, and Sonnet and Opus were as accurate. The hand extraction itself had been audited against the PDFs.
+* **Confidence labels are informative.** `r pct1(h_share[["H"]])`% of Haiku's answers are labelled high confidence, and those disagree with Sonnet far less often than the medium and low ones (see section 5).
+* **Where the models disagreed.** On the `r fmt(n_sonnet_pdfs)` PDFs both read, `r pct1(mean(any_ans$outcome != "same answer"))`% of the cells with at least one answer differ. These PDFs were chosen *because* Haiku had problems. On a random 80-PDF sample the rate is `r pct1(mean(pil$outcome != "same answer"))`%.
+* **What is left.** `r fmt(n_flagged)` of `r fmt(n_cells_pdf)` PDF cells (`r pct1(n_flagged / n_cells_pdf)`%) still carry a flag (blank answers, Haiku-vs-Sonnet conflicts or unmapped codes). The analysis sets flagged cells to missing and keeps the reason.
+* **Cost.** About `r scales::dollar(sum(cost$cost_usd))` in model calls in total (`r scales::dollar(sum(cost$cost_usd[cost$model == "claude-haiku-5-5"]))` Haiku, `r scales::dollar(sum(cost$cost_usd[cost$model == "claude-sonnet-5-5"]))` Sonnet).
+
+# Method
+
+1. **Schema.** One JSON schema of 188 fields for both form years (identification, occupancy, overall ratings, indoor air quality, seven HVAC systems, roof / wall / foundation / window / skylight leaks, carpet, cleanliness, vermin). Every value is `{value, confidence}`.
+2. **Extract what is printed.** Models copy answers as printed ("Yes", "S - Satisfactory"). Codes (Y / N / U, E / S / U / N) are mapped afterwards, so the raw answer is never lost.
+3. **Validate and retry.** If an answer comes back malformed or a section is missing, the script asks again (at most twice) for only the missing part.
+4. **Ground truth.** 20 PDFs (10 per year, over-sampling mold "Yes" answers because they are rare) were extracted by hand from a blind form, then audited. The same PDFs were run through three models.
+5. **Model choice.** All three models matched the hand extraction on about 99.9% of cells, so the cheapest one (Haiku) was used for everything, with Sonnet as the second look where Haiku left things out.
+6. **Calibrating the second look.** Sonnet also read 80 random pilot PDFs without hand extraction, to find which Haiku signals predict real errors (missing keys, blank yes/no answers, medium / low confidence).
+7. **Merge.** For each cell the value comes from the first source that has it: exact checkbox reader, then Sonnet, then Haiku (and the spreadsheet for 2015). Flags are added for blank answers, Haiku-vs-Sonnet conflicts and unmapped codes.
+
+```{r models-table}
+tribble(
+  ~Step, ~Model, ~`PDFs read`,
+  "Hand-extraction test", "Haiku, Sonnet, Opus", "20",
+  "Full run (Batch API)", "Haiku 5.5", fmt(distinct(haiku, year, file_name) |> nrow()),
+  "Second look", "Sonnet 5.5", fmt(n_sonnet_pdfs),
+  "Checkbox groups", "Code (no model)", fmt(distinct(filter(src, source == "pdf_marks"), year, file_name) |> nrow()),
+  "2015 survey", "NYSED spreadsheet (no model)", fmt(distinct(filter(src, source == "nysed_excel_2015"), year, file_name) |> nrow())
+) |> kable(caption = "Who read what")
+```
+
+# Accuracy against the hand extraction
+
+```{r hand-acc}
+model_cmp |>
+  transmute(model, PDFs = pdfs, cells, `agree %` = pct,
+            `agree % (formatting forgiven)` = pct_formatting_forgiven,
+            `real errors` = errors_not_formatting, missed, extra, different) |>
+  kable(caption = "Each model against the hand extraction (20 PDFs)")
+```
+
+```{r hand-cross}
+cross |>
+  transmute(cells, `all three agree` = models_all_agree, `models disagree` = models_disagree,
+            `all three match the hand entry` = all_three_match_hand,
+            `all three wrong the same way` = all_three_wrong_same_way) |>
+  kable(caption = "Agreement between the three models on the hand-extracted cells")
+```
+
+* Every cell where the models agreed also matched the hand extraction, and no error was shared by all three models. So a disagreement between two models is a good trigger for a second look.
+* Most of the remaining mismatches are formatting (for example a zip code written with or without spaces) or free-text comments. Only a handful are real model errors.
+* The comparison is small (20 PDFs, many easy cells), so it cannot separate the models; the choice rested on cost and reliability. Prompt v2 was written after seeing v1 errors on the same PDFs, so these scores are somewhat optimistic.
+
+```{r hand-mism}
+mm <- map_dfr(c("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"), \(m) {
+  read_csv(file.path(RES_DIR, "handextraction", m, "mismatches.csv"), show_col_types = FALSE,
+           col_types = cols(.default = "c")) |> mutate(model = m, .before = 1)
+})
+mm |>
+  count(model, error_type, lenient_match) |>
+  rename(`error type` = error_type, `formatting only` = lenient_match, cells = n) |>
+  kable(caption = "Mismatches against the hand extraction by type")
+```
+
+# Confidence labels: which cells are more or less certain
+
+Every answer has a label: H (high), M (medium) or L (low). Counts below are Haiku's answered cells across all PDFs.
+
+```{r conf-kind, fig.height = 3.6}
+answered <- haiku |>
+  filter(!is_blank(value_raw), !is.na(confidence)) |>
+  mutate(section = str_extract(path, "^[^.]+"),
+         confidence = factor(confidence, levels = c("H", "M", "L")))
+
+answered |>
+  count(kind, confidence) |>
+  mutate(share = n / sum(n), total = sum(n), .by = kind) |>
+  mutate(kind = fct_reorder(kind, share * (confidence == "H"))) |>
+  ggplot(aes(share, kind, fill = confidence)) +
+  geom_col() +
+  scale_fill_manual(values = conf_cols) +
+  scale_x_continuous(labels = scales::percent) +
+  labs(x = "Share of answered cells", y = NULL, fill = NULL,
+       title = "Confidence by type of question")
+```
+
+```{r conf-section, fig.height = 3.4}
+answered |>
+  count(section, confidence) |>
+  mutate(share = n / sum(n), .by = section) |>
+  mutate(section = fct_reorder(section, share * (confidence == "H"))) |>
+  ggplot(aes(share, section, fill = confidence)) +
+  geom_col() +
+  scale_fill_manual(values = conf_cols) +
+  scale_x_continuous(labels = scales::percent) +
+  labs(x = "Share of answered cells", y = NULL, fill = NULL,
+       title = "Confidence by form section")
+```
+
+```{r conf-fields}
+answered |>
+  summarise(cells = n(), `% M or L` = pct1(mean(confidence != "H")), .by = c(path, kind)) |>
+  filter(cells >= 1000) |>
+  arrange(desc(`% M or L`)) |>
+  slice_head(n = 15) |>
+  kable(caption = "The 15 fields with the largest share of medium or low confidence (fields with at least 1,000 answered cells)")
+```
+
+```{r conf-year}
+answered |>
+  summarise(`% H` = pct1(mean(confidence == "H")), `% M` = pct1(mean(confidence == "M")),
+            `% L` = pct1(mean(confidence == "L")), cells = n(), .by = year) |>
+  arrange(year) |>
+  kable(caption = "Confidence by form year")
+```
+
+How reliable are the labels? On the hand-extracted PDFs, cells labelled H were right 99.9% of the time, and M cells somewhat less often. But M and L labels flagged only a fraction of the real errors, so confidence alone does not find the mistakes; that is why the second model is used.
+
+```{r conf-acc}
+conf_cmp |>
+  transmute(model, confidence, cells, errors, `% correct` = pct_correct,
+            `share of cells %` = share_of_cells) |>
+  kable(caption = "Accuracy by confidence label, hand-extracted PDFs")
+```
+
+# Where Haiku and Sonnet disagreed
+
+Both models read `r fmt(n_sonnet_pdfs)` PDFs. These are mostly not a random sample: 1,845 of them were picked because Haiku left keys or yes/no answers blank, so disagreement here is higher than it would be on a typical PDF. The random 80-PDF pilot below is the fairer estimate.
+
+```{r dis-outcome}
+outcome_tab <- \(d) d |>
+  count(outcome) |>
+  mutate(`% of cells` = pct1(n / sum(n))) |>
+  arrange(desc(n)) |>
+  rename(cells = n)
+bind_rows(
+  outcome_tab(both) |> mutate(set = "PDFs both models read", .before = 1),
+  outcome_tab(semi_join(both, pilot80, by = c("year", "file_name"))) |>
+    mutate(set = "Random 80-PDF pilot", .before = 1)
+) |> kable(caption = "Haiku vs Sonnet, all cells")
+```
+
+```{r dis-summary}
+tibble(
+  set = c("PDFs both models read", "Random 80-PDF pilot"),
+  `cells with an answer` = c(nrow(any_ans), nrow(pil)),
+  `cells that differ` = c(sum(any_ans$outcome != "same answer"), sum(pil$outcome != "same answer"))
+) |>
+  mutate(`% differ` = pct1(`cells that differ` / `cells with an answer`)) |>
+  kable(caption = "Disagreement among cells where at least one model gave an answer")
+```
+
+The largest single type of disagreement is Haiku leaving a cell blank where Sonnet found an answer, which is what the re-read was designed to fix. Disagreements where both gave an answer are much rarer. The fields with the highest disagreement below are mostly the yes/no blocks (leaks, roof and wall concerns) that Haiku left blank on some PDFs.
+
+```{r dis-kind, fig.height = 3.4}
+any_ans |>
+  summarise(rate = mean(outcome != "same answer"), cells = n(), .by = kind) |>
+  mutate(kind = fct_reorder(kind, rate)) |>
+  ggplot(aes(rate, kind)) +
+  geom_col(fill = "#4C72B0") +
+  geom_text(aes(label = paste0(round(100 * rate, 1), "%  (n=", fmt(cells), ")")),
+            hjust = -0.05, size = 2.8) +
+  scale_x_continuous(labels = scales::percent, expand = expansion(mult = c(0, 0.35))) +
+  labs(x = "Share of answered cells that differ", y = NULL,
+       title = "Disagreement by type of question")
+```
+
+```{r dis-section, fig.height = 3}
+any_ans |>
+  summarise(rate = mean(outcome != "same answer"), cells = n(), .by = section) |>
+  mutate(section = fct_reorder(section, rate)) |>
+  ggplot(aes(rate, section)) +
+  geom_col(fill = "#55A868") +
+  scale_x_continuous(labels = scales::percent) +
+  labs(x = "Share of answered cells that differ", y = NULL,
+       title = "Disagreement by form section")
+```
+
+```{r dis-conf, fig.height = 3}
+any_ans |>
+  filter(!is.na(h_conf)) |>
+  summarise(rate = mean(outcome != "same answer"), cells = n(), .by = h_conf) |>
+  mutate(h_conf = factor(h_conf, levels = c("H", "M", "L"))) |>
+  ggplot(aes(h_conf, rate, fill = h_conf)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = paste0(round(100 * rate, 1), "%")), vjust = -0.4, size = 3) +
+  scale_fill_manual(values = conf_cols, guide = "none") +
+  scale_y_continuous(labels = scales::percent, expand = expansion(mult = c(0, 0.15))) +
+  labs(x = "Haiku's confidence label", y = "Share of cells where Sonnet differs",
+       title = "Cells Haiku was unsure about are the ones Sonnet changes")
+```
+
+```{r dis-fields}
+any_ans |>
+  summarise(cells = n(), differ = sum(outcome != "same answer"), `% differ` = pct1(mean(outcome != "same answer")),
+            .by = c(path, kind)) |>
+  filter(cells >= 300) |>
+  arrange(desc(`% differ`)) |>
+  slice_head(n = 15) |>
+  kable(caption = "The 15 fields with the highest disagreement (fields with at least 300 compared cells)")
+```
+
+## Who was right when they differed (random pilot, checked against the PDFs)
+
+Of the pilot disagreements, `r nrow(cal_adj)` where the two models gave different substantive answers were looked up in the PDF itself.
+
+```{r adjudication}
+cal_adj |>
+  mutate(who = case_when(
+    str_detect(verdict, "^both wrong") ~ "Both wrong",
+    str_detect(verdict, "formatting") ~ "Formatting only",
+    str_detect(verdict, "Haiku") ~ "Haiku wrong, Sonnet right",
+    .default = "Other"
+  )) |>
+  count(who) |>
+  rename(cells = n) |>
+  kable(caption = "Verdicts on pilot disagreements (checked against the PDF)")
+```
+
+Sonnet was right in nearly every case that was checked. Haiku's mistakes were mostly whole blocks left empty and a few wrong years or costs, often marked high confidence. The one case where both were wrong was a grade list on a PDF.
+
+```{r triggers}
+triggers |>
+  rename(`signal on Haiku's answer` = trigger, `cells flagged` = cells_flagged,
+         `% of cells` = pct_of_cells, `PDFs flagged (of 80)` = pdfs_flagged_of_80,
+         `real disagreements caught (of 75)` = disagreement_cells_caught_of_75) |>
+  kable(caption = "Which of Haiku's own signals predicted a real disagreement with Sonnet (pilot)")
+```
+
+# Which source supplied the final value
+
+Precedence: checkbox reader, then Sonnet, then Haiku (and the spreadsheet for 2015). The one exception is a cell Sonnet left blank that Haiku answered: Haiku's answer is kept.
+
+```{r source-share, fig.height = 3}
+merged |>
+  count(year, source) |>
+  mutate(share = n / sum(n), .by = year) |>
+  ggplot(aes(year, share, fill = source)) +
+  geom_col() +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(x = NULL, y = "Share of cells", fill = NULL)
+```
+
+```{r source-tab}
+merged |>
+  count(year, source) |>
+  mutate(`% of year's cells` = pct1(n / sum(n)), .by = year) |>
+  rename(cells = n) |>
+  kable(caption = "Cells by source and form year")
+```
+
+On the PDFs both Haiku and Sonnet read, the final source depends on what each said. In the "Haiku answered, Sonnet blank" rows (mostly numbers such as years and student counts, and comments) the merge keeps **Haiku's answer** and marks the cell `flag_sonnet_blank`, because a one-off check of those cells against the PDF text layer found Haiku's answer in the text for 93% of the longer values (a value taken from a different PDF is found only 33% of the time by chance; cells where both models answered, 99%). Values of one or two digits cannot be checked this way.
+
+```{r precedence}
+both |>
+  select(year, file_name, path, outcome) |>
+  inner_join(select(merged, year, file_name, path, source), by = c("year", "file_name", "path")) |>
+  count(outcome, `final source` = source) |>
+  mutate(`% of outcome` = pct1(n / sum(n)), .by = outcome) |>
+  rename(cells = n) |>
+  arrange(outcome, desc(cells)) |>
+  kable(caption = "Final source by Haiku-vs-Sonnet outcome (the checkbox reader overrides both for checkbox fields)")
+```
+
+# Retries, missing answers and what is left flagged
+
+```{r retries}
+cost |>
+  filter(model == "claude-haiku-5-5") |>
+  summarise(PDFs = n(), `needed a retry` = sum(attempts > 1),
+            `% needed a retry` = pct1(mean(attempts > 1)),
+            `still missing keys` = sum(still_missing > 0, na.rm = TRUE)) |>
+  kable(caption = "Haiku reliability (cost log; includes pilot and batch runs). PDFs that still missed keys after retries were re-extracted by Sonnet")
+```
+
+```{r flags}
+pdf_cells |>
+  summarise(
+    cells = n(),
+    `blank yes/no or rating` = sum(flag_blank_yn),
+    `Haiku vs Sonnet conflict` = sum(conflict),
+    `unmapped code` = sum(flag_off_list),
+    `key missing` = sum(flag_key_missing),
+    `Haiku kept over Sonnet blank (note only)` = sum(flag_sonnet_blank),
+    `any flag` = sum(flag_blank_yn | conflict | flag_off_list | flag_key_missing),
+    .by = year
+  ) |>
+  arrange(year) |>
+  mutate(`% any flag` = pct1(`any flag` / cells)) |>
+  kable(caption = "Flagged cells remaining in the merged table (PDF years)")
+```
+
+* **Blank yes/no or rating.** After the Sonnet re-read, every remaining blank is one where Sonnet *also* left it blank, which suggests the form itself had no answer. These cells are set to missing in the clean table.
+* **Conflict.** Haiku and Sonnet both answered and differ; Sonnet's value is used and the cell is flagged so it can be reviewed.
+* **Unmapped code.** An answer outside the expected list (for example "NF" or "CF" for condition); the raw value is kept and handled in the cleaning step.
+
+# Cost and time
+
+```{r cost}
+cost |>
+  summarise(PDFs = n(), `cost (USD)` = round(sum(cost_usd), 2),
+            `per PDF (USD)` = round(sum(cost_usd) / n(), 4), .by = model) |>
+  kable(caption = "Model-call cost from the log (list prices; the Batch API is half price)")
+```
+
+```{r cost-proj}
+cost_proj |>
+  rename(plan = plan, `per PDF` = per_pdf, `standard price (USD)` = standard_usd,
+         `batch price (USD)` = batch_usd_half_price) |>
+  kable(caption = "What each option was projected to cost for all PDFs (before the run)")
+```
+
+# Did it work?
+
+**Yes, for the purpose of building an analysis table, with the limits below.**
+
+* The cheapest model matched the hand extraction on about 99.9% of cells, and a second model plus exact checkbox reading covered the cases where it was weakest.
+* The residual uncertainty is concentrated and flagged: blank answers, a few hundred Haiku-vs-Sonnet conflicts, and unmapped codes. Everything flagged is set to missing in the clean table with the reason kept.
+* The confidence labels help but do not find the errors on their own; agreement between two different models is the better signal.
+
+**Limits to state when reporting this**
+
+* Accuracy is measured on 20 hand-extracted PDFs (2,900 cells), mostly easy cells. For the other PDFs we know completion, retries, flags and agreement between models, not accuracy.
+* Prompt v2 was tuned after reading errors on the same 20 PDFs, so those scores are somewhat optimistic. A small fresh hand extraction (about 10 PDFs) would test it untouched.
+* The two models are from the same family, so some errors may be shared; the pilot found one case where both were wrong.
+* The 2010 hand extraction was partly pre-filled from the PDF text and then verified, so it is not fully independent.
+* Free-text comments were extracted but not hand-scored.
+* The 2005 roof condition reads "E" in the PDF text itself for about 80% of buildings (likely a form default), so it is a data problem rather than an extraction problem; it is kept as extracted and flagged as unreliable in the clean table.

@@ -1,0 +1,4 @@
+year,file_name,path,hand_raw,model_raw,error_type,confidence,lenient_match
+2010,Jasper-Troupsburg CSD Building 5004.pdf,identification.city,Jasper NY,Jasper,different,H,FALSE
+2005,Bridgewater-West Winfield CSD (Mt. M Building 0001.pdf,identification.zip,13491 2006,13491 - 2006,different,H,TRUE
+2005,Syracuse City SD Building 5051.pdf,indoor_air_quality.mold_other_specify,Mold on carpets in Rms. 109 & 110.,,missed,M,FALSE

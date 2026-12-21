@@ -1,0 +1,58 @@
+kind,printed_text,code
+yn,y,Y
+yn,yes,Y
+yn,n,N
+yn,no,N
+yn,u,U
+yn,unable to determine,U
+yn,nable to determine,U
+yn,x,X
+yn,n/a,X
+yn,na,X
+yn,not applicable,X
+cond,e,E
+cond,excellent,E
+cond,exellent,E
+cond,s,S
+cond,satisfactory,S
+cond,u,U
+cond,unsatisfactory,U
+cond,n,N
+cond,non-functioning,N
+cond,non functioning,N
+cond,x,X
+cond,n/a,X
+cond,na,X
+gfp,g,G
+gfp,good,G
+gfp,f,F
+gfp,fair,F
+gfp,p,P
+gfp,poor,P
+gfp,u,U
+gfp,unknown,U
+gfp,unable to determine,U
+gfp,nable to determine,U
+gfp,x,X
+gfp,n/a,X
+gfp,na,X
+overall,e,E
+overall,excellent,E
+overall,exellent,E
+overall,s,S
+overall,satisfactory,S
+overall,u,U
+overall,unsatisfactory,U
+overall,f,F
+overall,failing,F
+ownership,a,A
+ownership,b,B
+ownership,c,C
+ownership,d,D
+ownership,district,A
+cond,non-functionning,N
+cond,non functionning,N
+ownership,"owned and used by district",A
+ownership,"owned by district and leased to non-district entity",B
+ownership,"owned by district, part used by district, part leased to non-district entity",C
+ownership,"owned by non-district entity and leased to district",D

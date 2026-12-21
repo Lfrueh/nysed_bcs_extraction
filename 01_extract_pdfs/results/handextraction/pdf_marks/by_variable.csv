@@ -1,0 +1,9 @@
+path,kind,cells,errors,pct
+hvac.heat_generation.source,list_text,20,9,55
+occupancy_and_use.grades_housed,checkbox_list,20,6,70
+hvac.technology,list_text,20,2,90
+occupancy_and_use.noninstructional_spaces_used,checkbox_list,20,0,100
+occupancy_and_use.use_district_admin,checkbox,20,0,100
+occupancy_and_use.use_instructional,checkbox,20,0,100
+occupancy_and_use.use_other_district,checkbox,20,0,100
+occupancy_and_use.use_other_org,checkbox,20,0,100

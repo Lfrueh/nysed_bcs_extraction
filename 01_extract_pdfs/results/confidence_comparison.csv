@@ -1,0 +1,11 @@
+"model","confidence","cells","errors","pct_correct","share_of_cells"
+"claude-haiku-5-5","H",2818,2,99.93,97.17
+"claude-haiku-5-5","L",7,0,100,0.24
+"claude-haiku-5-5","M",55,1,98.18,1.9
+"claude-haiku-5-5","none",20,0,100,0.69
+"claude-opus-5-5","H",2861,4,99.86,98.66
+"claude-opus-5-5","M",19,1,94.74,0.66
+"claude-opus-5-5","none",20,0,100,0.69
+"claude-sonnet-5-5","H",2852,2,99.93,98.34
+"claude-sonnet-5-5","M",26,1,96.15,0.9
+"claude-sonnet-5-5","none",22,0,100,0.76

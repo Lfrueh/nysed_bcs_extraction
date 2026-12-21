@@ -1,0 +1,269 @@
+step,metric,year,value,note,run_time
+02 CCD pull,"CCD schools (New York, all types)",2005,4722,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2006,4744,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2007,4770,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2008,4723,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2009,4769,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2010,4803,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2011,4820,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2012,4823,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2013,4908,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2014,4886,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2015,4872,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2016,4867,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2017,4847,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2018,4851,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2019,4850,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+02 CCD pull,"CCD schools (New York, all types)",2020,4856,Education Data Portal; years 2005-2020 = school years 2005-06 ... 2020-21,2026-10-29 15:22
+01 BCS ID file,BCS building records (all),2005,4339,"2005/2010: PDF extraction, 2015: NYSED spreadsheet (4,272 submitted)",2026-12-14 16:18
+01 BCS ID file,BCS building records (all),2010,4377,"2005/2010: PDF extraction, 2015: NYSED spreadsheet (4,272 submitted)",2026-12-14 16:18
+01 BCS ID file,BCS building records (all),2015,4272,"2005/2010: PDF extraction, 2015: NYSED spreadsheet (4,272 submitted)",2026-12-14 16:18
+03 Standardize,BCS building records in,2005,4339,,2026-12-14 16:18
+03 Standardize,BCS building records in,2010,4377,,2026-12-14 16:18
+03 Standardize,BCS building records in,2015,4272,,2026-12-14 16:18
+03 Standardize,dropped: only PreK / Other / Ungraded grades listed (first filter),2005,256,"user rule, applied before the others",2026-12-14 16:18
+03 Standardize,dropped: only PreK / Other / Ungraded grades listed (first filter),2010,472,"user rule, applied before the others",2026-12-14 16:18
+03 Standardize,dropped: only PreK / Other / Ungraded grades listed (first filter),2015,98,"user rule, applied before the others",2026-12-14 16:18
+03 Standardize,dropped: not instructional and 0 permanent students,2005,373,user rule; see data_csv/bcs_dropped.csv,2026-12-14 16:18
+03 Standardize,dropped: not instructional and 0 permanent students,2010,453,user rule; see data_csv/bcs_dropped.csv,2026-12-14 16:18
+03 Standardize,dropped: not instructional and 0 permanent students,2015,1166,user rule; see data_csv/bcs_dropped.csv,2026-12-14 16:18
+03 Standardize,"dropped: not instructional, permanent students missing, no classroom sq ft",2005,600,,2026-12-14 16:18
+03 Standardize,"dropped: not instructional, permanent students missing, no classroom sq ft",2010,385,,2026-12-14 16:18
+03 Standardize,"dropped: not instructional, permanent students missing, no classroom sq ft",2015,5,,2026-12-14 16:18
+03 Standardize,dropped: 0 or missing permanent students and no grades listed,2005,123,second rule,2026-12-14 16:18
+03 Standardize,dropped: 0 or missing permanent students and no grades listed,2010,46,second rule,2026-12-14 16:18
+03 Standardize,dropped: 0 or missing permanent students and no grades listed,2015,59,second rule,2026-12-14 16:18
+03 Standardize,dropped: BOCES district (regional shared-service agency),2005,201,students are enrolled in and counted by their component districts; judged from the district name,2026-12-14 16:18
+03 Standardize,dropped: BOCES district (regional shared-service agency),2010,239,students are enrolled in and counted by their component districts; judged from the district name,2026-12-14 16:18
+03 Standardize,dropped: BOCES district (regional shared-service agency),2015,243,students are enrolled in and counted by their component districts; judged from the district name,2026-12-14 16:18
+03 Standardize,dropped: exact repeat of another 2015 form row,2005,0,same form submitted twice with identical answers; first row kept,2026-12-14 16:18
+03 Standardize,dropped: exact repeat of another 2015 form row,2010,0,same form submitted twice with identical answers; first row kept,2026-12-14 16:18
+03 Standardize,dropped: exact repeat of another 2015 form row,2015,2,same form submitted twice with identical answers; first row kept,2026-12-14 16:18
+03 Standardize,"dropped, total",2005,1553,,2026-12-14 16:18
+03 Standardize,"dropped, total",2010,1595,,2026-12-14 16:18
+03 Standardize,"dropped, total",2015,1573,,2026-12-14 16:18
+03 Standardize,"kept although not marked instructional (permanent students > 0, or missing with classroom sq ft)",2005,54,left to the name / enrollment rules in step 3,2026-12-14 16:18
+03 Standardize,"kept although not marked instructional (permanent students > 0, or missing with classroom sq ft)",2010,12,left to the name / enrollment rules in step 3,2026-12-14 16:18
+03 Standardize,"kept although not marked instructional (permanent students > 0, or missing with classroom sq ft)",2015,18,left to the name / enrollment rules in step 3,2026-12-14 16:18
+03 Standardize,BCS building records kept (the matching universe),2005,2786,,2026-12-14 16:18
+03 Standardize,BCS building records kept (the matching universe),2010,2782,,2026-12-14 16:18
+03 Standardize,BCS building records kept (the matching universe),2015,2699,,2026-12-14 16:18
+03 Standardize,in universe: vague address (no house number or PO box),2005,348,,2026-12-14 16:18
+03 Standardize,in universe: vague address (no house number or PO box),2010,440,,2026-12-14 16:18
+03 Standardize,in universe: vague address (no house number or PO box),2015,126,,2026-12-14 16:18
+03 Standardize,in universe: generic name (Main Building ...),2005,397,,2026-12-14 16:18
+03 Standardize,in universe: generic name (Main Building ...),2010,406,,2026-12-14 16:18
+03 Standardize,in universe: generic name (Main Building ...),2015,471,,2026-12-14 16:18
+03 Standardize,in universe: 2005 grade 3 imputed,2005,1280,,2026-12-14 16:18
+03 Standardize,in universe: 2005 grade 3 imputed,2010,0,,2026-12-14 16:18
+03 Standardize,in universe: 2005 grade 3 imputed,2015,0,,2026-12-14 16:18
+03 Standardize,in universe: grades known,2005,2746,,2026-12-14 16:18
+03 Standardize,in universe: grades known,2010,2782,,2026-12-14 16:18
+03 Standardize,in universe: grades known,2015,2646,,2026-12-14 16:18
+03 Standardize,CCD schools,2005,4722,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2005,38,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2005,83,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2005,4601,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2005,118,,2026-12-14 16:18
+03 Standardize,CCD schools,2006,4744,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2006,38,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2006,95,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2006,4611,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2006,116,,2026-12-14 16:18
+03 Standardize,CCD schools,2007,4770,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2007,37,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2007,97,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2007,4636,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2007,120,,2026-12-14 16:18
+03 Standardize,CCD schools,2008,4723,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2008,37,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2008,121,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2008,4565,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2008,10,,2026-12-14 16:18
+03 Standardize,CCD schools,2009,4769,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2009,37,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2009,141,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2009,4591,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2009,68,,2026-12-14 16:18
+03 Standardize,CCD schools,2010,4803,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2010,37,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2010,173,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2010,4593,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2010,86,,2026-12-14 16:18
+03 Standardize,CCD schools,2011,4820,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2011,37,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2011,186,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2011,4597,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2011,87,,2026-12-14 16:18
+03 Standardize,CCD schools,2012,4823,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2012,37,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2012,211,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2012,4575,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2012,86,,2026-12-14 16:18
+03 Standardize,CCD schools,2013,4908,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2013,37,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2013,237,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2013,4634,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2013,90,,2026-12-14 16:18
+03 Standardize,CCD schools,2014,4886,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2014,38,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2014,250,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2014,4598,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2014,NA,,2026-12-14 16:18
+03 Standardize,CCD schools,2015,4872,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2015,38,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2015,260,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2015,4574,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2015,96,,2026-12-14 16:18
+03 Standardize,CCD schools,2016,4867,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2016,38,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2016,272,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2016,4557,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2016,97,,2026-12-14 16:18
+03 Standardize,CCD schools,2017,4847,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2017,38,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2017,281,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2017,4528,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2017,99,,2026-12-14 16:18
+03 Standardize,CCD schools,2018,4851,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2018,38,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2018,298,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2018,4515,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2018,101,,2026-12-14 16:18
+03 Standardize,CCD schools,2019,4850,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2019,38,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2019,318,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2019,4494,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2019,101,,2026-12-14 16:18
+03 Standardize,CCD schools,2020,4856,,2026-12-14 16:18
+03 Standardize,CCD excluded: BOCES,2020,38,,2026-12-14 16:18
+03 Standardize,CCD excluded: charter,2020,327,,2026-12-14 16:18
+03 Standardize,CCD in the matching universe,2020,4491,,2026-12-14 16:18
+03 Standardize,CCD in universe: special education (kept in),2020,99,,2026-12-14 16:18
+04 Districts,BCS districts (with buildings kept in step 03),2005,662,,2026-12-14 16:18
+04 Districts,matched districts (code or name),2005,662,,2026-12-14 16:18
+04 Districts,  of which BEDS codes differ (name match),2005,0,,2026-12-14 16:18
+04 Districts,method: beds_same_year,2005,662,,2026-12-14 16:18
+04 Districts,method: beds_other_year,2005,0,,2026-12-14 16:18
+04 Districts,method: name_exact,2005,0,,2026-12-14 16:18
+04 Districts,method: name_fuzzy,2005,0,,2026-12-14 16:18
+04 Districts,method: none,2005,0,,2026-12-14 16:18
+04 Districts,"  of which names differ, code match accepted",2005,0,both names kept,2026-12-14 16:18
+04 Districts,district rows to review,2005,0,data_csv/district_review.csv,2026-12-14 16:18
+04 Districts,"buildings in a matched, non-excluded district",2005,2786,,2026-12-14 16:18
+04 Districts,buildings in a district matched to excluded CCD schools,2005,0,,2026-12-14 16:18
+04 Districts,buildings with no district match,2005,0,,2026-12-14 16:18
+04 Districts,BCS districts (with buildings kept in step 03),2010,647,,2026-12-14 16:18
+04 Districts,matched districts (code or name),2010,647,,2026-12-14 16:18
+04 Districts,  of which BEDS codes differ (name match),2010,3,,2026-12-14 16:18
+04 Districts,method: beds_same_year,2010,644,,2026-12-14 16:18
+04 Districts,method: beds_other_year,2010,0,,2026-12-14 16:18
+04 Districts,method: name_exact,2010,3,,2026-12-14 16:18
+04 Districts,method: name_fuzzy,2010,0,,2026-12-14 16:18
+04 Districts,method: none,2010,0,,2026-12-14 16:18
+04 Districts,"  of which names differ, code match accepted",2010,0,both names kept,2026-12-14 16:18
+04 Districts,district rows to review,2010,0,data_csv/district_review.csv,2026-12-14 16:18
+04 Districts,"buildings in a matched, non-excluded district",2010,2782,,2026-12-14 16:18
+04 Districts,buildings in a district matched to excluded CCD schools,2010,0,,2026-12-14 16:18
+04 Districts,buildings with no district match,2010,0,,2026-12-14 16:18
+04 Districts,BCS districts (with buildings kept in step 03),2015,657,,2026-12-14 16:18
+04 Districts,matched districts (code or name),2015,657,,2026-12-14 16:18
+04 Districts,  of which BEDS codes differ (name match),2015,0,,2026-12-14 16:18
+04 Districts,method: beds_same_year,2015,657,,2026-12-14 16:18
+04 Districts,method: beds_other_year,2015,0,,2026-12-14 16:18
+04 Districts,method: name_exact,2015,0,,2026-12-14 16:18
+04 Districts,method: name_fuzzy,2015,0,,2026-12-14 16:18
+04 Districts,method: none,2015,0,,2026-12-14 16:18
+04 Districts,"  of which names differ, code match accepted",2015,2,both names kept,2026-12-14 16:18
+04 Districts,district rows to review,2015,0,data_csv/district_review.csv,2026-12-14 16:18
+04 Districts,"buildings in a matched, non-excluded district",2015,2699,,2026-12-14 16:18
+04 Districts,buildings in a district matched to excluded CCD schools,2015,0,,2026-12-14 16:18
+04 Districts,buildings with no district match,2015,0,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),buildings in the universe with a street,2005,2786,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier poi,2005,3,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier address,2005,2424,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier street,2005,336,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier postal,2005,23,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier other,2005,0,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),no match,2005,0,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),flagged (outside NY or > 25 mi from the district's schools),2005,0,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),buildings in the universe with a street,2010,2782,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier poi,2010,4,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier address,2010,2331,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier street,2010,432,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier postal,2010,15,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier other,2010,0,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),no match,2010,0,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),flagged (outside NY or > 25 mi from the district's schools),2010,1,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),buildings in the universe with a street,2015,2699,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier poi,2015,3,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier address,2015,2566,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier street,2015,124,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier postal,2015,6,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),tier other,2015,0,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),no match,2015,0,,2026-12-14 16:18
+05 Geocode (ArcGIS from R),flagged (outside NY or > 25 mi from the district's schools),2015,1,,2026-12-14 16:18
+06 Buildings to schools,"still unmatched, but district + building ID matched in another year",all,30,"not assigned (unreasonable or conflicting); see other_years_matched, hint_* in data_csv/unmatched_review.csv",2026-12-21 12:06
+06 Buildings to schools,buildings kept in step 03,2005,2786,,2026-12-21 12:06
+06 Buildings to schools,buildings in the matching universe,2005,2786,,2026-12-21 12:06
+06 Buildings to schools,matched: high confidence,2005,2139,,2026-12-21 12:06
+06 Buildings to schools,matched: medium confidence,2005,393,,2026-12-21 12:06
+06 Buildings to schools,matched: low confidence,2005,72,,2026-12-21 12:06
+06 Buildings to schools,matched: propagated confidence,2005,112,,2026-12-21 12:06
+06 Buildings to schools,matched: elimination confidence,2005,12,,2026-12-21 12:06
+06 Buildings to schools,matched: hint confidence,2005,1,,2026-12-21 12:06
+06 Buildings to schools,matched: district_name confidence,2005,5,,2026-12-21 12:06
+06 Buildings to schools,"matched, total",2005,2734,,2026-12-21 12:06
+06 Buildings to schools,"unmatched, total",2005,52,,2026-12-21 12:06
+06 Buildings to schools,  unmatched: best score below 20,2005,52,,2026-12-21 12:06
+06 Buildings to schools,  unmatched: no CCD school in the district,2005,0,,2026-12-21 12:06
+06 Buildings to schools,matched buildings that are the main building of their school,2005,2539,,2026-12-21 12:06
+06 Buildings to schools,matched buildings sharing a school with another building,2005,349,,2026-12-21 12:06
+06 Buildings to schools,matched buildings with campus alternatives (several schools at the address),2005,216,,2026-12-21 12:06
+06 Buildings to schools,grade-level links (building x school rows),2005,2994,,2026-12-21 12:06
+06 Buildings to schools,links with a grade claimed by two schools of the same building,2005,94,,2026-12-21 12:06
+06 Buildings to schools,buildings with 2+ schools at the address,2005,216,,2026-12-21 12:06
+06 Buildings to schools,CCD schools in the districts matched,2005,3011,,2026-12-21 12:06
+06 Buildings to schools,CCD schools with at least one building,2005,2539,,2026-12-21 12:06
+06 Buildings to schools,buildings kept in step 03,2010,2782,,2026-12-21 12:06
+06 Buildings to schools,buildings in the matching universe,2010,2782,,2026-12-21 12:06
+06 Buildings to schools,matched: high confidence,2010,2190,,2026-12-21 12:06
+06 Buildings to schools,matched: medium confidence,2010,382,,2026-12-21 12:06
+06 Buildings to schools,matched: low confidence,2010,48,,2026-12-21 12:06
+06 Buildings to schools,matched: propagated confidence,2010,121,,2026-12-21 12:06
+06 Buildings to schools,matched: elimination confidence,2010,14,,2026-12-21 12:06
+06 Buildings to schools,matched: hint confidence,2010,0,,2026-12-21 12:06
+06 Buildings to schools,matched: district_name confidence,2010,1,,2026-12-21 12:06
+06 Buildings to schools,"matched, total",2010,2756,,2026-12-21 12:06
+06 Buildings to schools,"unmatched, total",2010,26,,2026-12-21 12:06
+06 Buildings to schools,  unmatched: best score below 20,2010,26,,2026-12-21 12:06
+06 Buildings to schools,  unmatched: no CCD school in the district,2010,0,,2026-12-21 12:06
+06 Buildings to schools,matched buildings that are the main building of their school,2010,2561,,2026-12-21 12:06
+06 Buildings to schools,matched buildings sharing a school with another building,2010,332,,2026-12-21 12:06
+06 Buildings to schools,matched buildings with campus alternatives (several schools at the address),2010,243,,2026-12-21 12:06
+06 Buildings to schools,grade-level links (building x school rows),2010,3055,,2026-12-21 12:06
+06 Buildings to schools,links with a grade claimed by two schools of the same building,2010,166,,2026-12-21 12:06
+06 Buildings to schools,buildings with 2+ schools at the address,2010,243,,2026-12-21 12:06
+06 Buildings to schools,CCD schools in the districts matched,2010,3046,,2026-12-21 12:06
+06 Buildings to schools,CCD schools with at least one building,2010,2561,,2026-12-21 12:06
+06 Buildings to schools,buildings kept in step 03,2015,2699,,2026-12-21 12:06
+06 Buildings to schools,buildings in the matching universe,2015,2699,,2026-12-21 12:06
+06 Buildings to schools,matched: high confidence,2015,2277,,2026-12-21 12:06
+06 Buildings to schools,matched: medium confidence,2015,297,,2026-12-21 12:06
+06 Buildings to schools,matched: low confidence,2015,55,,2026-12-21 12:06
+06 Buildings to schools,matched: propagated confidence,2015,38,,2026-12-21 12:06
+06 Buildings to schools,matched: elimination confidence,2015,4,,2026-12-21 12:06
+06 Buildings to schools,matched: hint confidence,2015,0,,2026-12-21 12:06
+06 Buildings to schools,matched: district_name confidence,2015,3,,2026-12-21 12:06
+06 Buildings to schools,"matched, total",2015,2674,,2026-12-21 12:06
+06 Buildings to schools,"unmatched, total",2015,25,,2026-12-21 12:06
+06 Buildings to schools,  unmatched: best score below 20,2015,25,,2026-12-21 12:06
+06 Buildings to schools,  unmatched: no CCD school in the district,2015,0,,2026-12-21 12:06
+06 Buildings to schools,matched buildings that are the main building of their school,2015,2501,,2026-12-21 12:06
+06 Buildings to schools,matched buildings sharing a school with another building,2015,304,,2026-12-21 12:06
+06 Buildings to schools,matched buildings with campus alternatives (several schools at the address),2015,265,,2026-12-21 12:06
+06 Buildings to schools,grade-level links (building x school rows),2015,3003,,2026-12-21 12:06
+06 Buildings to schools,links with a grade claimed by two schools of the same building,2015,182,,2026-12-21 12:06
+06 Buildings to schools,buildings with 2+ schools at the address,2015,265,,2026-12-21 12:06
+06 Buildings to schools,CCD schools in the districts matched,2015,2983,,2026-12-21 12:06
+06 Buildings to schools,CCD schools with at least one building,2015,2501,,2026-12-21 12:06

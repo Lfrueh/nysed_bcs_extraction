@@ -1,0 +1,4 @@
+"model","pdfs","cells","agree","pct","pct_formatting_forgiven","errors","missed","extra","different","errors_not_formatting"
+"claude-haiku-5-5",20,2900,2897,99.9,99.93,3,1,0,2,2
+"claude-opus-5-5",20,2900,2895,99.83,99.97,5,1,0,4,1
+"claude-sonnet-5-5",20,2900,2897,99.9,99.93,3,1,0,2,2

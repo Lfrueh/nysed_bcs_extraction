@@ -1,0 +1,169 @@
+year,file_name,path,marks,haiku,sonnet,differs_from,where_on_form
+2005,Arlington CSD Building 0007.pdf,hvac.heat_generation.source,,Boiler - Hot Water,,haiku,HVAC section (technology / heat source)
+2005,Elmont UFSD Building 0004.pdf,hvac.technology,Constant Volume (CV); Other,Other,,haiku,HVAC section (technology / heat source)
+2005,Albany City SD Building 0046.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6,PreK; K; 1; 2; 4; 5; 6,PreK; K; 1; 2; 4; 5; 6; 9,sonnet,page 1
+2005,Allegany - Limestone CSD Building 0003.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; Ungraded,PreK; K; 1; 2; 4; Ungraded,,haiku,page 1
+2005,BOCES Erie I Building 0009.pdf,occupancy_and_use.grades_housed,10; 11; 12,9; 10; 11; 12,,haiku,page 1
+2005,BOCES Onondaga-Cortland-Madison Building 0001.pdf,occupancy_and_use.grades_housed,10; 11; 12; Other,9; 10; 11; 12; Other,10; 11; 12; Other,haiku,page 1
+2005,BOCES Oswego Building 0015.pdf,occupancy_and_use.grades_housed,10; 11; 12,9; 10; 11; 12,10; 11; 12,haiku,page 1
+2005,BOCES St. Lawrence-Lewis Building 0024.pdf,occupancy_and_use.grades_housed,,Pre-K; K; 1; 2; 3; 4; 5; 6; 7; 8,,haiku,page 1
+2005,Baldwinsville CSD Building 0007.pdf,occupancy_and_use.grades_housed,10; 11; 12,9; 10; 11; 12,,haiku,page 1
+2005,Baldwinsville CSD Building 0010.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4; 5; 9,K; 1; 2; 4; 5,haiku,page 1
+2005,Beacon City SD Building 0001.pdf,occupancy_and_use.grades_housed,9; 10; 11,9; 10; 11; 12,,haiku,page 1
+2005,Bedford CSD Building 0001.pdf,occupancy_and_use.grades_housed,K; 5,PreK; K; 5,K; 5,haiku,page 1
+2005,Bedford CSD Building 0002.pdf,occupancy_and_use.grades_housed,K; 5,PreK; K; 5,,haiku,page 1
+2005,Bedford CSD Building 0006.pdf,occupancy_and_use.grades_housed,K; 5,PreK; K; 5,K; 5,haiku,page 1
+2005,Bethpage UFSD Building 0003.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Bolivar-Richburg CSD Building 0001.pdf,occupancy_and_use.grades_housed,6; 7; 8; 9; 10; 11; 12; Ungraded,6; 7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,Brookhaven-Comsewogue UFSD Building 0005.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Buffalo City SD Building 0053.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8,PreK; K; 1; 2; 4; 5; 6; 7; 8,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9,sonnet,page 1
+2005,Buffalo City SD Building 0071.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4,PreK; K; 1; 2; 4; 9,,haiku,page 1
+2005,Buffalo City SD Building 0072.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8,PreK; K; 1; 4; 5; 6; 7; 8,,haiku,page 1
+2005,Buffalo City SD Building 8308.pdf,occupancy_and_use.grades_housed,9; 10; 11; 12; Ungraded,9; 10; 11; 12,9; 10; 11; 12; Ungraded,haiku,page 1
+2005,Buffalo City SD Building 8610.pdf,occupancy_and_use.grades_housed,9; 10; 11; Ungraded,9; 10; 11; 12,,haiku,page 1
+2005,Cairo-Durham CSD Building 0010.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Canton CSD Building 0010.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9,,haiku,page 1
+2005,Carmel CSD Building 0008.pdf,occupancy_and_use.grades_housed,,6; 7; 8,,haiku,page 1
+2005,Connetquot CSD Building 0012.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Copenhagen CSD Building 0001.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,K; 1; 4; 5; 6; 7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,De Ruyter CSD Building 0007.pdf,occupancy_and_use.grades_housed,7; 8; 9; 10; 11; 12; Ungraded,7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,East Meadow UFSD Building 1019.pdf,occupancy_and_use.grades_housed,,PreK; K,,haiku,page 1
+2005,Edinburg Comn SD Building 0001.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6,PreK; K; 1; 2; 4; 5; 6,PreK; K; 1; 2; 4; 5; 6; 9,sonnet,page 1
+2005,Florida UFSD Building 0004.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5,PreK; K; 1; 4; 5,,haiku,page 1
+2005,Fort Plain CSD Building 0001.pdf,occupancy_and_use.grades_housed,7; 8; 9; 10; 11; 12; Ungraded,7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,Franklin CSD Building 0001.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9,,haiku,page 1
+2005,Franklinville CSD Building 0001.pdf,occupancy_and_use.grades_housed,7; 8; 9; 10; 11; 12; Ungraded,7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,Friendship CSD Building 0001.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12; Ungraded,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12; Ungraded,haiku,page 1
+2005,Galway CSD Building 0002.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9,,haiku,page 1
+2005,Georgetown-South Otselic CSD Building 0001.pdf,occupancy_and_use.grades_housed,7; 8; 9; 10; 11; 12; Ungraded,7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,Greenburgh Eleven UFSD Building 0013.pdf,occupancy_and_use.grades_housed,K; 9,PreK; K; 9,K; 9,haiku,page 1
+2005,Groton CSD Building 0002.pdf,occupancy_and_use.grades_housed,5; 6; 7; 8; 10; 11; 12,5; 6; 7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,Half Hollow Hills CSD Building 0015.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,K; 1; 2; 4; 5,haiku,page 1
+2005,Hempstead UFSD Building 0007.pdf,occupancy_and_use.grades_housed,K,PreK; K,,haiku,page 1
+2005,Horseheads CSD Building 0008.pdf,occupancy_and_use.grades_housed,,Other,,haiku,page 1
+2005,Hudson Falls CSD Building 0003.pdf,occupancy_and_use.grades_housed,K,PreK; K,,haiku,page 1
+2005,Katonah-Lewisboro UFSD Building 0002.pdf,occupancy_and_use.grades_housed,K; 5,PreK; K; 5,K; 5,haiku,page 1
+2005,Katonah-Lewisboro UFSD Building 0007.pdf,occupancy_and_use.grades_housed,K; 5,Pre-K; K; 5,,haiku,page 1
+2005,Kendall CSD Building 0004.pdf,occupancy_and_use.grades_housed,7; 8; 9; 10; 11; 12; Ungraded,7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,Kinderhook CSD Building 0001.pdf,occupancy_and_use.grades_housed,K; 1; 2,PreK; K; 1; 2,,haiku,page 1
+2005,Levittown UFSD Building 0013.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Liberty CSD Building 0002.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4,PreK; K; 1; 2,,haiku,page 1
+2005,Little Flower UFSD Building 0001.pdf,occupancy_and_use.grades_housed,,Pre-K; K; 1; 2; 3; 4; 5; 6; 7; 8,,haiku,page 1
+2005,Livingston Manor CSD Building 0001.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9,,haiku,page 1
+2005,Lyme CSD Building 0002.pdf,occupancy_and_use.grades_housed,K; 12,PreK; K; 12,,haiku,page 1
+2005,Lynbrook UFSD Building 0003.pdf,occupancy_and_use.grades_housed,K,PreK; K,,haiku,page 1
+2005,Lyons CSD Building 0001.pdf,occupancy_and_use.grades_housed,7; 8; 9; 10; 11; 12; Ungraded,7; 8; 9; 10; 11; 12,7; 8; 9; 10; 11; 12; Ungraded,haiku,page 1
+2005,Marlboro CSD Building 0002.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Morrisville-Eaton CSD Building 0005.pdf,occupancy_and_use.grades_housed,,9; 10; 11; 12,,haiku,page 1
+2005,Newburgh City SD Building 0019.pdf,occupancy_and_use.grades_housed,,PreK; K; 1; 2; 3; 4; 5; 6; 7; 8,,haiku,page 1
+2005,Newburgh City SD Building 0026.pdf,occupancy_and_use.grades_housed,,PreK; K; 1; 2; 3; 4; 5; 6; 7; 8,,haiku,page 1
+2005,North Babylon UFSD Building 0007.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,K; 1; 2; 4; 5,haiku,page 1
+2005,Northport-East Northport UFSD Building 0007.pdf,occupancy_and_use.grades_housed,K; 5,PreK; K; 5,,haiku,page 1
+2005,Northport-East Northport UFSD Building 0009.pdf,occupancy_and_use.grades_housed,K; 5,PreK; K; 5,K; 5,haiku,page 1
+2005,Orchard Park CSD Building 0007.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,K; 1; 2; 4; 5,haiku,page 1
+2005,Oriskany CSD Building 0004.pdf,occupancy_and_use.grades_housed,8; 9; 10; 11; 12,7; 8; 9; 10; 11; 12,8; 9; 10; 11; 12,haiku,page 1
+2005,Patchogue-Medford UFSD Building 0011.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,K; 1; 2; 4; 5,haiku,page 1
+2005,Pearl River UFSD Building 0009.pdf,occupancy_and_use.grades_housed,8; 12,7; 8; 12,,haiku,page 1
+2005,Peekskill City SD Building 0008.pdf,occupancy_and_use.grades_housed,,PreK; K; 1; 2; 3; 4; 5,,haiku,page 1
+2005,Pine Bush CSD Building 0007.pdf,occupancy_and_use.grades_housed,,9; 10; 11; 12,,haiku,page 1
+2005,Pine Valley CSD (South Dayton) Building 0001.pdf,occupancy_and_use.grades_housed,7; 8; 9; 10; 12,7; 8; 9; 10; 11; 12,7; 8; 9; 10; 12,haiku,page 1
+2005,Port Washington UFSD Building 0003.pdf,occupancy_and_use.grades_housed,,PreK; K; 1; 2; 3; 4; 5; 6; 7; 8,,haiku,page 1
+2005,Port Washington UFSD Building 0005.pdf,occupancy_and_use.grades_housed,K; 5,PreK; K; 5,,haiku,page 1
+2005,Port Washington UFSD Building 0010.pdf,occupancy_and_use.grades_housed,K; 5,PreK; K; 5,,haiku,page 1
+2005,Poughkeepsie City SD Building 0004.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Prattsburgh CSD Building 0001.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12; Other,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; Other,,haiku,page 1
+2005,Randolph CSD Building 0001.pdf,occupancy_and_use.grades_housed,7; 8; 9; 10; 11; 12; Ungraded,7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,Rensselaer City SD Building 0003.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5,PreK; K; 1; 4; 5,PreK; K; 1; 2; 4; 5,haiku,page 1
+2005,Ripley CSD Building 0001.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9,,haiku,page 1
+2005,Rush-Henrietta CSD Building 0005.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Rush-Henrietta CSD Building 0011.pdf,occupancy_and_use.grades_housed,10; 11; 12,9; 10; 11; 12,,haiku,page 1
+2005,Sachem CSD Building 0003.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Sachem CSD Building 0014.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,K; 1; 2; 4; 5,haiku,page 1
+2005,Saranac Lake CSD Building 0006.pdf,occupancy_and_use.grades_housed,K; Other,PreK; K; Other,,haiku,page 1
+2005,Sherrill City SD Building 0007.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6,PreK; K; 1; 4; 5; 6,,haiku,page 1
+2005,Sidney CSD Building 0006.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,Smithtown CSD Building 0038.pdf,occupancy_and_use.grades_housed,10; 11; 12,9; 10; 11; 12,,haiku,page 1
+2005,South Huntington UFSD Building 7009.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,,haiku,page 1
+2005,South Jefferson CSD Building 0001.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5,PreK; K; 1; 4; 5,,haiku,page 1
+2005,South Jefferson CSD Building 0005.pdf,occupancy_and_use.grades_housed,6; 7; 8; 9; 10; 11; 12; Ungraded,6; 7; 8; 9; 10; 11; 12,6; 7; 8; 9; 10; 11; 12; Ungraded,haiku,page 1
+2005,South Jefferson CSD Building 0006.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,K; 1; 2; 4; 5,haiku,page 1
+2005,Syracuse City SD Building 0007.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5,PreK; K; 1; 4; 5,,haiku,page 1
+2005,Three Village CSD Building 0009.pdf,occupancy_and_use.grades_housed,10; 11; 12,9; 10; 11; 12,,haiku,page 1
+2005,Utica City SD Building 0016.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,West Babylon UFSD Building 0001.pdf,occupancy_and_use.grades_housed,10; 11; 12,9; 10; 11; 12,,haiku,page 1
+2005,West Islip UFSD Building 0004.pdf,occupancy_and_use.grades_housed,,K; 1; 2; 3; 4; 5,,haiku,page 1
+2005,West Islip UFSD Building 0005.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,West Valley CSD Building 0001.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9; 10; 11; 12,PreK; K; 1; 2; 4; 5; 6; 7; 8; 9,,haiku,page 1
+2005,Whitesboro CSD Building 0010.pdf,occupancy_and_use.grades_housed,K; 1; 2; 4; 5,K; 1; 2; 4,,haiku,page 1
+2005,William Floyd UFSD Building 0005.pdf,occupancy_and_use.grades_housed,9; 10; 11,9; 10; 11; 12,,haiku,page 1
+2005,Williamsville CSD Building 0005.pdf,occupancy_and_use.grades_housed,10; 11; 12,9; 10; 11; 12,,haiku,page 1
+2005,Yonkers City SD Building 0002.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; Ungraded,PreK; K; 1; 2; 4; Ungraded,PreK; K; 1; 2; 4; 5; Ungraded,haiku,page 1
+2005,Yonkers City SD Building 0009.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5,PreK; K; 1; 2; 4,PreK; K; 1; 2; 4; 5,haiku,page 1
+2005,Yonkers City SD Building 0014.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5,PreK; K; 1; 2; 4,,haiku,page 1
+2005,Yonkers City SD Building 0031.pdf,occupancy_and_use.grades_housed,PreK; K; 1; 2; 4; 5; Ungraded,PreK; K; 1; 2; 4; Ungraded,,haiku,page 1
+2005,Yonkers City SD Building 0204.pdf,occupancy_and_use.grades_housed,9; 10; 11; 12; Ungraded,9; 10; 11; 12,9; 10; 11; 12; Ungraded,haiku,page 1
+2005,Yonkers City SD Building 0301.pdf,occupancy_and_use.grades_housed,10; 11; 12,9; 10; 11; 12,,haiku,page 1
+2005,Yorkshire-Pioneer CSD Building 0014.pdf,occupancy_and_use.grades_housed,9; 10; 11; 12; Ungraded,9; 10; 11; 12,,haiku,page 1
+2005,BOCES Monroe #1 Building 3010.pdf,occupancy_and_use.noninstructional_spaces_used,,Other,,haiku,page 1
+2005,Bayport-Blue Point UFSD Building 0004.pdf,occupancy_and_use.noninstructional_spaces_used,Other,Storage; Other,,haiku,page 1
+2005,Beacon City SD Building 0001.pdf,occupancy_and_use.noninstructional_spaces_used,,Other,,haiku,page 1
+2005,Camden CSD Building 0003.pdf,occupancy_and_use.noninstructional_spaces_used,Administrative Space,Administrative Space; Other,,haiku,page 1
+2005,Central Square CSD Building 0001.pdf,occupancy_and_use.noninstructional_spaces_used,Gymnasium; Library,Gymnasium; Library; Other,Gymnasium; Library,haiku,page 1
+2005,Commack UFSD Building 0006.pdf,occupancy_and_use.noninstructional_spaces_used,Cafeteria; Library; Other,Cafeteria; Library,,haiku,page 1
+2005,Lewiston-Porter CSD Building 0015.pdf,occupancy_and_use.noninstructional_spaces_used,Library,Library; Other,,haiku,page 1
+2005,Mineola UFSD Building 0001.pdf,occupancy_and_use.noninstructional_spaces_used,Other,Storage; Other,,haiku,page 1
+2005,Mineola UFSD Building 0015.pdf,occupancy_and_use.noninstructional_spaces_used,Other,Storage; Other,,haiku,page 1
+2005,Onondaga CSD Building 0003.pdf,occupancy_and_use.noninstructional_spaces_used,,Other,,haiku,page 1
+2005,Oswego City SD Building 0005.pdf,occupancy_and_use.noninstructional_spaces_used,Cafeteria; Gymnasium; Administrative Space; Library; Lobby; Storage,Cafeteria; Gymnasium; Administrative Space; Library; Storage,,haiku,page 1
+2005,Westbury UFSD Building 0007.pdf,occupancy_and_use.noninstructional_spaces_used,,Other,,haiku,page 1
+2010,Lake Pleasant CSD Building 0007.pdf,occupancy_and_use.noninstructional_spaces_used,Cafeteria; Gymnasium; Administrative Space; Library; Lobby,Cafeteria; Gymnasium; Administrative Space; Library,,haiku,page 1
+2005,Averill Park CSD Building 0001.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Averill Park CSD Building 0009.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Clarkstown CSD Building 0001.pdf,occupancy_and_use.use_instructional,N,Y,N,haiku,page 1
+2005,Clarkstown CSD Building 0003.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Clarkstown CSD Building 0006.pdf,occupancy_and_use.use_instructional,N,Y,N,haiku,page 1
+2005,Clarkstown CSD Building 0012.pdf,occupancy_and_use.use_instructional,N,Y,N,haiku,page 1
+2005,Clarkstown CSD Building 0013.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Clarkstown CSD Building 0019.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Cornwall CSD Building 0002.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Cornwall CSD Building 0012.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Eastport-South Manor CSD Building 0002.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Elmsford UFSD Building 0004.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Frankfort-Schuyler CSD Building 0002.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Hannibal CSD Building 0003.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Hilton CSD Building 0005.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Middle Country CSD Building 0013.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Middle Country CSD Building 0014.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Millbrook CSD Building 0008.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Port Chester-Rye UFSD Building 0004.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Port Chester-Rye UFSD Building 0007.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Port Chester-Rye UFSD Building 0008.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Port Chester-Rye UFSD Building 0012.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Pulaski CSD Building 0007.pdf,occupancy_and_use.use_instructional,N,Y,N,haiku,page 1
+2005,Seaford UFSD Building 0001.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Spackenkill UFSD Building 0005.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Susquehanna Valley CSD Building 0012.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Syracuse City SD Building 0018.pdf,occupancy_and_use.use_instructional,N,Y,,haiku,page 1
+2005,Waterloo CSD Building 0008.pdf,occupancy_and_use.use_instructional,N,Y,N,haiku,page 1
+2005,Williamsville CSD Building 0008.pdf,occupancy_and_use.use_instructional,N,Y,N,haiku,page 1
+2005,Beacon City SD Building 0009.pdf,occupancy_and_use.use_other_district,N,Y,N,haiku,page 1
+2005,Hudson City SD Building 0019.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2005,Hudson City SD Building 0020.pdf,occupancy_and_use.use_other_district,N,Y,N,haiku,page 1
+2005,Liverpool CSD Building 6013.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2005,Mineola UFSD Building 0002.pdf,occupancy_and_use.use_other_district,N,Y,N,haiku,page 1
+2005,New Rochelle City SD Building 0017.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2005,Oriskany CSD Building 1001.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2005,Royalton-Hartland CSD Building 5005.pdf,occupancy_and_use.use_other_district,N,Y,N,haiku,page 1
+2005,South Jefferson CSD Building 0004.pdf,occupancy_and_use.use_other_district,N,Y,N,haiku,page 1
+2005,Syracuse City SD Building 0018.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2005,Waterloo CSD Building 5005.pdf,occupancy_and_use.use_other_district,N,Y,N,haiku,page 1
+2005,Wyoming CSD Building 0002.pdf,occupancy_and_use.use_other_district,N,Y,N,haiku,page 1
+2010,Commack USFD Building 0017.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2010,Edmeston CSD Building 0001.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2010,Indian River CSD Building 5031.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2010,Katonah-Lewisboro UFSD Building 3015.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2010,Little Falls City SD Building 0001.pdf,occupancy_and_use.use_other_district,Y,N,Y,haiku,page 1
+2010,Livonia CSD Building 0008.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2010,Newburgh City SD Building 1005.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2010,South Colonie CSD Building 5006.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1
+2010,Stockbridge Valley CSD Building 0014.pdf,occupancy_and_use.use_other_district,N,Y,,haiku,page 1

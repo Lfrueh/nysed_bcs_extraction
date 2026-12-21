@@ -1,0 +1,7 @@
+pdf,field,your_entry,pdf_shows,type,note
+BOCES Monroe II-Orleans Building 2004.pdf,moisture_envelope.exterior_walls.replacement_cost,3310,33110,wrong value,"PDF prints 33,110 with a comma"
+Canaseraga CSD Building 5002.pdf,hvac.ducted_distribution.year_last_replaced,2002,1990,wrong value,
+Eden CSD Building 0007.pdf,identification.city,EDFEN,EDEN,typo,
+Eden CSD Building 0007.pdf,architect_engineer.phone,[removed],[removed],typo,
+Glen Cove City SD Building 1002.pdf,identification.survey_date,40527,12/15/2010,Excel changed the date,40527 is Excel's serial number for 12/15/2010; the cell had been converted to a date
+Glen Cove City SD Building 1002.pdf,hvac.heat_generation.present,U,Y,wrong value,PDF says Yes

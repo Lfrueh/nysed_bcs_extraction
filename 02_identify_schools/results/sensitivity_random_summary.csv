@@ -1,0 +1,6 @@
+measure,mean,p95,max
+pct_school_changed,0.276,0.448,0.605
+pct_school_changed_among_matched,0.169,0.284,0.371
+pct_tier_changed,4.828,9.835,16.874
+pct_matched_to_unmatched,0.203,0.532,0.738
+pct_unmatched_to_matched,0.085,0.242,0.363

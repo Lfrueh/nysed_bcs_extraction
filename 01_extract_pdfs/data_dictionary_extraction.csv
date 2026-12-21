@@ -1,0 +1,18 @@
+table,column,description
+merged_long,year,"Survey year (2005, 2010, 2015)"
+merged_long,file_name,Source PDF name; for 2015 the spreadsheet row label
+merged_long,path,"Field path, group.field (188 fields, defined in schema/field_list.csv)"
+merged_long,kind,"Field type: yn (yes/no), cond (condition rating), gfp (good/fair/poor), checkbox, checkbox_list, list_text, number, text, comment, overall (overall rating), ownership; defined in schema/field_list.csv"
+merged_long,value_raw,Answer exactly as printed on the form (raw text)
+merged_long,value_clean,Answer mapped to the standard code or number (config/code_map.csv); blank if none
+merged_long,confidence,"The model's own confidence label for the value: H, M or L. Empty for the checkbox reader and the 2015 spreadsheet"
+merged_long,source,"Where the final value came from, in priority order: pdf_marks (checkbox reader), claude-sonnet-5-5, claude-haiku-5-5, nysed_excel_2015"
+merged_long,flag_key_missing,TRUE if no source returned the field (as opposed to an answer of blank)
+merged_long,flag_blank_yn,TRUE if a yes/no item has no answer
+merged_long,conflict,TRUE if the LLM sources disagreed on the value
+merged_long,flag_off_list,TRUE if the answer does not correspond to any response option of the item
+merged_long,flag_sonnet_blank,TRUE if Sonnet returned blank and Haiku's answer was kept
+merged_long,flag_marks_differs,TRUE if the checkbox reader and the LLM answered differently (the reader's value is used)
+merged_long,flag_question_differs,TRUE if the 2015 question differs from the 2005/2010 wording it was mapped to
+merged_wide,"year, file_name",As in merged_long
+merged_wide,<field path>,One column per field path (value_clean). A checkbox list with nothing ticked is written as (none ticked); an empty cell means no answer. Person-identifying fields are left out (config/private_fields.csv)

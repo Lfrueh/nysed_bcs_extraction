@@ -1,0 +1,6 @@
+score_band,n,pct_same_school,pct_same_or_campus_alt
+below 20,8,75,75
+20 to <40,46,73.9,93.5
+40 to <60,146,89,96.6
+60 or more,2140,96,98.6
+NA,3,0,0

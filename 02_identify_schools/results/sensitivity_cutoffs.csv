@@ -1,0 +1,20 @@
+cutoff,value,n,n_accepted,pct_high,pct_medium,pct_low,pct_none,n_accepted_vs_default
+accept (low tier starts),10,8267,8205,79.9,13,6.3,0.7,98
+accept (low tier starts),15,8267,8155,79.9,13,5.7,1.4,48
+accept (low tier starts),20,8267,8107,79.9,13,5.2,1.9,0
+accept (low tier starts),25,8267,8042,79.9,13,4.4,2.7,-65
+accept (low tier starts),30,8267,7938,79.9,13,3.1,4,-169
+medium tier starts,30,8267,8107,79.9,16.1,2,1.9,0
+medium tier starts,35,8267,8107,79.9,14.8,3.4,1.9,0
+medium tier starts,40,8267,8107,79.9,13,5.2,1.9,0
+medium tier starts,45,8267,8107,79.9,11.2,6.9,1.9,0
+medium tier starts,50,8267,8107,79.9,9.1,9,1.9,0
+high tier starts,50,8267,8107,84.9,8,5.2,1.9,0
+high tier starts,55,8267,8107,83,9.9,5.2,1.9,0
+high tier starts,60,8267,8107,79.9,13,5.2,1.9,0
+high tier starts,65,8267,8107,76.5,16.4,5.2,1.9,0
+high tier starts,70,8267,8107,69.9,23,5.2,1.9,0
+high tier margin over runner-up,5,8267,8107,81.6,11.4,5.2,1.9,0
+high tier margin over runner-up,10,8267,8107,79.9,13,5.2,1.9,0
+high tier margin over runner-up,15,8267,8107,78.6,14.3,5.2,1.9,0
+high tier margin over runner-up,20,8267,8107,78.1,14.8,5.2,1.9,0

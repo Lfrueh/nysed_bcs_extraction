@@ -1,0 +1,161 @@
+year,file_name,path,kind,section,hand_raw,model_raw,hand_c,model_c,match,error_type,confidence,lenient_match
+2005,Arlington CSD Building 0008.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Arlington CSD Building 0008.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Arlington CSD Building 0008.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Arlington CSD Building 0008.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Arlington CSD Building 0008.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,Arlington CSD Building 0008.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"9, 10, 11, 12",9; 10; 11; 12,"10,11,12,9","10,11,12,9",TRUE,,,TRUE
+2005,Arlington CSD Building 0008.pdf,hvac.technology,list_text,hvac,VAV,Variable Air Volume (VAV),vav,vav,TRUE,,,TRUE
+2005,Arlington CSD Building 0008.pdf,hvac.heat_generation.source,list_text,hvac,Boiler - Hot Water,Boiler - Hot Water,boilerhotwater,boilerhotwater,TRUE,,,TRUE
+2005,Berne-Knox-Westerlo CSD Building 0002.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Berne-Knox-Westerlo CSD Building 0002.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Berne-Knox-Westerlo CSD Building 0002.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Berne-Knox-Westerlo CSD Building 0002.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Berne-Knox-Westerlo CSD Building 0002.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,Berne-Knox-Westerlo CSD Building 0002.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"1,2",1; 2,"1,2","1,2",TRUE,,,TRUE
+2005,Berne-Knox-Westerlo CSD Building 0002.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2005,Berne-Knox-Westerlo CSD Building 0002.pdf,hvac.heat_generation.source,list_text,hvac,Boiler - Steam,Boiler - Steam,boilersteam,boilersteam,TRUE,,,TRUE
+2005,BOCES Orleans-Niagara Building 0005.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,BOCES Orleans-Niagara Building 0005.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,BOCES Orleans-Niagara Building 0005.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,BOCES Orleans-Niagara Building 0005.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,BOCES Orleans-Niagara Building 0005.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,BOCES Orleans-Niagara Building 0005.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,BOCES Orleans-Niagara Building 0005.pdf,hvac.technology,list_text,hvac,CV,Constant Volume (CV),cv,cv,TRUE,,,TRUE
+2005,BOCES Orleans-Niagara Building 0005.pdf,hvac.heat_generation.source,list_text,hvac,Furnace - Forced Air,Furnace-Forced Air,furnaceforcedair,furnaceforcedair,TRUE,,,TRUE
+2005,Bridgewater-West Winfield CSD (Mt. M Building 0001.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Bridgewater-West Winfield CSD (Mt. M Building 0001.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Bridgewater-West Winfield CSD (Mt. M Building 0001.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Bridgewater-West Winfield CSD (Mt. M Building 0001.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Bridgewater-West Winfield CSD (Mt. M Building 0001.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,Bridgewater-West Winfield CSD (Mt. M Building 0001.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"5,6,7,8",5; 6; 7; 8,"5,6,7,8","5,6,7,8",TRUE,,,TRUE
+2005,Bridgewater-West Winfield CSD (Mt. M Building 0001.pdf,hvac.technology,list_text,hvac,Other,Other,other,other,TRUE,,,TRUE
+2005,Bridgewater-West Winfield CSD (Mt. M Building 0001.pdf,hvac.heat_generation.source,list_text,hvac,Boiler - Hot Water,Boiler - Hot Water,boilerhotwater,boilerhotwater,TRUE,,,TRUE
+2005,Corning City SD Building 0010.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Corning City SD Building 0010.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Corning City SD Building 0010.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Corning City SD Building 0010.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Corning City SD Building 0010.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,Corning City SD Building 0010.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"K,1,2,4,5",K; 1; 2; 4; 5,"1,2,4,5,k","1,2,4,5,k",TRUE,,,TRUE
+2005,Corning City SD Building 0010.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2005,Corning City SD Building 0010.pdf,hvac.heat_generation.source,list_text,hvac,Boiler - Hot Water,Boiler - Hot Water,boilerhotwater,boilerhotwater,TRUE,,,TRUE
+2005,East Ramapo CSD (Spring Valley) Building 0022.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,East Ramapo CSD (Spring Valley) Building 0022.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,East Ramapo CSD (Spring Valley) Building 0022.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,East Ramapo CSD (Spring Valley) Building 0022.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,East Ramapo CSD (Spring Valley) Building 0022.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,East Ramapo CSD (Spring Valley) Building 0022.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"10,11,12",10; 11; 12,"10,11,12","10,11,12",TRUE,,,TRUE
+2005,East Ramapo CSD (Spring Valley) Building 0022.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2005,East Ramapo CSD (Spring Valley) Building 0022.pdf,hvac.heat_generation.source,list_text,hvac,Boiler - Hot Water,Boiler - Hot Water,boilerhotwater,boilerhotwater,TRUE,,,TRUE
+2005,Mt Sinai UFSD Building 0002.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Mt Sinai UFSD Building 0002.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Mt Sinai UFSD Building 0002.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Mt Sinai UFSD Building 0002.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Mt Sinai UFSD Building 0002.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,Mt Sinai UFSD Building 0002.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"5,6,7,8",5; 6; 7; 8,"5,6,7,8","5,6,7,8",TRUE,,,TRUE
+2005,Mt Sinai UFSD Building 0002.pdf,hvac.technology,list_text,hvac,CV,Constant Volume (CV),cv,cv,TRUE,,,TRUE
+2005,Mt Sinai UFSD Building 0002.pdf,hvac.heat_generation.source,list_text,hvac,Boiler - Hot Water,Boiler - Hot Water,boilerhotwater,boilerhotwater,TRUE,,,TRUE
+2005,Scio CSD Building 0001.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Scio CSD Building 0001.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Scio CSD Building 0001.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Scio CSD Building 0001.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Scio CSD Building 0001.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,"Cafeteria, Gymnasium, Administrative Space, Library",Cafeteria; Gymnasium; Administrative Space; Library,"administrativespace,cafeteria,gymnasium,library","administrativespace,cafeteria,gymnasium,library",TRUE,,,TRUE
+2005,Scio CSD Building 0001.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"PreK,K,1,2,3,4,5,6,7,8,9,10,11,12",PreK; K; 1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12,"1,10,11,12,2,3,4,5,6,7,8,9,k,prek","1,10,11,12,2,3,4,5,6,7,8,9,k,prek",TRUE,,,TRUE
+2005,Scio CSD Building 0001.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2005,Scio CSD Building 0001.pdf,hvac.heat_generation.source,list_text,hvac,Boiler - Hot Water,Boiler - Hot Water,boilerhotwater,boilerhotwater,TRUE,,,TRUE
+2005,Syracuse City SD Building 5051.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Syracuse City SD Building 5051.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Syracuse City SD Building 5051.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Syracuse City SD Building 5051.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Syracuse City SD Building 5051.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,Syracuse City SD Building 5051.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,Syracuse City SD Building 5051.pdf,hvac.technology,list_text,hvac,VAV,Variable Air Volume (VAV),vav,vav,TRUE,,,TRUE
+2005,Syracuse City SD Building 5051.pdf,hvac.heat_generation.source,list_text,hvac,Furnace-Forced Air,Furnace-Forced Air,furnaceforcedair,furnaceforcedair,TRUE,,,TRUE
+2005,Yonkers City SD Building 0202.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2005,Yonkers City SD Building 0202.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Yonkers City SD Building 0202.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Yonkers City SD Building 0202.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2005,Yonkers City SD Building 0202.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2005,Yonkers City SD Building 0202.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"9,10,11,12",9; 10; 11; 12,"10,11,12,9","10,11,12,9",TRUE,,,TRUE
+2005,Yonkers City SD Building 0202.pdf,hvac.technology,list_text,hvac,CV,Constant Volume (CV),cv,cv,TRUE,,,TRUE
+2005,Yonkers City SD Building 0202.pdf,hvac.heat_generation.source,list_text,hvac,"Boiler - Hot Water, Boiler - Steam",Boiler - Hot Water; Boiler - Steam,"boilerhotwater,boilersteam","boilerhotwater,boilersteam",TRUE,,,TRUE
+2010,BOCES Monroe II-Orleans Building 2004.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,BOCES Monroe II-Orleans Building 2004.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,BOCES Monroe II-Orleans Building 2004.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,BOCES Monroe II-Orleans Building 2004.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,BOCES Monroe II-Orleans Building 2004.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,BOCES Monroe II-Orleans Building 2004.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,BOCES Monroe II-Orleans Building 2004.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2010,BOCES Monroe II-Orleans Building 2004.pdf,hvac.heat_generation.source,list_text,hvac,Other,,other,,FALSE,missed,,FALSE
+2010,Canaseraga CSD Building 5002.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Canaseraga CSD Building 5002.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Canaseraga CSD Building 5002.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Canaseraga CSD Building 5002.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Canaseraga CSD Building 5002.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Canaseraga CSD Building 5002.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Canaseraga CSD Building 5002.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2010,Canaseraga CSD Building 5002.pdf,hvac.heat_generation.source,list_text,hvac,"Boiler/Steam,FURNACE",,"boilersteam,furnace",,FALSE,missed,,FALSE
+2010,Eden CSD Building 0007.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Eden CSD Building 0007.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Eden CSD Building 0007.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Eden CSD Building 0007.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Eden CSD Building 0007.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Eden CSD Building 0007.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Eden CSD Building 0007.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2010,Eden CSD Building 0007.pdf,hvac.heat_generation.source,list_text,hvac,,,,,TRUE,,,TRUE
+2010,Glen Cove City SD Building 1002.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Glen Cove City SD Building 1002.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Glen Cove City SD Building 1002.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Glen Cove City SD Building 1002.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Glen Cove City SD Building 1002.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Glen Cove City SD Building 1002.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Glen Cove City SD Building 1002.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2010,Glen Cove City SD Building 1002.pdf,hvac.heat_generation.source,list_text,hvac,Boiler/hot water,,boilerhotwater,,FALSE,missed,,FALSE
+2010,Hyde Park CSD Building 0003.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Hyde Park CSD Building 0003.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Hyde Park CSD Building 0003.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Hyde Park CSD Building 0003.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Hyde Park CSD Building 0003.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Hyde Park CSD Building 0003.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"K, 1, 2, 3, 4, 5",,"1,2,3,4,5,k",,FALSE,missed,,FALSE
+2010,Hyde Park CSD Building 0003.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2010,Hyde Park CSD Building 0003.pdf,hvac.heat_generation.source,list_text,hvac,Boiler/Steam,,boilersteam,,FALSE,missed,,FALSE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,UNGRD,,ungraded,,FALSE,missed,,FALSE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2010,Jasper-Troupsburg CSD Building 5004.pdf,hvac.heat_generation.source,list_text,hvac,FURNACE,,furnace,,FALSE,missed,,FALSE
+2010,Norwood-Norfolk CSD Building 5004.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Norwood-Norfolk CSD Building 5004.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Norwood-Norfolk CSD Building 5004.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Norwood-Norfolk CSD Building 5004.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Norwood-Norfolk CSD Building 5004.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Norwood-Norfolk CSD Building 5004.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,UNGRD,,ungraded,,FALSE,missed,,FALSE
+2010,Norwood-Norfolk CSD Building 5004.pdf,hvac.technology,list_text,hvac,CV,,cv,,FALSE,missed,,FALSE
+2010,Norwood-Norfolk CSD Building 5004.pdf,hvac.heat_generation.source,list_text,hvac,Boiler/Steam,,boilersteam,,FALSE,missed,,FALSE
+2010,Rochester City SD Building 0003.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Rochester City SD Building 0003.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Rochester City SD Building 0003.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Rochester City SD Building 0003.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Rochester City SD Building 0003.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Rochester City SD Building 0003.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,"K, 1, 2, 3, 4, 5, 6, 7, 8",,"1,2,3,4,5,6,7,8,k",,FALSE,missed,,FALSE
+2010,Rochester City SD Building 0003.pdf,hvac.technology,list_text,hvac,"CV,Dual-duct or multi-zone",,"cv,dualductmultizone",,FALSE,missed,,FALSE
+2010,Rochester City SD Building 0003.pdf,hvac.heat_generation.source,list_text,hvac,Boiler/hot water,,boilerhotwater,,FALSE,missed,,FALSE
+2010,Rochester City SD Building 0085.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Rochester City SD Building 0085.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Rochester City SD Building 0085.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Rochester City SD Building 0085.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Rochester City SD Building 0085.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Rochester City SD Building 0085.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,PreK,,prek,,FALSE,missed,,FALSE
+2010,Rochester City SD Building 0085.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2010,Rochester City SD Building 0085.pdf,hvac.heat_generation.source,list_text,hvac,OTHER,,other,,FALSE,missed,,FALSE
+2010,Whitesboro CSD Building 0001.pdf,occupancy_and_use.use_instructional,checkbox,occupancy_and_use,Y,Y,Y,Y,TRUE,,,TRUE
+2010,Whitesboro CSD Building 0001.pdf,occupancy_and_use.use_district_admin,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Whitesboro CSD Building 0001.pdf,occupancy_and_use.use_other_district,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Whitesboro CSD Building 0001.pdf,occupancy_and_use.use_other_org,checkbox,occupancy_and_use,N,N,N,N,TRUE,,,TRUE
+2010,Whitesboro CSD Building 0001.pdf,occupancy_and_use.noninstructional_spaces_used,checkbox_list,occupancy_and_use,,,,,TRUE,,,TRUE
+2010,Whitesboro CSD Building 0001.pdf,occupancy_and_use.grades_housed,checkbox_list,occupancy_and_use,6,,6,,FALSE,missed,,FALSE
+2010,Whitesboro CSD Building 0001.pdf,hvac.technology,list_text,hvac,,,,,TRUE,,,TRUE
+2010,Whitesboro CSD Building 0001.pdf,hvac.heat_generation.source,list_text,hvac,Boiler/hot water,,boilerhotwater,,FALSE,missed,,FALSE
